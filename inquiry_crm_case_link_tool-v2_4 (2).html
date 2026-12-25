@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.TECH • Inquiry CRM Case Helper — iCall</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <style>
+    :root {
+      --navy: #0B2559;
+      --navy-dark: #07193D;
+      --navy-soft: #133575;
+      --royal: #1D4ED8;
+      --royal-hover: #1E40AF;
+      --sky: #0EA5E9;
+      --teal: #14B8A6;
+      --amber: #F59E0B;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FCA5A5;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow: 0 10px 28px rgba(11, 37, 89, 0.08);
+      --shadow-sm: 0 4px 12px rgba(11, 37, 89, 0.06);
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* ===== Top Navy Hero Banner ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #0F3473 100%);
+      color: #FFFFFF;
+      padding: 22px 24px 44px;
+      position: relative;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .icall-badge {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      height: 54px;
+    }
+    .icall-tagline {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+      text-transform: uppercase;
+      direction: ltr;
+    }
+    .btech-badge {
+      background: #020617;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      direction: ltr;
+    }
+    .btech-badge .dot { color: #EF4444; }
+
+    .hero-title-block {
+      margin-top: 14px;
+    }
+    .hero-kicker {
+      font-size: 0.85rem;
+      color: #BFDBFE;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(4px);
+    }
+    .dot-indicator {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-blue { background: #60A5FA; }
+    .dot-amber { background: #F59E0B; }
+    .dot-teal { background: #2DD4BF; }
+    .dot-red { background: #F87171; }
+
+    /* ===== Floating Department Strip Cards (Dashboard Style) ===== */
+    .main-wrap {
+      max-width: 1120px;
+      margin: -24px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 5;
+    }
+    .dept-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 4px 2px 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .dept-strip::-webkit-scrollbar {
+      height: 5px;
+    }
+    .dept-strip::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dept-strip::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    .dept-strip::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .dept-card {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 37, 89, 0.06);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .dept-card:hover {
+      transform: translateY(-1px);
+      border-color: #93C5FD;
+      background: #F8FAFC;
+    }
+    .dept-card.active {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-color: var(--navy-dark);
+      box-shadow: 0 4px 12px rgba(7, 25, 61, 0.25);
+    }
+    .dept-card-kicker {
+      display: none;
+    }
+    .dept-card-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .dept-card-meta {
+      font-size: 0.72rem;
+      color: var(--navy);
+      background: #EEF2FF;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .dept-card.active .dept-card-meta {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* ===== Surface Cards ===== */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .banner-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #991B1B;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+    .lock-tag {
+      font-size: 0.7rem;
+      background: #EFF6FF;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hint { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #FFFFFF;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--royal);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    input[readonly] {
+      background: #F1F5F9;
+      color: #334155;
+      cursor: not-allowed;
+      font-weight: 700;
+      border-color: #E2E8F0;
+    }
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    /* ===== Locked Defaults Card ===== */
+    .locked-panel {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    /* ===== Product Card ===== */
+    .product-panel {
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 6px;
+    }
+    .rules-box {
+      background: #FFFFFF;
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+    .rules-box ul { margin: 5px 0 0 0; padding-right: 18px; }
+    .rules-box li { margin-bottom: 3px; }
+
+    /* ===== Action Buttons ===== */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    button {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--royal);
+      color: #FFFFFF;
+      flex: 1;
+      min-width: 190px;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+    .btn-primary:hover { background: var(--royal-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #EEF2FF;
+      color: var(--navy);
+      border: 1px solid #C7D2FE;
+    }
+    .btn-secondary:hover { background: #E0E7FF; }
+    .btn-reset {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+    }
+    .btn-reset:hover { background: #FEE2E2; }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #15803D;
+      font-weight: 700;
+      min-height: 22px;
+    }
+
+    /* ===== Footer ===== */
+    .app-footer {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+    .credit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="icall-badge" title="iCall" style="padding:2px 8px; overflow:hidden;"><img src="data:image/png;base64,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" alt="iCall" style="height:46px; width:auto; display:block;" /></div>
+          <span class="icall-tagline">MANAGING HUMAN INTERACTIONS</span>
+          <div class="btech-badge" style="padding:0; overflow:hidden; background:transparent; border:none;"><img src="data:image/png;base64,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" alt="B.TECH" style="height:52px; width:auto; border-radius:12px; display:block;" /></div>
+        </div>
+        <div class="pill" style="background:rgba(255,255,255,0.14);">
+          <span class="dot-indicator dot-teal"></span>
+          Created by Training Team
+        </div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="hero-kicker" dir="ltr" style="text-align:right;">B.Tech • Sales Operations • CRM Assistant</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="dept-strip" id="deptStrip"></div>
+
+    <section class="panel">
+      <div class="field">
+        <label for="crmUrl">رابط الاستفسار من بروفايل العميل على CRM</label>
+        <input type="text" id="crmUrl" placeholder="http://crm-btech.b-tech.local/BTECH/main.aspx?..." />
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="deptSelect">1. تصنيف الاستفسار</label>
+          <select id="deptSelect"></select>
+        </div>
+        <div class="field">
+          <label for="caseSearch">2. بحث سريع في الكيسيس <span class="hint" id="caseCount"></span></label>
+          <input type="text" id="caseSearch" placeholder="ابحث باسم الكيس أو الكاتيجوري (يدعم الهمزات والأخطاء الإملائية)..." />
+        </div>
+        <div class="field">
+          <label for="caseSelect">3. الكيس / الحالة</label>
+          <select id="caseSelect"></select>
+        </div>
+      </div>
+
+      <!-- Locked & Auto Inquiry Fields -->
+      <div class="locked-panel">
+        <div class="panel-title" style="margin-bottom:10px; font-size:0.92rem;">
+          <span>🔒 قيم الاستفسار التلقائية</span>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Case Source <span class="lock-tag">مقفول</span></label>
+            <input type="text" id="caseSource" value="Icall Team" readonly />
+          </div>
+          <div class="field">
+            <label>Priority <span class="lock-tag">مقفول</span></label>
+            <input type="text" id="priority" value="Medium" readonly />
+          </div>
+          <div class="field">
+            <label>Media Analysis <span class="lock-tag">مقفول</span></label>
+            <input type="text" id="mediaAnalysis" value="بي تك" readonly />
+          </div>
+          <div class="field">
+            <label>Inquiry Type <span class="lock-tag">تلقائي</span></label>
+            <input type="text" id="inquiryType" value="product" readonly />
+          </div>
+          <div class="field hidden" id="branchFieldWrap">
+            <label for="inquiryBranch">Inquiry Branch <span class="hint">(ابحث واختار)</span></label>
+            <input type="text" id="inquiryBranch" list="branchList" autocomplete="off" placeholder="اكتب اسم الفرع..." />
+            <datalist id="branchList"><option value="26th July"></option><option value="2Ain Shams"></option><option value="3Tanta Mall"></option><option value="Agami"></option><option value="Ain Shams"></option><option value="Ain Shams2 Outlet"></option><option value="Air Mall"></option><option value="AKKAD"></option><option value="Alamein Masa Mall"></option><option value="Alex_ Tusun"></option><option value="Alex_Loran_Mega_Store"></option><option value="Alex_Smouha"></option><option value="Almaza"></option><option value="AMWAJ19"></option><option value="AsafraAlex_2011"></option><option value="Assuit 2"></option><option value="Assuit_Mega_Store"></option><option value="Aswan Mega store"></option><option value="B.ONLINE"></option><option value="B.TECH El Helmya"></option><option value="B.TECH Fayoum 2"></option><option value="B.TECH GateWay Mall El Rehab"></option><option value="B.TECH Makadi Bay"></option><option value="B.TECH Malawi"></option><option value="B.TECH mini Dandy Mall"></option><option value="B.TECH STAFF"></option><option value="B.TECH X ASU"></option><option value="B.TECH X AUC"></option><option value="B.TECH X Fayoum"></option><option value="B.TECH X Mansoura"></option><option value="B.TECHX El Mandara"></option><option value="Banha_Mega_Store"></option><option value="BElectronics Hegaz"></option><option value="Beni Suef"></option><option value="Berket ElSabaa OUTLET"></option><option value="BTECH Mini Air Force House"></option><option value="BTECH mini Arab Contractors Club"></option><option value="BTECH mini Egyptian Shooting"></option><option value="BTECH mini Green Plaza Mall"></option><option value="BTECH Mini MPC"></option><option value="BTECH mini Teachers Club"></option><option value="Btech_Outlet_ Mohandesin"></option><option value="BTECHX 2Mansoura"></option><option value="BTECHX 45"></option><option value="B-TECHX CFC"></option><option value="BTECHX City Stars Mall"></option><option value="BTECHX CityCenter Alex"></option><option value="BTECHX CityCenterMaadi"></option><option value="BTECHX Dokki"></option><option value="BTECHX El Menia"></option><option value="BTECHX El Mosher Axis"></option><option value="BTECHX El Sherouk"></option><option value="BTECHX ElRehab Mall1"></option><option value="BTECHX ElRehab North"></option><option value="BTECHX ElShams Club"></option><option value="BTECHX GardeniaTagamo"></option><option value="BTECHX Gehan2 Dewaka"></option><option value="BTECHX Gihan3 Abasia"></option><option value="BTECHX Hegaz"></option><option value="BTECHX Ismailia Square"></option><option value="BTECHX Kafr El Dawar"></option><option value="BTECHX Kafr ElSheikh"></option><option value="BTECHX Kasr El Einy"></option><option value="BTECHX Maadi Grand Mall"></option><option value="BTECHX Mahala"></option><option value="BTECHX Manial"></option><option value="B-TECHX Mataria"></option><option value="BTECHX Midor"></option><option value="BTECHX Moharam Bek"></option><option value="BTECHX Obour2"></option><option value="BTECHX Ramses Station"></option><option value="BTECHX Roxcy"></option><option value="BTECHX Saad El Din El Shazly"></option><option value="BTECHX Safwa Zaid"></option><option value="BTECHX Shebin El koum"></option><option value="BTECHX Shinzo Abe"></option><option value="BTECHX Sidi Bishr"></option><option value="BTECHX Sohag"></option><option value="BTECHX Sporting Club"></option><option value="BTECHX St_Stephano Mall"></option><option value="B-TECHX Suez Rd"></option><option value="BTECHX The Yard Mall"></option><option value="BTECHX Triumph Tagamo"></option><option value="BTECHX Zagazig"></option><option value="CFC Mall"></option><option value="Damanhur"></option><option value="Dar El Salam"></option><option value="Delta Tanta Mega Store"></option><option value="Delta_Berket_ElSabaa"></option><option value="Delta_Dakernis"></option><option value="Delta_Quesna"></option><option value="Desouk"></option><option value="District5"></option><option value="Domyat"></option><option value="El Amiria"></option><option value="El Betash"></option><option value="El Betash OUTLET"></option><option value="El Faiyum"></option><option value="El Galaa"></option><option value="El kanater"></option><option value="El Mataria"></option><option value="El Menia Mega Store"></option><option value="El Mokattam"></option><option value="El Nozha"></option><option value="El Sadat"></option><option value="El Sayeda Zainab"></option><option value="El Souf"></option><option value="El Tagamo Mega Store 2"></option><option value="El Tagamo Mega Store1"></option><option value="El Tahrir"></option><option value="El Zaher"></option><option value="Elagamy2"></option><option value="ElBahr ElAzam"></option><option value="ElSoudan Street"></option><option value="Etihad Club"></option><option value="Faisal"></option><option value="Fakous"></option><option value="Flag Mall"></option><option value="Gesr El Suez"></option><option value="Gona"></option><option value="Hadayek"></option><option value="Haram"></option><option value="Hassan El Maamon"></option><option value="Helwan Outlet"></option><option value="HQ Call Center"></option><option value="Imbaba"></option><option value="Ismailia"></option><option value="Ismalia2 OUTLET"></option><option value="Kafr El Zayat"></option><option value="Kasr El Einy"></option><option value="Luxor"></option><option value="Maadi"></option><option value="Mahalla"></option><option value="Makram Ebaid"></option><option value="Mall Of Arabia"></option><option value="Mall OF Egypt"></option><option value="Mall Of October"></option><option value="Mansoura"></option><option value="Marassi-North-Coast"></option><option value="Marina 2"></option><option value="Marina Kaian"></option><option value="Masara"></option><option value="Mega Alex Sidi Gaber"></option><option value="Mega Assuit Outlet"></option><option value="Mega Aswan Outlet"></option><option value="Mega Banha Outlet"></option><option value="Mega El Dahar OUTLET"></option><option value="MEGA ElDahar"></option><option value="Mega Fisal"></option><option value="Mega Fisal OUTLET"></option><option value="Mega Helwan"></option><option value="Mega Louran Outlet"></option><option value="Mega Maadi Outlet"></option><option value="Mega October Outlet"></option><option value="Mega Shubra El Kheima"></option><option value="Mega Tanta OUTLET"></option><option value="Mega Zagazig Outlet"></option><option value="Misr Al Gadida"></option><option value="Nagaa Hamadi Mega Store"></option><option value="Nagaa Hamadi OUTLET"></option><option value="New Damanhour"></option><option value="New Domyat"></option><option value="New Imbaba OUTLET"></option><option value="New Roxy"></option><option value="New Sohag"></option><option value="Oraby"></option><option value="OUTLETSalah Salem Mega"></option><option value="Port Said"></option><option value="Qalyub"></option><option value="Qena"></option><option value="Ras Ghareb"></option><option value="Roxy"></option><option value="Salah_Salim_Mega_Store"></option><option value="Sharm_Mega_Mall"></option><option value="Shebin El Koum"></option><option value="Sheraton"></option><option value="Shobra"></option><option value="Shubra El-Kheima Outlet"></option><option value="Sky Mall El Sherouk"></option><option value="Sohag"></option><option value="Sohag OUTLET"></option><option value="Suez Mega store"></option><option value="Suez Mega Store OUTLET"></option><option value="Suez_Branch"></option><option value="Tagamoo Mega Store 2 Outlet"></option><option value="Tanta"></option><option value="Town Center El Salam"></option><option value="Uni Mall El Obour"></option><option value="Winget"></option><option value="Zagazig_Mega_Store"></option><option value="Zahra El Asher"></option><option value="Zayton"></option><option value="BTECH mini Gzirt El Ward stop"></option></datalist>
+          </div>
+          <div class="field">
+            <label>Call center Category <span class="lock-tag">تلقائي</span></label>
+            <input type="text" id="ccCategory" readonly />
+          </div>
+          <div class="field">
+            <label>Call center analysis <span class="lock-tag">تلقائي</span></label>
+            <input type="text" id="ccAnalysis" readonly />
+          </div>
+          <div class="field">
+            <label>Closure Code <span class="lock-tag">تلقائي</span></label>
+            <input type="text" id="closureCode" value="استفسار" readonly />
+          </div>
+          <div class="field">
+            <label>Inquiry Category <span class="lock-tag">تلقائي</span></label>
+            <input type="text" id="inquiryCategory" value="ادارة استفسار" readonly />
+          </div>
+          <div class="field">
+            <label>Payment Type <span class="lock-tag">ديناميكي</span></label>
+            <select id="paymentMethodSelect">
+              <option value="Sales" selected>Sales</option>
+              <option value="Installment">Installment</option>
+              <option value="Cash">Cash</option>
+              <option value="Visa">Visa</option>
+              <option value="Marketplace">Marketplace</option>
+              <option value="value">value</option>
+              <option value="mylo">mylo</option>
+              <option value="halaan">halaan</option>
+              <option value="aman">aman</option>
+              <option value="souhoola">souhoola</option>
+              <option value="contact">contact</option>
+              <option value="شركة كليفر">شركة كليفر</option>
+              <option value="شركه ترو">شركه ترو</option>
+            </select>
+            <div class="hint" id="paymentRuleHint" style="margin-top:4px; color:#1E40AF; font-weight:700;"></div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:4px;">
+          <div class="field hidden" id="productCodeWrap">
+            <label for="productCode">كود المنتج</label>
+            <input type="text" id="productCode" placeholder="اكتب كود المنتج" />
+          </div>
+          <div class="field" id="orderNumberWrap">
+            <label for="orderNumber">رقم الطلب OMS <span class="hint">(يظهر حسب الكيس)</span></label>
+            <input type="text" id="orderNumber" placeholder="مثال: 509597053 (اتركه فارغاً لو مفيش)" />
+          </div>
+          <div class="field hidden" id="userDefined1Wrap">
+            <label for="userDefined1Field">User defined 1 <span class="hint">(رقم OMS لو متوفر — يظل فارغاً لو مفيش)</span></label>
+            <input type="text" id="userDefined1Field" placeholder="اتركه فارغاً لو مفيش رقم طلب" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="contactPhone">Contact Person Number <span class="hint">(موبايل 11 رقم)</span></label>
+          <input type="text" id="contactPhone" inputmode="numeric" maxlength="11" placeholder="مثال: 010XXXXXXXX" />
+          <div class="hint">لازم رقم واحد على الأقل من الاتنين.</div>
+        </div>
+        <div class="field">
+          <label for="homePhone">Home Phone Number <span class="hint">(أرضي بكود المحافظة)</span></label>
+          <input type="text" id="homePhone" inputmode="numeric" maxlength="10" placeholder="مثال: 02XXXXXXXX أو 03XXXXXXX" />
+        </div>
+      </div>
+
+      <!-- Product Panel (Inquiry Rules) -->
+      <div class="product-panel">
+        <div class="panel-title" style="color:#92400E; margin-bottom:10px;">
+          <span>📦 قواعد اختيار خانة Product في الاستفسارات</span>
+        </div>
+        <div class="rules-box">
+          <strong>أولوية اختيار المنتج في الاستفسارات:</strong>
+          <ul>
+            <li><strong>1.</strong> الأولوية الأولى: <strong>المنتج نفسه</strong>.</li>
+            <li><strong>2.</strong> لو المنتج Invalid / Invalid Product: اختار أي منتج من <strong>نفس البراند</strong> بغض النظر.</li>
+            <li><strong>3.</strong> لو البراند كله مش موجود: مسموح اختيار <code>Test</code> كبديل أخير في الاستفسارات فقط.</li>
+            <li><strong>ملاحظة الشيت:</strong> <span id="sheetProductRule">اكتب اسم المنتج</span></li>
+          </ul>
+        </div>
+        <div class="hint" id="caseNoteHint"></div>
+      </div>
+
+      <!-- Reason -->
+      <div class="field" style="margin-top:16px;">
+        <label for="reasonField">
+          <span>Reason (صيغة الاستفسار)</span>
+          <span class="hint" id="reasonHint"></span>
+        </label>
+        <textarea id="reasonField"></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button type="button" class="btn-primary" id="openFormBtn">افتح الفورم على CRM</button>
+        <button type="button" class="btn-secondary" id="copyReasonBtn">نسخ الـ Reason</button>
+        <button type="button" class="btn-secondary" id="copyLinkBtn">نسخ الرابط</button>
+        <button type="button" class="btn-reset" id="resetBtn">إعادة تعيين</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>Inquiry CRM Case Link Tool • v2.4 — B.Tech • iCall</div>
+    <div class="credit-badge">✨ Created by Training Team</div>
+  </footer>
+
+  <script>
+    const INQUIRY_CASES = [{"sheet": "تسجيل - أتمام طلب شراء", "case": "عند ادارة استفسار العميل عن ماي ليست", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "ماى لست - كول سنتر", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "عند ادارة استفسار العميل عن نقاط برنامج ولاء العملاء", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "Loyalty program", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "عند تسجيل ميعاد تسليم لطلب كاش علي سيستم OMS طلب مبيعات", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "تم تسجيل طلب شراء كاش OMS", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Cash", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "عند تسجيل ميعاد تسليم لطلب كاش علي سيستم OMS طلب اونلاين", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "رقم الطلب او رقم الويب والعميل يريد .....", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "تم تسجيل طلب شراء كاش OMS", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Cash", "paymentNote": "", "phone": "رقم موبايل العميل", "note": "عدم الاتصال بالعملاء لمتابعه طلبات الشراء اي كانت حاله الطلب حيث يوجد اداره مخصصه لمتابعه الطلبات وعدم تكرار التواصل بالعملاء دون هدف"}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "تسجيل طلب شراء دفع فيزا", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "تم تسجيل طلب شراء كاش OMS", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Visa", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "تسجيل طلب شراء دفع ترو", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "تم تسجيل طلب شراء كاش OMS", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "شركه ترو", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "تسجيل طلب شراء دفع كليفر", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "تم تسجيل طلب شراء كاش OMS", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "شركة كليفر", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء كاش", "case": "عند اعتراض العميل علي تغير ميعاد التسليم لطلب كاش COD", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الغاء طلب شراء كاش", "ccAnalysis": "اعتراض تغيير ميعاد التسليم", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace شراء منتج ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء كاش", "case": "عند اعتراض العميل علي تاخير التسليم لطلب كاش COD", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الغاء طلب شراء كاش", "ccAnalysis": "اعتراض تأخير ميعاد التسليم ( لطلبات ال كاش فقط COD )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace شراء منتج ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء كاش", "case": "الغاء الطلب دون توضيح اسباب لطلب كاش COD", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الغاء طلب شراء كاش", "ccAnalysis": "رغبة العميل-دون ابداء اسباب ( لطلبات ال كاش فقط COD )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء كاش", "case": "الغاء طلب مكرر لطلب كاش COD", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الغاء طلب شراء كاش", "ccAnalysis": "طلب مكرر ( لطلبات ال كاش فقط COD )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء كاش", "case": "الغاء طلب لعدم توافر المنتج لطلب كاش COD", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الغاء طلب شراء كاش", "ccAnalysis": "عدم توافر المنتج ( لطلبات ال كاش فقط COD )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء كاش", "case": "الغاء طلب كاش لاعتراض العميل عن السعر لطلب كاش COD", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الغاء طلب شراء كاش", "ccAnalysis": "اعتراض علي اسعار ( لطلبات ال كاش فقط COD )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء كاش", "case": "الغاء الطلب كاش لاسبب اخري COD", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الغاء طلب شراء كاش", "ccAnalysis": "أخري ( لطلبات ال كاش فقط COD )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "متابعة شكوي", "case": "متابعه شكوي", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "متابعه شكوي", "ccAnalysis": "متابعه شكوي مبيعات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Installment علشان الطلب متكريت تقسيط\n2. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n3. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace علشان الطلب ماركت بليس\n5 . هنختارها على حسب شركة التمويل التى تم استخدمها بالطلب .\nاى حالة اخري بخلاف التعليمات الموجودة بالاعلى يتم اختيار Sales", "phone": "رقم موبايل العميل", "note": "· عندنا امكانية يا فندم انك تتابع شكوتك من خلال خدمة الواتس اب علي رقم 01286619966 (مش هنقولها في مكالمات ميلا / أو وقت الربب سواء سجلنا علي التراكر او العميل بيتابع وفيٍ تحديث)"}, {"sheet": "متابعه طلب", "case": "سؤال عن موعد الاستلام", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "متابعه طلب", "ccAnalysis": "تأكيد او معرفه موعد استلام منتج", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Installment علشان الطلب متكريت تقسيط\n2. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n3. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace علشان الطلب ماركت بليس\n5 . هنختارها على حسب شركة التمويل التى تم استخدمها بالطلب .", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "متابعه طلب", "case": "سؤال عن حالة الطلب ويتم اختيار بناء علي حالة الطلب علي ال RMS", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "متابعه طلب", "ccAnalysis": "التحصيل", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "متابعه طلب", "case": "سؤال عن حالة الطلب ويتم اختيار بناء علي حالة الطلب علي ال RMS", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "متابعه طلب", "ccAnalysis": "طلب مغلق", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "متابعه طلب", "case": "في حالة سؤال العميل عن متابعة طلب وكان موجود تحديث", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "متابعه طلب", "ccAnalysis": "Outage", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Installment علشان الطلب متكريت تقسيط\n2. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n3. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n4. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تعديل طلب شراء كاش", "case": "العميل يريد استبدال المنتج كاش", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تعديل طلب شراء كاش", "ccAnalysis": "استبدال منتج", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n3. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تعديل طلب شراء كاش", "case": "العميل يريد اضافة منتج كاش", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تعديل طلب شراء كاش", "ccAnalysis": "اضافة منتج", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n3. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تعديل طلب شراء كاش", "case": "العميل يريد تعديل ميعاد التسليم كاش", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تعديل طلب شراء كاش", "ccAnalysis": "تعديل ميعاد الاستلام", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n3. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تعديل طلب شراء كاش", "case": "العميل يريد حذف منتج كاش", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تعديل طلب شراء كاش", "ccAnalysis": "حذف منتج", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "هنختارها علي حسب طريقة الدفع اللي اتعمل بيها الطلب\n1. هنختارها Cash علشان الطلب متكريت كاش ماعدا الماركت بليس\n2. هنختارها Visa علشان الطلب متكريت بفــيزا ماعدا الماركت بليس\n3. هنختارها Marketplace علشان الطلب ماركت بليس", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "طرق الدفع وغرامات التاخير", "case": "لو العميل بيسال عن كود فوري او بيتاكد من الكود", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "طرق الدفع وغرامات التاخير", "ccAnalysis": "خدمة فورى", "closureCode": "استفسار", "inquiryCategory": "اداره استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "يتم تسجيل رقم موبايل العميل", "note": ""}, {"sheet": "طرق الدفع وغرامات التاخير", "case": "سؤال عن طرق الدفع المتاحة من خلال بي تيك", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "طرق الدفع وغرامات التاخير", "ccAnalysis": "طرق الدفع", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "طرق الدفع وغرامات التاخير", "case": "السؤال عن غرامات التقسيط", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "طرق الدفع وغرامات التاخير", "ccAnalysis": "غرامه التاخير", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "طرق الدفع وغرامات التاخير", "case": "خصم مادي مقابل دفع بافي الاقساط قبل تاريخ الاستحقاق", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "طرق الدفع وغرامات التاخير", "ccAnalysis": "خصم تعجيل دفع", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "طرق الدفع وغرامات التاخير", "case": "السؤال عن امكانية استلام اوراق المخالصات", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "طرق الدفع وغرامات التاخير", "ccAnalysis": "فواتير ومخالصات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "طرق الدفع وغرامات التاخير", "case": "السؤال عن الفواتير \\ المخالصات", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "طرق الدفع وغرامات التاخير", "ccAnalysis": "فواتير ومخالصات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "طرق الدفع وغرامات التاخير", "case": "السؤال عن رسائل خاطئه بعدم سداد القسط المستحق", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "اسئله عامه مبيعات واونلاين", "ccAnalysis": "شكاوى كول سنتر", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء ماركت بليس", "case": "عند اعتراض العميل علي تغير ميعاد التسليم ماركت بليس", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "بنكتب المنتج بنوضح انه ماركت بليس", "ccCategory": "الغاء طلب شراء ماركت بليس", "ccAnalysis": "اعتراض تغيير ميعاد التسليم", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم اختيار المنتج حسب استفسار العميل", "mediaAnalysis": "بي تك", "paymentType": "Marketplace", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء ماركت بليس", "case": "عند اعتراض العميل علي تاخير التسليم ماركت بليس", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "بنكتب المنتج بنوضح انه ماركت بليس", "ccCategory": "الغاء طلب شراء ماركت بليس", "ccAnalysis": "اعتراض تأخير ميعاد التسليم", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم اختيار المنتج حسب استفسار العميل", "mediaAnalysis": "بي تك", "paymentType": "Marketplace", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء ماركت بليس", "case": "الغاء الطلب دون توضيح اسباب ماركت بليس", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "بنكتب المنتج بنوضح انه ماركت بليس", "ccCategory": "الغاء طلب شراء ماركت بليس", "ccAnalysis": "رغبة العميل-دون ابداء اسباب", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم اختيار المنتج حسب استفسار العميل", "mediaAnalysis": "بي تك", "paymentType": "Marketplace", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء ماركت بليس", "case": "الغاء طلب مكرر ماركت بليس", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "بنكتب المنتج الماركت بليس", "ccCategory": "الغاء طلب شراء ماركت بليس", "ccAnalysis": "طلب مكرر", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم اختيار المنتج حسب استفسار العميل", "mediaAnalysis": "بي تك", "paymentType": "Marketplace", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء ماركت بليس", "case": "الغاء طلب لعدم توافر المنتج ماركت بليس", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "بنكتب المنتج بنوضح انه ماركت بليس", "ccCategory": "الغاء طلب شراء ماركت بليس", "ccAnalysis": "عدم توافر المنتج", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم اختيار المنتج حسب استفسار العميل", "mediaAnalysis": "بي تك", "paymentType": "Marketplace", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الغاء طلب شراء ماركت بليس", "case": "الغاء الطلب لاسباب اخري ماركت بليس", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "بنكتب المنتج بنوضح انه ماركت بليس", "ccCategory": "الغاء طلب شراء ماركت بليس", "ccAnalysis": "أخري", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم اختيار المنتج حسب استفسار العميل", "mediaAnalysis": "بي تك", "paymentType": "Marketplace", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "لو العميل بيسأل عن استفسار العميل عن ( ...........)العميل عن ( ...........)يخص قسم اخر وهحوله", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "تحويل الي قسم الصيانه", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "في حالة ان العميل لم يذكر استفساره والخط انقطع", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "انقطاع الخط", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "استفسار العميل عن ( ...........)العميل عن ( ...........)عن امكانية استبدال منتج قديم بجديد", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "استبدال منتج قديم بجديد", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "في حالة اتصال العميل علي بي تك بالخطأ", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "رقم خطأ", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "أخري", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "أخري", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "ارقام شركات اخري ماعدا شركة اوشن", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "اسم الشركة او اسم الوكيل", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "ارقام شركات اخري", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "ارقام الشركة الوكيله لشركة اوشن", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "أستفسارات منتجات أوشن / Ocean", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "مدرسة بي تك", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "مدرسة بي تك", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "رسائل الصيانة الوقائية", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "عرض الصيانه الوقائية", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "الصيانة الوقائية MDA", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "SMS", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "نختارها لو العميل سأل او قولنا الخدمة تك كير", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "Tech Care خدمات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "يتم تسجيل رقم موبايل العميل", "note": ""}, {"sheet": "أسئله عامه مبيعات و اون لاين", "case": "في حال سوال العميل خدمه التخزين (حفظ الامانات)", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "خدمه التخزين", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "يتم تسجيل رقم موبايل العميل", "note": ""}, {"sheet": "Deelz", "case": "Deelz", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "Deelz", "ccAnalysis": "علي حسب سؤال العميل \nDeelz\nاستفسار عن خدمات ديل \nاستفسار عن سعر او تفاصيل منتج \nاستفسار عن فتح حساب \nعروض ديل", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "يتم تسجيل رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "مواعيد عمل واماكن الفروع & فروع الاوت ليت", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "Branch", "inquiryBranch": "اسم الفرع", "reason": "دايما استفسار العميل عن ( ...........)/ ولو اسم الفرع مش موجود علي CRM نكتبه", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "فروع", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "سؤال عن عرض اسعار للشركات فقط", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "عروض أسعار", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "سؤال عن عروض اوتليت", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "عروض أوتليت", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "سؤال عن عروض متوفرة علي الاونلاين", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "عروض اون لاين", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتاكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "عروض تجهيز اوتيل / شركة / منتجع .. الخ", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "عروض شركات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "سؤال عن سعر او موصفات او عروض منتج كول سنتر او فرع او تيلدا او فاواتشر", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "معلومات / أسعار / مواصفات المنتجات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "السؤال عن امكانيه شركة تتعاقد مع بي تك", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "اداره تعاقدات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "سؤال عن هديه مع منتج", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "هديه", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "ان السؤال عن منتج غير متوفر في بي تك", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "منتج غير متوفر", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "في حالة سؤال العميل عن اسعار و مواصفات و يوجد تحديث علي oms \\ website", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "عدم امكانيه تسجيل طلب شراء على الموقع", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "في حالة سؤال العميل او تم ابلاغ العميل بعرض شاهد VIP - شاشات العربي", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "عروض /ومنتجات / خدمات/ فروع بي تيك", "ccAnalysis": "عرض شاهد", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "عروض ومنتجات خدمات فروع", "case": "عند البحث والمنتج غير متوفر بمنطقة التسليم", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "ادارة استفسار العميل عن ( ...........)", "ccCategory": "عروض / منتجات / خدمات / فروع بي تك", "ccAnalysis": "منتج غير متوفر في منطقه التسليم", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "السؤال لاي شئ يخص ميلا من بي تك", "case": "في حاله السؤال عن اي شئ يخص ميلا", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "تحويل الي قسم ميلا", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الاستبدال والاسترجاع", "case": "استلم مواصفات مختلفة وهنسجل استفسار", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الاستبدال والاسترجاع", "ccAnalysis": "مواصفات مختلفه", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الاستبدال والاسترجاع", "case": "عنده نقص مشتملات وهنسجل استفسار", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الاستبدال والاسترجاع", "ccAnalysis": "نقص مشتملات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الاستبدال والاسترجاع", "case": "عنده عيب صناعة وهنسجل استفسار", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الاستبدال والاسترجاع", "ccAnalysis": "عيب صناعه", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الاستبدال والاسترجاع", "case": "عنده كسر او خبط وهنسجل استفسار", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الاستبدال والاسترجاع", "ccAnalysis": "كسر و خبط", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الاستبدال والاسترجاع", "case": "معندوش سبب للاستبدال او الاسترجاع وهنسجل استفسار", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "الاستبدال والاسترجاع", "ccAnalysis": "بدون سبب", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تحميل مصاريف بنكية والدفع فيزا", "case": "طرق الدفع فروع - ابلكيشن", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن ( ...........)", "ccCategory": "ــــــــــــــــطرق الدفع ـــــــــــــــــــــــــــــ", "ccAnalysis": "طرق الدفع و غرامات التأخير", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "خدمات تيك كير", "case": "خدمات تيك كير", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار خدمة تك كير", "ccCategory": "خدمات تيك كير", "ccAnalysis": "استفسار", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم كتابه اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم الموبايل", "note": ""}, {"sheet": "استفسار عن ضريبة الموبايل", "case": "استفسار عن ضريبة الموبايل", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار عن ضريبه الموبايلات", "ccCategory": "أسئله عامه مبيعات و اون لاين", "ccAnalysis": "استفسار عن ضريبة الموبايل", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم كتابه اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم الموبايل", "note": ""}, {"sheet": "اعتراض علي سعر منتج", "case": "اعتراض علي سعر منتج", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "يرجى اختيار وسيلة الدفع: كاش – فاليو - سهولة - مايلو- أمان - كليفر – حالًا - موجو – ترو – سفن - كونتكت", "ccCategory": "اعتراض علي سعر منتج", "ccAnalysis": "كاش/ تقسيط", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم كتابه اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم الموبايل", "note": ""}, {"sheet": "التحصيل و اداره التحصيل", "case": "يتم اختياره في حاله سؤال العميل عن المدة المتبقيه في القسط او التأكيد علي قيمه القسط او شىء يتعلق بالتحصيل نفسه .\nو سيتم الرد خلال 24 ساعه عمل من تاريخ التسجيل .", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار عن عن المدة المتبقيه في القسط او التأكيد علي قيمه القسط او شىء يتعلق بالتحصيل نفسه", "ccCategory": "متابعه طلب", "ccAnalysis": "التحصيل", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم كتابه اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم الموبايل", "note": ""}, {"sheet": "التحصيل و اداره التحصيل", "case": "يتم تسجيلها في حاله واحده فقط وهو تلقي اتصال من اداره التحصيل بالفاظ مسيئه او يريد التواصل مع اداره التحصيل لوجود نزاع قضائي او اى شىء يتعلق بالاداره نفسها . \nو سيتم الرد خلال 24 ساعه عمل من تاريخ التسجيل .", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "اسلوب موظف التحصيل", "ccCategory": "متابعه طلب", "ccAnalysis": "ادارة التحصيل", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم كتابه اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم الموبايل", "note": ""}, {"sheet": "المبيعات الخارجية", "case": "في حالة طلب عميل تكويد شركة جديدة للشراء بإسم الشركة", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "يريد شراء منتجات بإسم الشركة ويريد تكويد الشركة \n1. اسم الشركة\n2. اسم المفوض\n3. رقم البطاقة الضريبية\n4. ايميل الشركة\n5. رقم تليفون المفوض\n6. عنوان الشركة", "ccCategory": "مبيعات خارجية", "ccAnalysis": "طلب تكويد شركه", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "المبيعات الخارجية", "case": "شركة مكودة بالفعل والعميل يريد شراء منتجات", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "شركة مكودة بالفعل والعميل يريد شراء منتجات\n1. اسم الشركة\n2. اسم المفوض\n3. رقم تليفون المفوض\n4. عنوان الشركة", "ccCategory": "مبيعات خارجية", "ccAnalysis": "طلب مبيعات خارجيه", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "Test", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "مايلو إعتراض على مصاريف إدارية", "case": "عند إبلاغ العميل أنه معترض على المصاريف أو الرسوم الإدارية الخاصة بعروض مايلو", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "العميل معترض على المصاريف أو الرسوم الإدارية الخاصة بعروض مايلو\nرقم موبيل العميل : ............\nرقم الطلب OMS", "ccCategory": "Mylo", "ccAnalysis": "اعتراض على قيمه المصاريف الادارية", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم كتابه اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "إنقطاع إشتراك Bein Sport", "case": "إنقطاع إشتراك Bein Sport", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "إنقطاع إشتراك Bein Sport", "ccCategory": "اسئله عامه مبيعات واونلاين", "ccAnalysis": "شكاوى كول سنتر", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم كتابه اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم الموبايل", "note": ""}, {"sheet": "استفسارات العميل عن عرض الساعة", "case": "عند استفسار العميل عن عرض ساعة الحظ .", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "عميل بيتفسر عن عروض ساعة الحظ", "ccCategory": "عرض الساعة", "ccAnalysis": "عروض الكول سنتر", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "يتم كتابه اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "طلب شراء كاش (فاليو)", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن طلب شراء كاش (فاليو)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "طلب شراء كاش ( فاليو )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "value", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "طلب شراء كاش (سهوله)", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن طلب شراء كاش (سهوله)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "طلب شراء كاش ( سهوله )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "souhoola", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "طلب شراء كاش (كونتكت)", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن طلب شراء كاش (كونتكت)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "طلب شراء كاش ( كونتكت )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "contact", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "طلب شراء كاش (حالا)", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن طلب شراء كاش (حالا)", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "طلب شراء كاش ( حالا )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "halaan", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "تسجيل - أتمام طلب شراء", "case": "طلب كاش (مايلو)", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن طلب كاش (مايلو) - رقم الطلب OMS", "ccCategory": "تسجيل / أتمام طلب شراء", "ccAnalysis": "طلب كاش ( مايلو )", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "mylo", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "خدمات تيك كير", "case": "استفسار عن الضمان الاضافي", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن الضمان الاضافي", "ccCategory": "خدمات تيك كير", "ccAnalysis": "استفسار عن الضمان الاضافي", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "خدمات تيك كير", "case": "صيانه وقائيه للاجهزة المنزليه", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن صيانة وقائية للأجهزة المنزلية", "ccCategory": "خدمات تيك كير", "ccAnalysis": "صيانه وقائيه للاجهزة المنزليه", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "خدمات تيك كير", "case": "صيانه وقائيه للتكييفات", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن صيانة وقائية للتكييفات", "ccCategory": "خدمات تيك كير", "ccAnalysis": "صيانه وقائيه للتكييفات", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "خدمات تيك كير", "case": "نقل بيانات / سوفت وير / تحميل برامج", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن نقل بيانات / سوفت وير / تحميل برامج", "ccCategory": "خدمات تيك كير", "ccAnalysis": "نقل بيانات / سوفت وير / تحميل برامج", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Sales", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "فاليو", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل فاليو", "ccCategory": "شركات تمويليه", "ccAnalysis": "فاليو", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "value", "paymentNote": "", "phone": "رقم موبايل العميل", "note": "في حالة عدم الاستلام من فاليو (ValU على OMS) يتم تسجيل استفسار مغلق شركات تمويليه فاليو"}, {"sheet": "الشركات التمويليه", "case": "سهوله", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل سهوله", "ccCategory": "شركات تمويليه", "ccAnalysis": "سهوله", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "souhoola", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "حالا", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل حالا", "ccCategory": "شركات تمويليه", "ccAnalysis": "حالا", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "halaan", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "كونتكت", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل كونتكت", "ccCategory": "شركات تمويليه", "ccAnalysis": "كونتكت", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "contact", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "أمان", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل أمان", "ccCategory": "شركات تمويليه", "ccAnalysis": "أمان", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "aman", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "مايلو", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل مايلو", "ccCategory": "شركات تمويليه", "ccAnalysis": "مايلو", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "mylo", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "Seven", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل Seven", "ccCategory": "شركات تمويليه", "ccAnalysis": "Seven", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "Installment", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "كليفر", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل كليفر", "ccCategory": "شركات تمويليه", "ccAnalysis": "كليفر", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "شركة كليفر", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "TRU", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل TRU", "ccCategory": "شركات تمويليه", "ccAnalysis": "TRU", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "شركه ترو", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}, {"sheet": "الشركات التمويليه", "case": "ترو", "caseSource": "Icall Team", "priority": "Medium", "inquiryType": "product", "inquiryBranch": "", "reason": "استفسار العميل عن شركة التمويل ترو", "ccCategory": "شركات تمويليه", "ccAnalysis": "ترو", "closureCode": "استفسار", "inquiryCategory": "ادارة استفسار", "productRule": "اكتب اسم المنتج", "mediaAnalysis": "بي تك", "paymentType": "شركه ترو", "paymentNote": "", "phone": "رقم موبايل العميل", "note": ""}];
+
+    const deptStrip = document.getElementById('deptStrip');
+    const deptSelect = document.getElementById('deptSelect');
+    const caseSearch = document.getElementById('caseSearch');
+    const caseSelect = document.getElementById('caseSelect');
+    const caseCount = document.getElementById('caseCount');
+    const totalCasesPill = document.getElementById('totalCasesPill');
+
+    const caseSourceEl = document.getElementById('caseSource');
+    const priorityEl = document.getElementById('priority');
+    const mediaAnalysisEl = document.getElementById('mediaAnalysis');
+    const inquiryTypeEl = document.getElementById('inquiryType');
+    const ccCategoryEl = document.getElementById('ccCategory');
+    const ccAnalysisEl = document.getElementById('ccAnalysis');
+    const closureCodeEl = document.getElementById('closureCode');
+    const inquiryCategoryEl = document.getElementById('inquiryCategory');
+    const paymentMethodSelect = document.getElementById('paymentMethodSelect');
+    const paymentRuleHint = document.getElementById('paymentRuleHint');
+    const branchFieldWrap = document.getElementById('branchFieldWrap');
+    const inquiryBranchEl = document.getElementById('inquiryBranch');
+    const orderNumberEl = document.getElementById('orderNumber');
+    const orderNumberWrap = document.getElementById('orderNumberWrap');
+    const userDefined1Wrap = document.getElementById('userDefined1Wrap');
+    const userDefined1FieldEl = document.getElementById('userDefined1Field');
+    const productInputEl = document.getElementById('productInput');
+    const sheetProductRuleEl = document.getElementById('sheetProductRule');
+    const caseNoteHintEl = document.getElementById('caseNoteHint');
+    const reasonFieldEl = document.getElementById('reasonField');
+    const reasonHintEl = document.getElementById('reasonHint');
+    const statusMsg = document.getElementById('statusMsg');
+
+
+    function normalizeArabic(text) {
+      return (text || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getSheetStats() {
+      const counts = { 'الكل': INQUIRY_CASES.length };
+      INQUIRY_CASES.forEach(c => {
+        counts[c.sheet] = (counts[c.sheet] || 0) + 1;
+      });
+      return counts;
+    }
+
+    function renderDeptStrip() {
+      const counts = getSheetStats();
+      const orderedKeys = ['الكل'].concat(
+        Object.keys(counts)
+          .filter(k => k !== 'الكل')
+          .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, 'ar'))
+      );
+      deptStrip.innerHTML = '';
+      orderedKeys.forEach(s => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'dept-card' + (deptSelect.value === s ? ' active' : '');
+        const label = s === 'الكل' ? 'الكل' : s.trim();
+        card.innerHTML = `
+          <span class="dept-card-title">${label}</span>
+          <span class="dept-card-meta">${counts[s]}</span>
+        `;
+        card.addEventListener('click', () => {
+          deptSelect.value = s;
+          renderDeptStrip();
+          populateCases();
+        });
+        deptStrip.appendChild(card);
+      });
+    }
+
+    function populateDepartments() {
+      const counts = getSheetStats();
+      deptSelect.innerHTML = '';
+      Object.keys(counts).forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = `${s.trim()} (${counts[s]})`;
+        deptSelect.appendChild(opt);
+      });
+      deptSelect.value = 'الكل';
+      renderDeptStrip();
+    }
+
+    let filteredCases = [];
+
+    function populateCases() {
+      const sheet = deptSelect.value || 'الكل';
+      const normQ = normalizeArabic(caseSearch.value);
+      const words = normQ ? normQ.split(' ') : [];
+
+      filteredCases = INQUIRY_CASES.filter(c => {
+        const matchSheet = (sheet === 'الكل' || c.sheet === sheet);
+        const hay = normalizeArabic(`${c.case} ${c.ccCategory} ${c.ccAnalysis} ${c.sheet}`);
+        const matchQ = (!normQ || words.every(w => hay.includes(w)));
+        return matchSheet && matchQ;
+      });
+
+      caseCount.textContent = `(${filteredCases.length})`;
+      caseSelect.innerHTML = '';
+      filteredCases.forEach((c, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = (c.case.trim() === (c.ccAnalysis || "").trim()) ? c.case : `${c.case} — [${c.ccAnalysis || c.ccCategory}]`;
+        caseSelect.appendChild(opt);
+      });
+
+      if (filteredCases.length > 0) {
+        applyCase(filteredCases[0]);
+      }
+    }
+
+    function applyCase(c) {
+      caseSourceEl.value = 'Icall Team';
+      priorityEl.value = c.priority || 'Medium';
+      mediaAnalysisEl.value = c.mediaAnalysis || 'بي تك';
+      inquiryTypeEl.value = c.inquiryType || 'product';
+      ccCategoryEl.value = c.ccCategory || '';
+      ccAnalysisEl.value = c.ccAnalysis || '';
+      closureCodeEl.value = c.closureCode || 'استفسار';
+      inquiryCategoryEl.value = c.inquiryCategory || 'ادارة استفسار';
+      sheetProductRuleEl.textContent = c.productRule || 'اكتب اسم المنتج';
+      caseNoteHintEl.textContent = c.note ? `ملاحظة: ${c.note}` : '';
+
+      const isBranchCase = normalizeArabic(c.inquiryType).includes('branch') || normalizeArabic(c.ccAnalysis).includes('فروع');
+      branchFieldWrap.classList.toggle('hidden', !isBranchCase);
+      inquiryBranchEl.value = '';
+
+      const allowedPay = ['Sales', 'Installment', 'Cash', 'Visa', 'Marketplace', 'value', 'mylo', 'halaan', 'aman', 'souhoola', 'contact', 'شركة كليفر', 'شركه ترو'];
+      if (allowedPay.includes(c.paymentType)) {
+        paymentMethodSelect.value = c.paymentType;
+      } else {
+        paymentMethodSelect.value = 'Sales';
+      }
+      paymentRuleHint.textContent = c.paymentNote
+        ? 'حسب طريقة الدفع بالطلب (متاح للتعديل)'
+        : `افتراضي ${paymentMethodSelect.value} — متاح للتعديل`;
+
+      syncOrderVisibility(c);
+      const ord = orderNumberEl.value.trim();
+      if (userDefined1FieldEl && !userDefined1Wrap.classList.contains('hidden') && !userDefined1FieldEl.value.trim() && ord) {
+        userDefined1FieldEl.value = ord;
+      }
+      const words = ' ' + (c.ccAnalysis || '').replace(/[()\/]/g, ' ').replace(/\s+/g, ' ') + ' ';
+      const payWords = [['فاليو','value'],['سهوله','souhoola'],['كونتكت','contact'],['حالا','halaan'],['أمان','aman'],['مايلو','mylo'],['كليفر','شركة كليفر'],['ترو','شركه ترو'],['TRU','شركه ترو'],['فيزا','Visa'],['ماركت بليس','Marketplace'],['تقسيط','Installment'],['التقسيط','Installment'],['كاش','Cash']];
+      const found = payWords.find(([w]) => words.includes(' ' + w + ' '));
+      if (found && !['Visa', 'شركه ترو', 'شركة كليفر'].includes(c.paymentType) && !words.includes(' كاش تقسيط ')) {
+        paymentMethodSelect.value = found[1];
+        paymentRuleHint.textContent = `حسب الـ Analysis: ${found[1]} — متاح للتعديل`;
+      }
+      let rText = c.reason || '';
+      if (ord) rText = rText.replace('رقم الطلب', 'رقم الطلب: ' + ord);
+      reasonFieldEl.value = rText.replace(/[()（）]/g, '').replace(/\.{2,}|…/g, '').replace(/[ \t]+/g, ' ').replace(/ +$/gm, '').trim();
+      const locked = !!(found && !words.includes(' كاش تقسيط ')) || (!c.paymentNote && c.paymentType !== 'Sales');
+      paymentMethodSelect.disabled = locked;
+      if (locked) paymentRuleHint.textContent = `${paymentMethodSelect.value} — مقفول حسب الكيس`;
+      currentCase = c;
+      applyTemplate(c);
+      reasonHintEl.textContent = c.sheet.trim();
+    }
+
+    let currentCase = null, autoReason = '';
+    const productCodeEl = document.getElementById('productCode');
+
+    function orderKind(c) {
+      if (/متابعه\s+طلب/.test(c.sheet) && c.ccAnalysis !== 'التحصيل') return 'متابعه طلب';
+      if (c.sheet.includes('تسجيل') && /طلب (شراء|كاش)/.test(c.ccAnalysis)) return 'تسجيل طلب شراء';
+      return '';
+    }
+
+    function applyTemplate(c) {
+      const kind = orderKind(c);
+      document.getElementById('productCodeWrap').classList.toggle('hidden', !kind);
+      if (kind) {
+        orderNumberWrap.classList.remove('hidden');
+        reasonFieldEl.value = `${kind}\nرقم الطلب / ${orderNumberEl.value.trim()}\nكود المنتج / ${productCodeEl.value.trim()}`;
+      } else if (['تحويل الي قسم الصيانه', 'انقطاع الخط', 'رقم خطأ'].includes(c.ccAnalysis)) {
+        reasonFieldEl.value = c.ccAnalysis;
+      }
+      autoReason = reasonFieldEl.value;
+    }
+
+    [orderNumberEl, productCodeEl].forEach(el => el.addEventListener('input', () => {
+      if (currentCase && orderKind(currentCase)) applyTemplate(currentCase);
+    }));
+
+    paymentMethodSelect.addEventListener('change', () => {
+      if (!currentCase || orderKind(currentCase) !== 'تسجيل طلب شراء') return;
+      ccAnalysisEl.value = paymentMethodSelect.value === 'Visa' ? 'تم تسجيل طلب شراء كاش OMS' : currentCase.ccAnalysis;
+    });
+
+    function syncOrderVisibility(c) {
+      const sheetNorm = normalizeArabic(c.sheet || '');
+      const caseNorm = normalizeArabic(c.case || '');
+      const reasonNorm = normalizeArabic(c.reason || '');
+      const needsOrder =
+        sheetNorm.includes('متابعه طلب') ||
+        sheetNorm.includes('الغاء طلب') ||
+        sheetNorm.includes('تعديل طلب') ||
+        sheetNorm.includes('تسجيل - اتمام طلب') ||
+        sheetNorm.includes('مايلو') ||
+        caseNorm.includes('طلب') ||
+        reasonNorm.includes('oms');
+      const needsUserDefined1 =
+        sheetNorm.includes('متابعه طلب') ||
+        sheetNorm.includes('مايلو') ||
+        reasonNorm.includes('oms');
+
+      orderNumberWrap.classList.toggle('hidden', !needsOrder);
+      userDefined1Wrap.classList.toggle('hidden', !needsUserDefined1);
+    }
+
+    orderNumberEl.addEventListener('input', () => {
+      const val = orderNumberEl.value.trim();
+      if (userDefined1FieldEl && !userDefined1Wrap.classList.contains('hidden')) {
+        userDefined1FieldEl.value = val;
+      }
+    });
+
+    deptSelect.addEventListener('change', () => { renderDeptStrip(); populateCases(); });
+    caseSearch.addEventListener('input', populateCases);
+    caseSelect.addEventListener('change', () => {
+      const c = filteredCases[Number(caseSelect.value)];
+      if (c) applyCase(c);
+    });
+
+    function showStatus(msg) {
+      statusMsg.textContent = msg;
+      setTimeout(() => { statusMsg.textContent = ''; }, 3500);
+    }
+
+    const homePhoneEl = document.getElementById('homePhone');
+    const phoneEl = document.getElementById('contactPhone');
+    [phoneEl, homePhoneEl].forEach(el => el.addEventListener('input', () => {
+      el.value = el.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+    }));
+
+    const CRM_LOOKUPS = {"تسجيل / أتمام طلب شراء|ماى لست - كول سنتر":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["3d06038f-d59b-eb11-80e3-ad9f9eeb5583","ماي ليست - كول سنتر"]},"تسجيل / أتمام طلب شراء|Loyalty program":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["d3e8ec84-d59b-eb11-80e3-ad9f9eeb5583","Loyalty program"]},"تسجيل / أتمام طلب شراء|تم تسجيل طلب شراء كاش OMS":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["9f4a06f3-d59b-eb11-80e3-ad9f9eeb5583","تم تسجيل طلب شراء كاش OMS"]},"الغاء طلب شراء كاش|اعتراض تغيير ميعاد التسليم":{"c":["0def3473-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء كاش"],"a":["e2a6ec5e-d89b-eb11-80e3-ad9f9eeb5583","اعتراض تغيير ميعاد التسليم"]},"الغاء طلب شراء كاش|اعتراض تأخير ميعاد التسليم ( لطلبات ال كاش فقط COD )":{"c":["0def3473-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء كاش"],"a":["fbc6df5e-df9b-eb11-80d9-c340e8bf69f1","اعتراض تأخير ميعاد التسليم"]},"الغاء طلب شراء كاش|رغبة العميل-دون ابداء اسباب ( لطلبات ال كاش فقط COD )":{"c":["0def3473-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء كاش"],"a":["4b4107ee-da18-ef11-812b-86478323bcd6","رغبه عميل دون ابداء اسباب"]},"الغاء طلب شراء كاش|طلب مكرر ( لطلبات ال كاش فقط COD )":{"c":["0def3473-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء كاش"],"a":["d1435978-d89b-eb11-80e3-ad9f9eeb5583","طلب مكرر"]},"الغاء طلب شراء كاش|عدم توافر المنتج ( لطلبات ال كاش فقط COD )":{"c":["0def3473-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء كاش"],"a":["7d26fb84-d89b-eb11-80e3-ad9f9eeb5583","عدم توافر المنتج"]},"الغاء طلب شراء كاش|اعتراض علي اسعار ( لطلبات ال كاش فقط COD )":{"c":["0def3473-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء كاش"],"a":["e2b3659d-d89b-eb11-80e3-ad9f9eeb5583","اعتراض علي اسعار"]},"الغاء طلب شراء كاش|أخري ( لطلبات ال كاش فقط COD )":{"c":["0def3473-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء كاش"],"a":["0a1d766c-d89b-eb11-80e3-ad9f9eeb5583","أخري"]},"متابعه شكوي|متابعه شكوي مبيعات":{"c":["939965b8-7eb9-ec11-8109-bcf12c722511","متابعه شكوى"],"a":["e0c91715-7fb9-ec11-8109-bcf12c722511","متابعه شكوى مبيعات"]},"متابعه طلب|تأكيد او معرفه موعد استلام منتج":{"c":["fbb0253e-d29b-eb11-80e3-ad9f9eeb5583","متابعه طلب"],"a":["37363613-d69b-eb11-80e3-ad9f9eeb5583","تأكيد او معرفه موعد استلام منتج"]},"متابعه طلب|التحصيل":{"c":["fbb0253e-d29b-eb11-80e3-ad9f9eeb5583","متابعه طلب"],"a":["89bc7324-d69b-eb11-80e3-ad9f9eeb5583","التحصيل"]},"متابعه طلب|طلب مغلق":{"c":["fbb0253e-d29b-eb11-80e3-ad9f9eeb5583","متابعه طلب"],"a":["0e6af2d0-d69b-eb11-80e3-ad9f9eeb5583","طلب مغلق"]},"متابعه طلب|Outage":{"c":["fbb0253e-d29b-eb11-80e3-ad9f9eeb5583","متابعه طلب"],"a":["7f60418b-46b9-eb11-80da-d02e53500421","Outage"]},"تعديل طلب شراء كاش|استبدال منتج":{"c":["bf22c8b2-d29b-eb11-80d9-c340e8bf69f1","تعديل طلب شراء كاش"],"a":["26c85c16-d99b-eb11-80e3-ad9f9eeb5583","استبدال منتج"]},"تعديل طلب شراء كاش|اضافة منتج":{"c":["bf22c8b2-d29b-eb11-80d9-c340e8bf69f1","تعديل طلب شراء كاش"],"a":["af3ae221-d99b-eb11-80e3-ad9f9eeb5583","اضافة منتج"]},"تعديل طلب شراء كاش|تعديل ميعاد الاستلام":{"c":["bf22c8b2-d29b-eb11-80d9-c340e8bf69f1","تعديل طلب شراء كاش"],"a":["3998e929-d99b-eb11-80e3-ad9f9eeb5583","تعديل ميعاد الاستلام"]},"تعديل طلب شراء كاش|حذف منتج":{"c":["bf22c8b2-d29b-eb11-80d9-c340e8bf69f1","تعديل طلب شراء كاش"],"a":["e1d0f137-d99b-eb11-80e3-ad9f9eeb5583","حذف منتج"]},"طرق الدفع وغرامات التاخير|خدمة فورى":{"c":["04a1e3e4-d29b-eb11-80d9-c340e8bf69f1","طرق الدفع و غرامات التأخير"],"a":["aa248116-da9b-eb11-80e3-ad9f9eeb5583","خدمة فورى"]},"طرق الدفع وغرامات التاخير|طرق الدفع":{"c":["04a1e3e4-d29b-eb11-80d9-c340e8bf69f1","طرق الدفع و غرامات التأخير"],"a":["f4ca1e23-da9b-eb11-80e3-ad9f9eeb5583","طرق الدفع"]},"طرق الدفع وغرامات التاخير|غرامه التاخير":{"c":["04a1e3e4-d29b-eb11-80d9-c340e8bf69f1","طرق الدفع و غرامات التأخير"],"a":["b04c5a2b-da9b-eb11-80e3-ad9f9eeb5583","غرامه التاخير"]},"طرق الدفع وغرامات التاخير|خصم تعجيل دفع":{"c":["04a1e3e4-d29b-eb11-80d9-c340e8bf69f1","طرق الدفع و غرامات التأخير"],"a":["df524f3e-da9b-eb11-80d9-c340e8bf69f1","خصم تعجيل دفع"]},"طرق الدفع وغرامات التاخير|فواتير ومخالصات":{"c":["04a1e3e4-d29b-eb11-80d9-c340e8bf69f1","طرق الدفع و غرامات التأخير"],"a":["9ff3ba58-da9b-eb11-80d9-c340e8bf69f1","فواتير ومخالصات"]},"اسئله عامه مبيعات واونلاين|شكاوى كول سنتر":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["2e7cf745-db9b-eb11-80d9-c340e8bf69f1","شكاوى كول سنتر"]},"الغاء طلب شراء ماركت بليس|اعتراض تغيير ميعاد التسليم":{"c":["cbe49b85-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء ماركت بليس"],"a":["38004bd1-d89b-eb11-80e3-ad9f9eeb5583","اعتراض تغيير ميعاد التسليم"]},"الغاء طلب شراء ماركت بليس|اعتراض تأخير ميعاد التسليم":{"c":["cbe49b85-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء ماركت بليس"],"a":["cf0118ac-df9b-eb11-80d9-c340e8bf69f1","اعتراض تأخير ميعاد التسليم"]},"الغاء طلب شراء ماركت بليس|رغبة العميل-دون ابداء اسباب":{"c":["cbe49b85-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء ماركت بليس"],"a":["e9e7c2e0-d89b-eb11-80e3-ad9f9eeb5583","رغبة العميل-دون ابداء اسباب"]},"الغاء طلب شراء ماركت بليس|طلب مكرر":{"c":["cbe49b85-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء ماركت بليس"],"a":["5cd7c4e8-d89b-eb11-80e3-ad9f9eeb5583","طلب مكرر"]},"الغاء طلب شراء ماركت بليس|عدم توافر المنتج":{"c":["cbe49b85-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء ماركت بليس"],"a":["f7025ff9-d89b-eb11-80e3-ad9f9eeb5583","عدم توافر المنتج"]},"الغاء طلب شراء ماركت بليس|أخري":{"c":["cbe49b85-d29b-eb11-80e3-ad9f9eeb5583","الغاء طلب شراء ماركت بليس"],"a":["a4bf6606-d99b-eb11-80e3-ad9f9eeb5583","أخري"]},"أسئله عامه مبيعات و اون لاين|تحويل الي قسم الصيانه":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["b0fe582b-db9b-eb11-80d9-c340e8bf69f1","تحويل الي قسم الصيانه"]},"أسئله عامه مبيعات و اون لاين|انقطاع الخط":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["09fa3433-db9b-eb11-80d9-c340e8bf69f1","انقطاع الخط"]},"أسئله عامه مبيعات و اون لاين|استبدال منتج قديم بجديد":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["eadcd369-dc9b-eb11-80d9-c340e8bf69f1","استبدال منتج قديم بجديد"]},"أسئله عامه مبيعات و اون لاين|رقم خطأ":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["6cfa4471-dc9b-eb11-80d9-c340e8bf69f1","رقم خطأ"]},"أسئله عامه مبيعات و اون لاين|أخري":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["2fa6f0c9-f19d-eb11-80e3-ad9f9eeb5583","أخري"]},"أسئله عامه مبيعات و اون لاين|ارقام شركات اخري":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["f13326e5-9bfb-ec11-810f-b2cc4b955e3c","ارقام شركات اخري"]},"أسئله عامه مبيعات و اون لاين|أستفسارات منتجات أوشن / Ocean":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["55e3f70e-9441-ee11-8126-f02c57763e86","أستفسارات منتجات أوشن  / Ocean"]},"أسئله عامه مبيعات و اون لاين|مدرسة بي تك":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["47c72954-f531-ee11-8126-f02c57763e86","مدرسة بي تك"]},"أسئله عامه مبيعات و اون لاين|الصيانة الوقائية MDA":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["5467a8fa-5325-ee11-8126-f02c57763e86","الصيانة الوقائية MDA"]},"أسئله عامه مبيعات و اون لاين|Tech Care خدمات":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["ea6de3de-ea81-ed11-8113-a354cf7424ea","Tech Care خدمات"]},"أسئله عامه مبيعات و اون لاين|خدمه التخزين":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["7b690ce9-0953-ef11-812b-86478323bcd6","خدمه التخزين"]},"Deelz|علي حسب سؤال العميل \nDeelz\nاستفسار عن خدمات ديل \nاستفسار عن سعر او تفاصيل منتج \nاستفسار عن فتح حساب \nعروض ديل":{"c":["4b7fb607-f26b-ee11-8126-f02c57763e86","Deelz"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|فروع":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["3c0c71ed-d99b-eb11-80e3-ad9f9eeb5583","فروع"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|عروض أسعار":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["67cc2091-d99b-eb11-80e3-ad9f9eeb5583","عروض أسعار"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|عروض أوتليت":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["880ab699-d99b-eb11-80e3-ad9f9eeb5583","عروض أوتليت"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|عروض اون لاين":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["b5e919a9-d99b-eb11-80e3-ad9f9eeb5583","عروض اون لاين"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|عروض شركات":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["615675b2-d99b-eb11-80e3-ad9f9eeb5583","عروض شركات"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|معلومات / أسعار / مواصفات المنتجات":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["15c855c5-d99b-eb11-80e3-ad9f9eeb5583","اسعار / مواصفات المنتجات / معلومات"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|اداره تعاقدات":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["e9efa7d2-d99b-eb11-80e3-ad9f9eeb5583","اداره تعاقدات"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|هديه":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["fe0aeadf-d99b-eb11-80e3-ad9f9eeb5583","هديه"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|منتج غير متوفر":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["299a63fd-d99b-eb11-80e3-ad9f9eeb5583","منتج غير متوفر"]},"تسجيل / أتمام طلب شراء|عدم امكانيه تسجيل طلب شراء على الموقع":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["fee7ba14-d59b-eb11-80e3-ad9f9eeb5583","عدم امكانيه تسجيل طلب شراء على الموقع"]},"عروض /ومنتجات / خدمات/ فروع بي تيك|عرض شاهد":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["5397c67f-5172-ee11-8126-f02c57763e86","عرض شاهد"]},"عروض / منتجات / خدمات / فروع بي تك|منتج غير متوفر في منطقه التسليم":{"c":["9a0348d6-d29b-eb11-80d9-c340e8bf69f1","عروض / منتجات / خدمات / فروع بي تك"],"a":["caa79fc9-4f26-ef11-812b-86478323bcd6","منتج غير متوفر في منطقه التسليم"]},"أسئله عامه مبيعات و اون لاين|تحويل الي قسم ميلا":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["681ea170-112c-ec11-8106-cb9a0ee280c3","تحويل الي قسم ميلا"]},"الاستبدال والاسترجاع|مواصفات مختلفه":{"c":["aa677fa6-4a42-ed11-8111-925aaba7ebce","الاستبدال و الاسترجاع"],"a":["f61250bc-4a42-ed11-8111-925aaba7ebce","مواصفات مختلفه"]},"الاستبدال والاسترجاع|نقص مشتملات":{"c":["aa677fa6-4a42-ed11-8111-925aaba7ebce","الاستبدال و الاسترجاع"],"a":["1ce95ec2-4a42-ed11-8111-925aaba7ebce","نقص مشتملات"]},"الاستبدال والاسترجاع|عيب صناعه":{"c":["aa677fa6-4a42-ed11-8111-925aaba7ebce","الاستبدال و الاسترجاع"],"a":["33b5d8cf-4a42-ed11-8111-925aaba7ebce","عيب صناعه"]},"الاستبدال والاسترجاع|كسر و خبط":{"c":["aa677fa6-4a42-ed11-8111-925aaba7ebce","الاستبدال و الاسترجاع"],"a":["0a1431dd-4a42-ed11-8111-925aaba7ebce","كسر و خبط"]},"الاستبدال والاسترجاع|بدون سبب":{"c":["aa677fa6-4a42-ed11-8111-925aaba7ebce","الاستبدال و الاسترجاع"],"a":["1ce8fde3-4a42-ed11-8111-925aaba7ebce","بدون سبب"]},"ــــــــــــــــطرق الدفع ـــــــــــــــــــــــــــــ|طرق الدفع و غرامات التأخير":{"c":["04a1e3e4-d29b-eb11-80d9-c340e8bf69f1","طرق الدفع و غرامات التأخير"],"a":["f4ca1e23-da9b-eb11-80e3-ad9f9eeb5583","طرق الدفع"]},"خدمات تيك كير|استفسار":{"c":["f9e33d47-3802-f011-812c-fc523eed4565","خدمات تيك كير"]},"أسئله عامه مبيعات و اون لاين|استفسار عن ضريبة الموبايل":{"c":["80cf37f3-d29b-eb11-80d9-c340e8bf69f1","أسئله عامه مبيعات و اون لاين"],"a":["872c9645-c728-f011-812c-fc523eed4565","أستفسار عن ضريبه الموبايل"]},"اعتراض علي سعر منتج|كاش/ تقسيط":{"c":["1c30cf64-f75f-f111-813d-00224881299a","اعتراض علي سعر منتج"],"cash":["daf38c77-f75f-f111-813d-00224881299a","كاش"],"inst":["692a2e84-f75f-f111-813d-00224881299a","تقسيط"]},"متابعه طلب|ادارة التحصيل":{"c":["fbb0253e-d29b-eb11-80e3-ad9f9eeb5583","متابعه طلب"],"a":["9dc972e0-d69b-eb11-80e3-ad9f9eeb5583","ادارة التحصيل"]},"مبيعات خارجية|طلب تكويد شركه":{"c":["54e798b3-f307-f111-812c-fc523eed4565","مبيعات خارجيه"],"a":["3e2571c6-f307-f111-812c-fc523eed4565","طلب تكويد شركه"]},"مبيعات خارجية|طلب مبيعات خارجيه":{"c":["54e798b3-f307-f111-812c-fc523eed4565","مبيعات خارجيه"],"a":["652946d9-f307-f111-812c-fc523eed4565","طلب مبيعات خارجيه"]},"Mylo|اعتراض على قيمه المصاريف الادارية":{"c":["8c0df6de-f876-ee11-8126-f02c57763e86","Mylo"],"a":["2918bb7e-f976-ee11-8126-f02c57763e86","اعتراض علي قيمه المصاريف الادارية"]},"عرض الساعة|عروض الكول سنتر":{"c":["7399e658-a385-f111-813e-00224881299a","عرض الساعه"],"a":["69d7086d-a385-f111-813e-00224881299a","عروض الكول سنتر"]},"تسجيل / أتمام طلب شراء|طلب شراء كاش ( فاليو )":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["7ab558ea-5ca6-ef11-812c-fc523eed4565","طلب شراء كاش ( فاليو )"]},"تسجيل / أتمام طلب شراء|طلب شراء كاش ( سهوله )":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["e3710808-5da6-ef11-812c-fc523eed4565","طلب شراء كاش ( سهوله )"]},"تسجيل / أتمام طلب شراء|طلب شراء كاش ( كونتكت )":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["b6d92314-5da6-ef11-812c-fc523eed4565","طلب شراء كاش ( كونتكت )"]},"تسجيل / أتمام طلب شراء|طلب شراء كاش ( حالا )":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["4930e620-5da6-ef11-812c-fc523eed4565","طلب شراء كاش ( حالا )"]},"تسجيل / أتمام طلب شراء|طلب كاش ( مايلو )":{"c":["5ce0622d-d29b-eb11-80e3-ad9f9eeb5583","تسجيل / أتمام طلب شراء"],"a":["72983df4-84b5-f011-812c-fc523eed4565","طلب كاش ( مايلو )"]},"خدمات تيك كير|استفسار عن الضمان الاضافي":{"c":["f9e33d47-3802-f011-812c-fc523eed4565","خدمات تيك كير"],"a":["cec570b5-3802-f011-812c-fc523eed4565","استفسار عن الضمان الاضافي"]},"خدمات تيك كير|صيانه وقائيه للاجهزة المنزليه":{"c":["f9e33d47-3802-f011-812c-fc523eed4565","خدمات تيك كير"],"a":["3165ee93-3802-f011-812c-fc523eed4565","صيانه وقائيه للاجهزة المنزليه"]},"خدمات تيك كير|صيانه وقائيه للتكييفات":{"c":["f9e33d47-3802-f011-812c-fc523eed4565","خدمات تيك كير"],"a":["55845461-3802-f011-812c-fc523eed4565","صيانه وقائيه للتكييفات"]},"خدمات تيك كير|نقل بيانات / سوفت وير / تحميل برامج":{"c":["f9e33d47-3802-f011-812c-fc523eed4565","خدمات تيك كير"],"a":["8510220b-3a02-f011-812c-fc523eed4565","نقل بيانات / سوفت وير / تحميل برامج"]},"شركات تمويليه|فاليو":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["d7a5628e-0991-ef11-812c-fc523eed4565","فاليو"]},"شركات تمويليه|سهوله":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["3b30c79b-0991-ef11-812c-fc523eed4565","سهوله"]},"شركات تمويليه|حالا":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["696f33a4-0991-ef11-812c-fc523eed4565","حالا"]},"شركات تمويليه|كونتكت":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["2d6beeac-0991-ef11-812c-fc523eed4565","كونتكت"]},"شركات تمويليه|أمان":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["f4477659-c8c5-ef11-812c-fc523eed4565","أمان"]},"شركات تمويليه|مايلو":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["f270a0a4-2124-f011-812c-fc523eed4565","مايلو"]},"شركات تمويليه|Seven":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["2979cb44-3d70-f011-812c-fc523eed4565","Seven"]},"شركات تمويليه|كليفر":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["ace316b7-93a2-f011-812c-fc523eed4565","كليفر"]},"شركات تمويليه|TRU":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["50e7eb43-7a18-f111-812c-fc523eed4565","TRU"]},"شركات تمويليه|ترو":{"c":["3f09487c-0991-ef11-812c-fc523eed4565","شركات تمويليه"],"a":["def41353-2d1d-f111-812c-fc523eed4565","ترو"]}};
+    const CRM_BRANCHES = {"26th July":"639fa98f-8966-e511-80bc-00505693fe3a","2Ain Shams":"753bb130-306f-e911-80d0-8a6bfc0bc752","3Tanta Mall":"b7dd3034-78d8-e911-80d0-8a6bfc0bc752","Agami":"919fa98f-8966-e511-80bc-00505693fe3a","Ain Shams":"459fa98f-8966-e511-80bc-00505693fe3a","Ain Shams2 Outlet":"99368f27-afb9-ec11-8109-bcf12c722511","Air Mall":"d45393b8-a97b-ed11-810f-c9dfd88544da","AKKAD":"3b9fa98f-8966-e511-80bc-00505693fe3a","Alamein Masa Mall":"736277c7-5ec7-ea11-80d1-a130af828ecc","Alex_ Tusun":"71d72184-d552-ed11-810f-c9dfd88544da","Alex_Loran_Mega_Store":"9b9fa98f-8966-e511-80bc-00505693fe3a","Alex_Smouha":"999fa98f-8966-e511-80bc-00505693fe3a","Almaza":"b9ed40b0-325c-e911-80d0-8a6bfc0bc752","AMWAJ19":"0e02699f-1d8c-e911-80d0-8a6bfc0bc752","AsafraAlex_2011":"959fa98f-8966-e511-80bc-00505693fe3a","Assuit 2":"8b9b481a-4690-e911-80d0-8a6bfc0bc752","Assuit_Mega_Store":"87757809-6c31-e611-80bb-005056932fd2","Aswan Mega store":"3622a165-aa7d-e711-80cb-005056bc8a5a","B.ONLINE":"7d9fa98f-8966-e511-80bc-00505693fe3a","B.TECH El Helmya":"89d43377-f271-ec11-8109-dee773b61d7a","B.TECH Fayoum 2":"6dd27db4-a8ef-ec11-8109-bcf12c722511","B.TECH GateWay Mall El Rehab":"8bd43377-f271-ec11-8109-dee773b61d7a","B.TECH Makadi Bay":"8cd43377-f271-ec11-8109-dee773b61d7a","B.TECH Malawi":"ed10379b-5929-e911-80d0-8a6bfc0bc752","B.TECH mini Dandy Mall":"4d643eb9-b220-ee11-80c3-9cf6995cb854","B.TECH STAFF":"7f9fa98f-8966-e511-80bc-00505693fe3a","B.TECH X ASU":"3e48973a-63ea-ec11-8109-bcf12c722511","B.TECH X AUC":"3f48973a-63ea-ec11-8109-bcf12c722511","B.TECH X Fayoum":"f43b83bc-f641-ee11-80c3-9cf6995cb854","B.TECH X Mansoura":"dd863032-ee71-ec11-8109-dee773b61d7a","B.TECHX El Mandara":"2cea1c7b-ebde-ed11-80c1-a2c57d66eb80","Banha_Mega_Store":"9c45230b-39da-e511-80ce-02bf0a010103","BElectronics Hegaz":"779fa98f-8966-e511-80bc-00505693fe3a","Beni Suef":"ad9fa98f-8966-e511-80bc-00505693fe3a","Berket ElSabaa OUTLET":"846dcfd2-c5c0-ec11-8109-bcf12c722511","BTECH Mini Air Force House":"10ea9155-7fc8-ed11-80c0-fbbb10a93dd5","BTECH mini Arab Contractors Club":"4ea26c1e-5776-ee11-8126-f02c57763e86","BTECH mini Egyptian Shooting":"dfbedd1b-d6f7-ed11-80c3-9cf6995cb854","BTECH mini Green Plaza Mall":"dfe4df3f-5776-ee11-8126-f02c57763e86","BTECH Mini MPC":"b2f48bd9-a1c1-ed11-80bf-c724dc30f028","BTECH mini Teachers Club":"ede52bf7-5676-ee11-8126-f02c57763e86","Btech_Outlet_ Mohandesin":"a514bda3-c1c0-ec11-8109-bcf12c722511","BTECHX 2Mansoura":"00d171c0-028b-ec11-8109-dee773b61d7a","BTECHX 45":"c31d1f44-3b26-ee11-80c3-9cf6995cb854","B-TECHX CFC":"f8875329-6953-ec11-8107-a0dbf563475b","BTECHX City Stars Mall":"9429d639-3434-ed11-810d-b50466df9d17","BTECHX CityCenter Alex":"c4f93ab5-ce89-ed11-8111-df7727c1b1d0","BTECHX CityCenterMaadi":"01d171c0-028b-ec11-8109-dee773b61d7a","BTECHX Dokki":"3bebdbb0-acc0-ec11-8109-bcf12c722511","BTECHX El Menia":"1ab99c53-57fa-ed11-80c3-9cf6995cb854","BTECHX El Mosher Axis":"0eb16a58-e9ea-ec11-8109-bcf12c722511","BTECHX El Sherouk":"8ad43377-f271-ec11-8109-dee773b61d7a","BTECHX ElRehab Mall1":"7cde95a9-31dc-ec11-8109-bcf12c722511","BTECHX ElRehab North":"6b472d83-3f08-ed11-810b-bad48fe89fe2","BTECHX ElShams Club":"2961a52d-a691-ed11-8116-bd5cdaad7a7c","BTECHX GardeniaTagamo":"ff875329-6953-ec11-8107-a0dbf563475b","BTECHX Gehan2 Dewaka":"d84f4afa-725e-ec11-8108-93acb6a2fdff","BTECHX Gihan3 Abasia":"04885329-6953-ec11-8107-a0dbf563475b","BTECHX Hegaz":"7bde95a9-31dc-ec11-8109-bcf12c722511","BTECHX Ismailia Square":"eacbd374-3681-ed11-810f-c9dfd88544da","BTECHX Kafr El Dawar":"b773018c-f241-ee11-80c3-9cf6995cb854","BTECHX Kafr ElSheikh":"510afaab-8049-ed11-810e-a91c4f8bc128","BTECHX Kasr El Einy":"039d59dc-35dc-ec11-8109-bcf12c722511","BTECHX Maadi Grand Mall":"7dde95a9-31dc-ec11-8109-bcf12c722511","BTECHX Mahala":"6a472d83-3f08-ed11-810b-bad48fe89fe2","BTECHX Manial":"c1425e54-2729-ed11-810d-b50466df9d17","B-TECHX Mataria":"fd875329-6953-ec11-8107-a0dbf563475b","BTECHX Midor":"3cebdbb0-acc0-ec11-8109-bcf12c722511","BTECHX Moharam Bek":"08885329-6953-ec11-8107-a0dbf563475b","BTECHX Obour2":"dc4f4afa-725e-ec11-8108-93acb6a2fdff","BTECHX Ramses Station":"020e4b0e-ffd0-ec11-8109-bcf12c722511","BTECHX Roxcy":"dc863032-ee71-ec11-8109-dee773b61d7a","BTECHX Saad El Din El Shazly":"db4f4afa-725e-ec11-8108-93acb6a2fdff","BTECHX Safwa Zaid":"06885329-6953-ec11-8107-a0dbf563475b","BTECHX Shebin El koum":"da863032-ee71-ec11-8109-dee773b61d7a","BTECHX Shinzo Abe":"7da5bc02-c92e-ed11-810d-b50466df9d17","BTECHX Sidi Bishr":"658353d7-ccb8-ec11-8109-bcf12c722511","BTECHX Sohag":"19b99c53-57fa-ed11-80c3-9cf6995cb854","BTECHX Sporting Club":"72d72184-d552-ed11-810f-c9dfd88544da","BTECHX St_Stephano Mall":"03885329-6953-ec11-8107-a0dbf563475b","B-TECHX Suez Rd":"f6875329-6953-ec11-8107-a0dbf563475b","BTECHX The Yard Mall":"086857f1-2860-ed11-810f-c9dfd88544da","BTECHX Triumph Tagamo":"f4875329-6953-ec11-8107-a0dbf563475b","BTECHX Zagazig":"836a4a24-4613-ee11-80c3-9cf6995cb854","CFC Mall":"177c1f20-819b-eb11-80d9-c340e8bf69f1","Damanhur":"9f9fa98f-8966-e511-80bc-00505693fe3a","Dar El Salam":"180e4720-19f2-e811-80cf-af9c9a19ee02","Delta Tanta Mega Store":"4c0ea08b-8fe7-e611-80be-02bf0a0101c8","Delta_Berket_ElSabaa":"e1deff9d-8205-e611-80d4-02bf0a0101c8","Delta_Dakernis":"69ffdf2e-43db-e511-80ce-02bf0a010103","Delta_Quesna":"22cc0798-8205-e611-80d4-02bf0a0101c8","Desouk":"5b66f031-8f09-e811-80cb-005056bc8a5a","District5":"34ea277b-3eae-ee11-8127-b08f64abeaa1","Domyat":"72188cbe-e83f-e911-80d0-8a6bfc0bc752","El Amiria":"a7ac7874-aeaf-ea11-80d1-a130af828ecc","El Betash":"c3ed40b0-325c-e911-80d0-8a6bfc0bc752","El Betash OUTLET":"866dcfd2-c5c0-ec11-8109-bcf12c722511","El Faiyum":"bb9fa98f-8966-e511-80bc-00505693fe3a","El Galaa":"3a23d8ec-42ab-ec11-8109-dee773b61d7a","El kanater":"2de5888e-0026-e811-80cb-005056bc8a5a","El Mataria":"68a6107e-4465-eb11-80e3-ad9f9eeb5583","El Menia Mega Store":"41189d00-ac31-e711-80c9-00505693f7d0","El Mokattam":"539fa98f-8966-e511-80bc-00505693fe3a","El Nozha":"439fa98f-8966-e511-80bc-00505693fe3a","El Sadat":"73188cbe-e83f-e911-80d0-8a6bfc0bc752","El Sayeda Zainab":"2e46bce7-2cae-ea11-80d1-a130af828ecc","El Souf":"94155f89-9a2f-e911-80d0-8a6bfc0bc752","El Tagamo Mega Store 2":"e85bd249-d3f1-e611-80c2-02bf0a0101c8","El Tagamo Mega Store1":"6f9fa98f-8966-e511-80bc-00505693fe3a","El Tahrir":"120d467d-36f2-ec11-810b-ee2926302291","El Zaher":"63345490-4927-eb11-80d6-d415dbbe0a27","Elagamy2":"acfe0a44-d497-ec11-8109-dee773b61d7a","ElBahr ElAzam":"c590b143-d273-ed11-810f-c9dfd88544da","ElSoudan Street":"6d9fa98f-8966-e511-80bc-00505693fe3a","Etihad Club":"ca4759bb-d696-eb11-80e3-ad9f9eeb5583","Faisal":"5d9fa98f-8966-e511-80bc-00505693fe3a","Fakous":"7b7b5fd2-a360-e711-80ca-00505693f7d0","Flag Mall":"9e8d4893-7707-e811-80cb-005056bc8a5a","Gesr El Suez":"b1f95546-7145-e911-80d0-8a6bfc0bc752","Gona":"c19fa98f-8966-e511-80bc-00505693fe3a","Hadayek":"3f9fa98f-8966-e511-80bc-00505693fe3a","Haram":"5f9fa98f-8966-e511-80bc-00505693fe3a","Hassan El Maamon":"a9200394-8a0f-ea11-80d1-a130af828ecc","Helwan Outlet":"a614bda3-c1c0-ec11-8109-bcf12c722511","HQ Call Center":"e99fa98f-8966-e511-80bc-00505693fe3a","Imbaba":"699fa98f-8966-e511-80bc-00505693fe3a","Ismailia":"a59fa98f-8966-e511-80bc-00505693fe3a","Ismalia2 OUTLET":"856dcfd2-c5c0-ec11-8109-bcf12c722511","Kafr El Zayat":"4bd1228e-4a42-ee11-80c3-9cf6995cb854","Kasr El Einy":"659fa98f-8966-e511-80bc-00505693fe3a","Luxor":"b79fa98f-8966-e511-80bc-00505693fe3a","Maadi":"579fa98f-8966-e511-80bc-00505693fe3a","Mahalla":"a19fa98f-8966-e511-80bc-00505693fe3a","Makram Ebaid":"499fa98f-8966-e511-80bc-00505693fe3a","Mall Of Arabia":"719fa98f-8966-e511-80bc-00505693fe3a","Mall OF Egypt":"170e4720-19f2-e811-80cf-af9c9a19ee02","Mall Of October":"739fa98f-8966-e511-80bc-00505693fe3a","Mansoura":"a79fa98f-8966-e511-80bc-00505693fe3a","Marassi-North-Coast":"939fa98f-8966-e511-80bc-00505693fe3a","Marina 2":"8f9fa98f-8966-e511-80bc-00505693fe3a","Marina Kaian":"8d9fa98f-8966-e511-80bc-00505693fe3a","Masara":"db6a4d1a-8f97-eb11-80d9-c340e8bf69f1","Mega Alex Sidi Gaber":"f3dd64d6-d21e-ed11-810c-9558ceef0455","Mega Assuit Outlet":"886dcfd2-c5c0-ec11-8109-bcf12c722511","Mega Aswan Outlet":"8a6dcfd2-c5c0-ec11-8109-bcf12c722511","Mega Banha Outlet":"836dcfd2-c5c0-ec11-8109-bcf12c722511","Mega El Dahar OUTLET":"876dcfd2-c5c0-ec11-8109-bcf12c722511","MEGA ElDahar":"d438eea5-4dc0-e611-80be-02bf0a0101c8","Mega Fisal":"fc875329-6953-ec11-8107-a0dbf563475b","Mega Fisal OUTLET":"a114bda3-c1c0-ec11-8109-bcf12c722511","Mega Helwan":"00885329-6953-ec11-8107-a0dbf563475b","Mega Louran Outlet":"816dcfd2-c5c0-ec11-8109-bcf12c722511","Mega Maadi Outlet":"a014bda3-c1c0-ec11-8109-bcf12c722511","Mega October Outlet":"9f14bda3-c1c0-ec11-8109-bcf12c722511","Mega Shubra El Kheima":"e8d12c45-067b-e911-80d0-8a6bfc0bc752","Mega Tanta OUTLET":"7f6dcfd2-c5c0-ec11-8109-bcf12c722511","Mega Zagazig Outlet":"7c6dcfd2-c5c0-ec11-8109-bcf12c722511","Misr Al Gadida":"4d9fa98f-8966-e511-80bc-00505693fe3a","Nagaa Hamadi Mega Store":"ff73b91d-06b1-e811-80ce-eb6b45d34253","Nagaa Hamadi OUTLET":"896dcfd2-c5c0-ec11-8109-bcf12c722511","New Damanhour":"187c1f20-819b-eb11-80d9-c340e8bf69f1","New Domyat":"71188cbe-e83f-e911-80d0-8a6bfc0bc752","New Imbaba OUTLET":"a314bda3-c1c0-ec11-8109-bcf12c722511","New Roxy":"fe875329-6953-ec11-8107-a0dbf563475b","New Sohag":"c644f9da-f35b-eb11-80e0-eade762dd568","Oraby":"599fa98f-8966-e511-80bc-00505693fe3a","OUTLETSalah Salem Mega":"806dcfd2-c5c0-ec11-8109-bcf12c722511","Port Said":"c744f9da-f35b-eb11-80e0-eade762dd568","Qalyub":"d60ed713-52fd-ed11-80c3-9cf6995cb854","Qena":"b59fa98f-8966-e511-80bc-00505693fe3a","Ras Ghareb":"70188cbe-e83f-e911-80d0-8a6bfc0bc752","Roxy":"3d9fa98f-8966-e511-80bc-00505693fe3a","Salah_Salim_Mega_Store":"979fa98f-8966-e511-80bc-00505693fe3a","Sharm_Mega_Mall":"c79fa98f-8966-e511-80bc-00505693fe3a","Shebin El Koum":"a99fa98f-8966-e511-80bc-00505693fe3a","Sheraton":"8fe2519c-53c9-ed11-80c0-fbbb10a93dd5","Shobra":"679fa98f-8966-e511-80bc-00505693fe3a","Shubra El-Kheima Outlet":"a214bda3-c1c0-ec11-8109-bcf12c722511","Sky Mall El Sherouk":"54302851-7024-e911-80d0-8a6bfc0bc752","Sohag":"b39fa98f-8966-e511-80bc-00505693fe3a","Sohag OUTLET":"7e6dcfd2-c5c0-ec11-8109-bcf12c722511","Suez Mega store":"43a8054f-6e83-e811-80cc-005056bc8a5a","Suez Mega Store OUTLET":"826dcfd2-c5c0-ec11-8109-bcf12c722511","Suez_Branch":"ab9fa98f-8966-e511-80bc-00505693fe3a","Tagamoo Mega Store 2 Outlet":"a414bda3-c1c0-ec11-8109-bcf12c722511","Tanta":"9d9fa98f-8966-e511-80bc-00505693fe3a","Town Center El Salam":"88f47bce-efa8-ec11-8109-dee773b61d7a","Uni Mall El Obour":"e5b90d6b-e5fb-e911-80d0-8a6bfc0bc752","Winget":"899fa98f-8966-e511-80bc-00505693fe3a","Zagazig_Mega_Store":"800807cf-5d80-e511-80c0-00505693fe3a","Zahra El Asher":"4f2e7c22-f5e0-e811-80cf-af9c9a19ee02","Zayton":"7b9fa98f-8966-e511-80bc-00505693fe3a","BTECH mini Gzirt El Ward stop":"d7f99fef-7417-ef11-80c3-9cf6995cb854"};
+
+    function buildCleanUrl() {
+      const raw = document.getElementById('crmUrl').value.trim();
+      const main = raw.match(/^(.*?main\.aspx)/i);
+      const guid = raw.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+      const mobile = phoneEl.value, home = homePhoneEl.value;
+      const errors = [];
+      if (!main || !guid) errors.push('الصق رابط بروفايل العميل من CRM');
+      if (!mobile && !home) errors.push('اكتب رقم موبايل أو أرضي');
+      if (mobile && !/^01\d{9}$/.test(mobile)) errors.push('الموبايل لازم 11 رقم ويبدأ بـ 01');
+      if (home && !/^(02\d{8}|03\d{7}|0(13|15|4\d|5\d|6\d|8\d|9\d)\d{7})$/.test(home)) errors.push('الأرضي غلط (02 = 10 أرقام، 03 = 9 أرقام، باقي المحافظات = 10 أرقام)');
+      const isBranch = inquiryTypeEl.value.toLowerCase() === 'branch';
+      const branch = isBranch ? inquiryBranchEl.value.trim() : '';
+      if (isBranch && !branch) errors.push('اختار اسم الفرع');
+      if (currentCase && orderKind(currentCase)) {
+        if (!orderNumberEl.value.trim()) errors.push('اكتب رقم الطلب');
+        if (!productCodeEl.value.trim()) errors.push('اكتب كود المنتج');
+      }
+      const text = reasonFieldEl.value.trim();
+      const needsDetails = currentCase && !orderKind(currentCase) && /\.{3}/.test(currentCase.reason);
+      if (!text) errors.push('اكتب الـ Reason');
+      else if (needsDetails && text === autoReason && !['تحويل الي قسم الصيانه', 'انقطاع الخط', 'رقم خطأ'].includes(currentCase.ccAnalysis)) errors.push('كمّل الـ Reason');
+      if (errors.length) { alert('مينفعش تفتح الفورم قبل ما تكمّل:\n' + errors.join('\n')); return null; }
+
+      const pay = { Cash: 1, Visa: 2, Installment: 3, Marketplace: 4, Sales: 6, value: 7, mylo: 8, halaan: 9, aman: 10, souhoola: 11, contact: 12, 'شركة كليفر': 13, 'شركه ترو': 14 };
+      const reason = (reasonFieldEl.value + (branch && !CRM_BRANCHES[branch] ? ' - الفرع: ' + branch : ''))
+        .split(/[\r\n]+/).map(l => l.trim()).filter(Boolean).join(' - ')
+        .replace(/\//g, ':').replace(/[()（）<>\[\]{}'"`;|&=#%*$!\\+^~]/g, ' ').replace(/\s+/g, ' ').trim();
+      const params = [
+        ['_CreateFromId', '{' + guid[0] + '}'],
+        ['_CreateFromType', /etn=account/i.test(raw) ? 1 : 2],
+        ['etc', '112'],
+        ['prioritycode', 2],
+        ['ldv_inquirytype', isBranch ? 4 : 2],
+        ['ldv_casesource', 22],
+        ['ldv_closurecode', 106],
+        ['new_complaintinquirycategory', 69],
+        ['new_mediaanalysis', mediaAnalysisEl.value === 'SMS' ? 8 : 21],
+        ['ldv_paymenttype', pay[paymentMethodSelect.value]],
+        ['ldv_contactpersonnumber', mobile],
+        ['ldv_homephonenumber', home],
+        ['ldv_userdefined1', userDefined1Wrap.classList.contains('hidden') ? '' : userDefined1FieldEl.value.trim()],
+        ['ldv_reason', reason]
+      ];
+      const clean = s => s.replace(/\//g, ':').replace(/[()<>\[\]{}'"`;|&=#%*$!\\+^~]/g, ' ');
+      const lookup = (field, rec) => { if (rec) params.push([field, '{' + rec[0] + '}'], [field + 'name', clean(rec[1])]); };
+      const map = CRM_LOOKUPS[ccCategoryEl.value + '|' + ccAnalysisEl.value] || {};
+      const method = paymentMethodSelect.value;
+      const installment = ['Installment', 'value', 'mylo', 'halaan', 'aman', 'souhoola', 'contact', 'شركة كليفر', 'شركه ترو'].includes(method);
+      lookup('new_callcentermaincategory', map.c);
+      lookup('new_callcenteranalysis', map.a || (method === 'Cash' ? map.cash : installment ? map.inst : null));
+      if (CRM_BRANCHES[branch]) lookup('ldv_inquirybranch', [CRM_BRANCHES[branch], branch]);
+      const missing = [];
+      if (!map.c) missing.push('Call Center Category');
+      if (!params.some(p => p[0] === 'new_callcenteranalysis')) missing.push('Call Center Analysis');
+      if (branch && !CRM_BRANCHES[branch]) missing.push('Inquiry Branch');
+      buildCleanUrl.missing = missing;
+      const enc = v => encodeURIComponent(String(v)).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+      const query = '?' + params.filter(([, v]) => v !== '' && v != null)
+        .map(([k, v]) => k + '=' + (k === 'ldv_reason' || k.endsWith('name') ? v : enc(v))).join('&');
+      const rand = () => Math.floor(Math.random() * 900000000) + 100000000;
+      return main[1] + '?etc=112&extraqs=' + enc(query) + '&histKey=' + rand() + '&newWindow=true&pagetype=entityrecord#' + rand();
+    }
+
+    document.getElementById('openFormBtn').addEventListener('click', () => {
+      const url = buildCleanUrl();
+      if (url) {
+        window.open(url, '_blank');
+        navigator.clipboard.writeText(reasonFieldEl.value);
+        showStatus(buildCleanUrl.missing.length ? 'تم فتح الفورم. اختار بإيدك: ' + buildCleanUrl.missing.join(' و ') : 'تم فتح الفورم.');
+      }
+    });
+
+    document.getElementById('copyReasonBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(reasonFieldEl.value);
+      showStatus('تم نسخ الـ Reason.');
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      const url = buildCleanUrl();
+      if (url) {
+        navigator.clipboard.writeText(url);
+        showStatus('تم نسخ الرابط النظيف.');
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('crmUrl').value = '';
+      deptSelect.value = 'الكل';
+      caseSearch.value = '';
+      orderNumberEl.value = '';
+      if (userDefined1FieldEl) userDefined1FieldEl.value = '';
+      document.getElementById('contactPhone').value = '';
+      homePhoneEl.value = '';
+      productCodeEl.value = '';
+      inquiryBranchEl.value = '';
+      paymentMethodSelect.value = 'Sales';
+      renderDeptStrip();
+      populateCases();
+      showStatus('تم إعادة تعيين الحقول.');
+    });
+
+    populateDepartments();
+    populateCases();
+  </script>
+</body>
+</html>

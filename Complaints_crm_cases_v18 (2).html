@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaints_crm_cases</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <style>
+    :root {
+      --navy: #0B2559;
+      --navy-dark: #07193D;
+      --navy-soft: #133575;
+      --royal: #1D4ED8;
+      --royal-hover: #1E40AF;
+      --sky: #0EA5E9;
+      --teal: #14B8A6;
+      --amber: #F59E0B;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FCA5A5;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow: 0 10px 28px rgba(11, 37, 89, 0.08);
+      --shadow-sm: 0 4px 12px rgba(11, 37, 89, 0.06);
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* ===== Top Navy Hero Banner ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #0F3473 100%);
+      color: #FFFFFF;
+      padding: 22px 24px 56px;
+      position: relative;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .icall-badge {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      height: 54px;
+    }
+    .icall-tagline {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+      text-transform: uppercase;
+      direction: ltr;
+    }
+    .btech-badge {
+      background: #020617;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      direction: ltr;
+    }
+    .btech-badge .dot { color: #EF4444; }
+
+    .hero-title-block {
+      margin-top: 14px;
+    }
+    .hero-kicker {
+      font-size: 0.85rem;
+      color: #BFDBFE;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(4px);
+    }
+    .dot-indicator {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-blue { background: #60A5FA; }
+    .dot-amber { background: #F59E0B; }
+    .dot-teal { background: #2DD4BF; }
+    .dot-red { background: #F87171; }
+
+    /* ===== Floating Department Strip Cards (Dashboard Style) ===== */
+    .main-wrap {
+      max-width: 1120px;
+      margin: -38px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 5;
+    }
+    .dept-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dept-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+      text-align: right;
+    }
+    .dept-card:hover {
+      transform: translateY(-2px);
+      border-color: #93C5FD;
+    }
+    .dept-card.active {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-color: var(--navy-dark);
+      box-shadow: 0 10px 22px rgba(7, 25, 61, 0.28);
+    }
+    .dept-card-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .dept-card.active .dept-card-kicker { color: #93C5FD; }
+    .dept-card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+    .dept-card-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .dept-card.active .dept-card-meta { color: #CBD5E1; }
+
+    /* ===== Surface Cards ===== */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .banner-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #991B1B;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+    .lock-tag {
+      font-size: 0.7rem;
+      background: #EFF6FF;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hint { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #FFFFFF;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--royal);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    input[readonly] {
+      background: #F1F5F9;
+      color: #334155;
+      cursor: not-allowed;
+      font-weight: 700;
+      border-color: #E2E8F0;
+    }
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    /* ===== Locked Defaults Card ===== */
+    .locked-panel {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    /* ===== Product Card ===== */
+    .product-panel {
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 6px;
+    }
+    .rules-box {
+      background: #FFFFFF;
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+    .rules-box ul { margin: 5px 0 0 0; padding-right: 18px; }
+    .rules-box li { margin-bottom: 3px; }
+
+    /* ===== Action Buttons ===== */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    button {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--royal);
+      color: #FFFFFF;
+      flex: 1;
+      min-width: 190px;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+    .btn-primary:hover { background: var(--royal-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #EEF2FF;
+      color: var(--navy);
+      border: 1px solid #C7D2FE;
+    }
+    .btn-secondary:hover { background: #E0E7FF; }
+    .btn-reset {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+    }
+    .btn-reset:hover { background: #FEE2E2; }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #15803D;
+      font-weight: 700;
+      min-height: 22px;
+    }
+
+    /* ===== Footer ===== */
+    .app-footer {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+    .credit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .hidden { display: none !important; }
+    input.invalid, select.invalid, textarea.invalid { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+    .backoffice-note { background: #FFFBEB; border: 2px solid var(--amber); color: #92400E; border-radius: 12px; padding: 12px 16px; font-weight: 800; margin-top: 8px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(7,25,61,.6); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .modal-box { background: #FFFFFF; border-radius: 16px; padding: 26px; max-width: 420px; width: 100%; text-align: center; box-shadow: var(--shadow); }
+    .modal-box h2 { margin: 0 0 18px; color: var(--navy); font-size: 1.3rem; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navy Header -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="icall-badge" title="iCall" style="padding:2px 8px; overflow:hidden;"><img src="data:image/png;base64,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" alt="iCall" style="height:46px; width:auto; display:block;" /></div>
+          <span class="icall-tagline">MANAGING HUMAN INTERACTIONS</span>
+          <div class="btech-badge" style="padding:0; overflow:hidden; background:transparent; border:none;"><img src="data:image/png;base64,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" alt="B.TECH" style="height:52px; width:auto; border-radius:12px; display:block;" /></div>
+        </div>
+        <div class="pill" style="background:rgba(255,255,255,0.14);">
+          <span class="dot-indicator dot-teal"></span>
+          Created by Training Team
+        </div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="hero-kicker">B.Tech • Sales Operations • CRM Assistant</div>
+        <h1 class="hero-title" dir="ltr" style="text-align:right;">Complaints_crm_cases</h1>
+      </div>
+
+      <div class="pills-row">
+        <span class="pill"><span class="dot-indicator dot-blue"></span>Case Source: Icall team</span>
+        <span class="pill"><span class="dot-indicator dot-amber"></span>Priority: Medium</span>
+        <span class="pill"><span class="dot-indicator dot-teal"></span>163 Closure Codes</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Floating Department Quick-Filter Cards -->
+    <div class="dept-strip" id="deptStrip"></div>
+
+    <!-- Main Form Surface -->
+    <section class="panel">
+<div class="field">
+        <label for="crmUrl">رابط الشكوى من بروفايل العميل</label>
+        <input type="text" id="crmUrl" placeholder="http://crm-btech.b-tech.local/BTECH/main.aspx?..." />
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="deptSelect">1. القسم</label>
+          <select id="deptSelect"></select>
+        </div>
+        <div class="field">
+          <label for="ccSearch">2. بحث سريع في الكيسيس <span class="hint" id="ccCount"></span></label>
+          <input type="text" id="ccSearch" placeholder="ابحث باسم الكيس (يدعم الهمزات والأخطاء الإملائية البسيطة)..." />
+        </div>
+        <div class="field">
+          <label for="ccSelect">3. الكيس / Closure Code</label>
+          <select id="ccSelect"></select>
+        </div>
+      </div>
+
+      <!-- Locked Template Defaults -->
+      <div class="locked-panel">
+        <div class="panel-title" style="margin-bottom:10px; font-size:0.92rem;">
+          <span>🔒 القيم التلقائية المقفولة (حسب القواعد المعتمدة)</span>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Case Source <span class="lock-tag">مقفول</span></label>
+            <input type="text" id="caseSource" value="Icall team" readonly />
+          </div>
+          <div class="field">
+            <label>Priority <span class="lock-tag">مقفول</span></label>
+            <input type="text" id="priority" value="Medium" readonly />
+          </div>
+          <div class="field">
+            <label>Media Analysis <span class="lock-tag">مقفول</span></label>
+            <input type="text" id="mediaAnalysis" value="بي تك" readonly />
+          </div>
+          <div class="field">
+            <label>Complaint Type <span class="lock-tag">تلقائي</span></label>
+            <input type="text" id="complaintType" value="Product" readonly />
+          </div>
+          <div class="field">
+            <label>Complaint Category <span class="lock-tag" id="categoryLockTag">مقفول تلقائياً</span></label>
+            <input type="text" id="categorySearch" class="hidden" placeholder="🔍 اكتب اسم الفرع..." autocomplete="off" style="margin-bottom:6px;" />
+            <select id="complaintCategory"></select>
+            <div class="hint" id="categoryRuleHint" style="margin-top:4px; color:#0B2559; font-weight:700;"></div>
+          </div>
+          <div class="field">
+            <label>Payment Type <span class="lock-tag">ديناميكي</span></label>
+            <select id="paymentMethodSelect">
+              <option value="Sales" selected>Sales</option>
+              <option value="Installment">Installment</option>
+              <option value="Cash">Cash</option>
+              <option value="Visa">Visa</option>
+              <option value="Marketplace">Marketplace</option>
+              <option value="value">value</option>
+              <option value="mylo">mylo</option>
+              <option value="halaan">halaan</option>
+              <option value="aman">aman</option>
+              <option value="souhoola">souhoola</option>
+              <option value="contact">contact</option>
+              <option value="شركة كليفر">شركة كليفر</option>
+              <option value="شركه ترو">شركه ترو</option>
+            </select>
+            <div class="hint" id="paymentRuleHint" style="margin-top:4px; color:#1E40AF; font-weight:700;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order / Resource / Phone / SKU -->
+      <div class="grid-2">
+        <div class="field">
+          <label for="orderNumber">رقم الطلب (OMS) <span class="hint">يملأ Resource تلقائياً</span></label>
+          <input type="text" id="orderNumber" placeholder="مثال: 509597053 (أو اتركه فارغاً ليضع 0)" />
+        </div>
+        <div class="field">
+          <label for="resourceField">Resource <span class="lock-tag">تلقائي</span></label>
+          <input type="text" id="resourceField" value="0" readonly />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="contactPhone">Contact Person Number <span class="hint" style="color:var(--navy);">(موبايل 11 رقم)</span></label>
+          <input type="text" id="contactPhone" inputmode="numeric" maxlength="11" placeholder="مثال: 010XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label for="homePhone">Home Phone Number <span class="hint" style="color:var(--navy);">(أرضي بكود المحافظة)</span></label>
+          <input type="text" id="homePhone" inputmode="numeric" maxlength="10" placeholder="مثال: 02XXXXXXXX أو 03XXXXXXX" />
+        </div>
+      </div>
+      <div class="hint" style="margin:-4px 0 12px;">لازم رقم واحد على الأقل من الاتنين.</div>
+
+      <div class="field" id="skuFieldWrap">
+        <label for="skuInput">SKU <span class="hint">(ماركت بليس فقط)</span></label>
+        <input type="text" id="skuInput" placeholder="أدخل كود المنتج من OMS" />
+      </div>
+
+      <!-- Product Panel -->
+      <div class="product-panel">
+        <div class="panel-title" style="color:#92400E; margin-bottom:10px;">
+          <span>📦 قواعد اختيار خانة Product (مهم جداً قبل الحفظ على CRM)</span>
+        </div>
+        <div class="banner-danger">
+        ⛔ تنبيه دائم: اختار المنتج الصحيح — وممنوع نهائياً إدخال أو اختيار <strong>Test</strong> في خانة الـ Product.
+      </div>
+        <div class="rules-box">
+          <strong>الأولوية بالترتيب في حالة كان المنتج Invalid:</strong>
+          <ul>
+            <li><strong>1.</strong> الأولوية الأولى: <strong>المنتج نفسه</strong>.</li>
+            <li><strong>2.</strong> لو المنتج نفسه Invalid: اختار منتج من <strong>نفس البراند</strong>.</li>
+            <li><strong>3.</strong> لو البراند نفسه Invalid أيضاً: اختار منتج من <strong>توكيلاتنا</strong>.</li>
+            <li><strong>4.</strong> في خانة الـ Product: أدخل الـ <strong>SKU</strong>، ولو ماركت بليس اكتب <strong>أول 3 حروف من كل كلمة</strong>.</li>
+            <li><strong>5.</strong> <strong>ممنوع نهائياً</strong> اختيار أو كتابة <code>Test</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Reason -->
+      <div class="field" style="margin-top:16px;">
+        <label for="reasonField">
+          <span>Reason (الصيغة الموحدة للشكوى)</span>
+          <span class="hint" id="reasonHint"></span>
+        </label>
+        <textarea id="reasonField"></textarea>
+      </div>
+
+      <div class="backoffice-note hidden" id="backofficeNote">🔔 حوّل الشكوى للباك أوفيس</div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button type="button" class="btn-primary" id="openFormBtn">افتح الفورم على CRM</button>
+        <button type="button" class="btn-secondary" id="openNoReasonBtn">ظهر Request Rejected؟ افتح من غير Reason</button>
+        <button type="button" class="btn-secondary" id="copyReasonBtn">نسخ الـ Reason</button>
+        <button type="button" class="btn-secondary" id="copyLinkBtn">نسخ الرابط</button>
+        <button type="button" class="btn-reset" id="resetBtn">إعادة تعيين</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay hidden" id="backofficeModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2>🔔 حوّل الشكوى للباك أوفيس</h2>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="modalOkBtn">تمام، افتح الفورم</button>
+        <button type="button" class="btn-reset" id="modalCancelBtn">رجوع</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div>Complaints_crm_cases • v18 — B.Tech • iCall</div>
+    <div class="credit-badge">✨ Created by Training Team</div>
+  </footer>
+
+  <script>
+    const CLOSURE_CODES = ["توزيع/ تأخير تسليم منتج", "ماركت بليس/ تأخير تسليم منتج", "فروع/ تأخير تسليم منتج", "كول سنتر/ استفسار تكرار تسجيل شكوى", "ماركت بليس/ رد قيمة ( الغاء طلب شراء )", "مبيعات اونلاين/ الغاء طلب شراء", "ماركت بليس/ استفسار موعد رد قيمة", "ماركت بليس/ تأخير تسليم فاتورة", "ماركت بليس/ الغاء طلب شراء", "فروع/ استفسار عميل بالفرع", "فروع/ الغاء طلب شراء", "مبيعات اونلاين/ استفسار استبدال خلال 30 يوم فرز أول", "كول سنتر/ استفسار أرقام شركات أخرى", "ماركت بليس/ اختلاف مواصفات", "مبيعات كول سنتر/ الغاء طلب شراء", "تحصيل/ استفسار إزالة غرامة", "ماركت بليس / رد قيمة ( استرجاع خلال 30 يوم ( فرز اول )", "ماركت بليس/ استبدال خلال 30 يوم بسبب عطل فنى", "ماركت بليس / رد قيمة ( استرجاع خلال 30 يوم ( عطل فني )", "تحصيل/ سوء معاملة مندوب التحصيل", "تكنولوجيا المعلومات/ تأخير تسجيل سداد قسط", "فروع/ تأخير رد قيمة منتج", "فروع/ شكوى من موظف", "ماركت بليس / رد قيمة ( استرجاع منتج خلال 30 يوم ( خبطات / كسر )", "مبيعات كول سنتر/ شكوى من موظف", "استعلام/ استفسار تعديل اى سكور", "توزيع/ شكوى من موظف", "ماركت بليس/ رد قيمة ( تأخير تسليم منتج )", "ماركت بليس/ استفسار استبدال خلال 30 يوم فرز أول", "ماركت بليس/ استفسار موعد تسليم منتج", "فروع/ استفسار استبدال خلال 30 يوم فرز أول", "كول سنتر/ شكوى من موظف", "تجارة الكترونية/ عدم ظهور قيمة المنتج فى حساب العميل", "ماركت بليس/ استفسار عن موعد استبدال", "توزيع/ نقص مشتملات", "توزيع/ استفسار استبدال لوجود خبطة بالجهاز", "ماركت بليس/ نقص مشتملات", "فروع/ اختلاف مواصفات", "شكاوي نصب و احتيال", "فروع/ نقص مشتملات", "مبيعات اونلاين/ استفسار موعد رد قيمة", "توزيع/ استفسار عن موعد استبدال", "فروع/ استبدال خلال 30 يوم بسبب عطل فنى", "فروع/ استفسار عن موعد استبدال", "مبيعات كول سنتر/ استفسار موعد رد قيمة", "مبيعات اونلاين/ اختلاف مواصفات", "ماركت بليس/ استفسار استبدال لوجود خبطة بالجهاز", "ماركت بليس/ رد قيمة ( اختلاف مواصفات )", "توزيع/ استفسار موعد تسليم منتج", "مبيعات اونلاين/ استبدال خلال 30 يوم بسبب عطل فنى", "توزيع/ تأخير تسليم ضمان", "توزيع/ تأخير تسليم فاتورة", "فروع/ تاخير مخالصة بنكية", "ماركت بليس/ استفسار رد قيمة منتج فرز أول", "ماركت بليس/ رد قيمة منتج عطل فنى", "مبيعات كول سنتر/ استفسار استبدال خلال 30 يوم فرز أول", "استفسار - ارقام شركات اخرى", "فروع/ استفسار العميل ليس له حق", "ماركت بليس / دفع ضريبة", "مبيعات كول سنتر/ استفسار مشكلة استخدام عميل", "فروع/ تأخير تسليم فاتورة", "مبيعات اونلاين/ استفسار عن موعد استبدال", "تحصيل/ استفسار تأخير قسط", "ماركت بليس/ تأخير تسليم ضمان", "استفسار", "مبيعات كول سنتر/ نقص مشتملات", "توزيع/ خطأ تسليم منتج", "مبيعات اونلاين/ استفسار موعد تسليم منتج", "موظف خدمة", "توزيع/ تأخير رد قيمة منتج", "علاقات موردين/ شكاوى ضريبة المحمول", "فروع/ استفسار عن تسليم فاتورة الكترونية", "كول سنتر/ الغاء خطأ تسجيل", "مبيعات اونلاين/ استفسار عن عروض بى تك", "مبيعات اونلاين/ استفسار مشكلة استخدام عميل", "مبيعات كول سنتر/ اختلاف مواصفات", "مبيعات كول سنتر/ استفسار عن عروض بى تك", "فروع/ استفسار عن اصدار مخالصة بنكية", "فروع/ استفسار موعد تسليم منتج", "ماركت بليس/ دفع ضرائب موبايلات", "اختلاف مواصفات", "تحصيل/ استفسار إرسال SMS خطأ", "علاقات موردين/ استفسار رفض استبدال", "فروع/ خطأ تسليم منتج", "مبيعات اونلاين/ استفسار استبدال لوجود خبطة بالجهاز", "مبيعات اونلاين/ استفسار رد قيمة منتج فرز أول", "مبيعات اونلاين/ نقص مشتملات", "مبيعات خارجيه/ استفسار اصدار فاتورة اليكترونية", "مبيعات كول سنتر/ استفسار استبدال لوجود خبطة بالجهاز", "مبيعات كول سنتر/ استفسار عن موعد استبدال", "استعلام/ تأخير تعديل اى سكور", "تجارة الكترونية/ تأخير تسجيل سداد قسط", "فروع/ استفسار تأخير أوراق مالية مخالصات", "فروع/ معلومات خاطئة", "ماركت بليس/ رد قيمة منتج خبطات", "مبيعات اونلاين/ بيع منتج غير متوفر", "مبيعات كول سنتر/ استبدال خلال 30 يوم بسبب عطل فنى", "مبيعات كول سنتر/ استفسار موعد تسليم منتج", "استبدال منتج خلال 30 يوم بسبب عطل فنى", "استفسار استبدال - موعد", "تاخير تسجيل سداد قسط", "تاخير تسليم منتج-مخزن", "تكرار اصلاح", "شئون قانونية/ تاخير اصدار شهادة مديونية", "ماركت بليس/ خطأ تسليم منتج", "ماركت بليس/ رد قيمة ( خطأ تسليم منتج )", "مالية/ تأخير رد قيمة منتج", "مالية/ تاخير مخالصة بنكية", "مبيعات اونلاين/ خطأ فى تسجيل طلب الشراء", "مبيعات خارجيه/ استفسار عن قسيمة شراء", "تكنولوجيا المعلومات/ استفسار إرسال SMS خطأ", "توزيع/ تأخير تنفيذ استبدال", "فروع/ بيع منتج غير متوفر", "مالية/ استفسار إزالة غرامة", "مالية/ استفسار تأخير أوراق مالية مخالصات", "مالية/ استفسار عن تسليم فاتورة", "مبيعات كول سنتر/ استفسار تعديل بيانات", "مبيعات كول سنتر/ استفسار رد قيمة منتج فرز أول", "استبدال منتج داخل الضمان لوجود خبطة بالجهاز", "استفسار مشكلة استخدام عميل", "الغاء طلب شراء", "تجارة الكترونية/ استفسار مشكلة استخدام عميل", "تجارة الكترونية/ عدم إمكانية الدفع من خلال الموقع أو الأبليكيشن", "تحصيل/ تاخير اصدار شهادة مديونية", "علاقات موردين/ استفسار أرقام شركات أخرى", "فروع/ استفسار مواعيد وعناوين فروع", "فروع/ تأخير تسجيل سداد قسط", "فروع/ تأخير رد فاتورة (الطلب كان تحصيل)", "مالية/ استفسار عن اصدار مخالصة بنكية", "مالية/ تأخير تسجيل سداد قسط", "مبيعات اونلاين/ استفسار تعديل بيانات", "مبيعات اونلاين/ رد قيمة منتج خبطات", "مبيعات كول سنتر/ رد قيمة منتج عطل فنى", "ادارة المحتوى/ اختلاف أسعار", "ادارة المحتوى/ اختلاف مواصفات", "استبدال منتج داخل الضمان - تجزئة", "استفسار - تعديل بيانات", "استفسار - تعديل موعد تسليم منتج", "استفسار استبدال - قيمة", "تاخير تسليم منتج- موزع", "تاخير تعديل بيانات", "تحصيل/ استفسار عن اصدار شهادة مديونية", "تسجيل خطا", "تك كلوب/ استفسار استبدال لوجود خبطة بالجهاز", "تكنولوجيا المعلومات/ استفسار خدمة فورى", "تيك كير / بوكسي", "رفض طلب تقسيط", "شكوى تأخير تسليم Deelz", "شكوي رد قيمه منتج فرز اول Deelz", "شئون قانونية/ استفسار عن اصدار شهادة مديونية", "علاقات موردين/ تأخير الموافقة على الاستبدال", "فروع/ استفسار خصم تعجيل سداد", "ماركت بليس/ استفسار عن عروض بى تك", "ماركت بليس/ إعادة جدولة البيك اب من التاجر", "ماركت بليس/ بيع منتج غير متوفر", "ماركت بليس/ خطأ فى تسجيل طلب الشراء", "مالية/ تأخير أوراق مالية مخالصات", "مبيعات خارجيه", "مبيعات كول سنتر/ خطأ فى تسجيل طلب الشراء", "مبيعات كول سنتر/ رد قيمة منتج خبطات", "مبيعات كول سنتر/ عدم تسجيل طلب الشراء", "مبيعات كول سنتر/ معلومات خاطئة", "نقص مشتملات"];
+    const COMPLAINT_CATEGORIES = ["26th July", "2Ain Shams", "3Tanta Mall", "Agami", "Ain Shams", "Ain Shams2 Outlet", "Air Mall", "AKKAD", "Alamein Masa Mall", "Alex_ Tusun", "Alex_Loran_Mega_Store", "Alex_Smouha", "Almaza", "AMWAJ19", "AsafraAlex_2011", "Assuit 2", "Assuit_Mega_Store", "Aswan Mega store", "B.ONLINE", "B.TECH El Helmya", "B.TECH Fayoum 2", "B.TECH GateWay Mall El Rehab", "B.TECH Makadi Bay", "B.TECH Malawi", "B.TECH mini Dandy Mall", "B.TECH STAFF", "B.TECH X ASU", "B.TECH X AUC", "B.TECH X Fayoum", "B.TECH X Mansoura", "B.TECHX El Mandara", "Banha_Mega_Store", "BElectronics Hegaz", "Beni Suef", "Berket ElSabaa OUTLET", "BTECH Mini Air Force House", "BTECH mini Arab Contractors Club", "BTECH mini Egyptian Shooting", "BTECH mini Green Plaza Mall", "BTECH Mini MPC", "BTECH mini Teachers Club", "Btech_Outlet_ Mohandesin", "BTECHX 2Mansoura", "BTECHX 45", "B-TECHX CFC", "BTECHX City Stars Mall", "BTECHX CityCenter Alex", "BTECHX CityCenterMaadi", "BTECHX Dokki", "BTECHX El Menia", "BTECHX El Mosher Axis", "BTECHX El Sherouk", "BTECHX ElRehab Mall1", "BTECHX ElRehab North", "BTECHX ElShams Club", "BTECHX GardeniaTagamo", "BTECHX Gehan2 Dewaka", "BTECHX Gihan3 Abasia", "BTECHX Hegaz", "BTECHX Ismailia Square", "BTECHX Kafr El Dawar", "BTECHX Kafr ElSheikh", "BTECHX Kasr El Einy", "BTECHX Maadi Grand Mall", "BTECHX Mahala", "BTECHX Manial", "B-TECHX Mataria", "BTECHX Midor", "BTECHX Moharam Bek", "BTECHX Obour2", "BTECHX Ramses Station", "BTECHX Roxcy", "BTECHX Saad El Din El Shazly", "BTECHX Safwa Zaid", "BTECHX Shebin El koum", "BTECHX Shinzo Abe", "BTECHX Sidi Bishr", "BTECHX Sohag", "BTECHX Sporting Club", "BTECHX St_Stephano Mall", "B-TECHX Suez Rd", "BTECHX The Yard Mall", "BTECHX Triumph Tagamo", "BTECHX Zagazig", "CFC Mall", "Damanhur", "Dar El Salam", "Delta Tanta Mega Store", "Delta_Berket_ElSabaa", "Delta_Dakernis", "Delta_Quesna", "Desouk", "District5", "Domyat", "El Amiria", "El Betash", "El Betash OUTLET", "El Faiyum", "El Galaa", "El kanater", "El Mataria", "El Menia Mega Store", "El Mokattam", "El Nozha", "El Sadat", "El Sayeda Zainab", "El Souf", "El Tagamo Mega Store 2", "El Tagamo Mega Store1", "El Tahrir", "El Zaher", "Elagamy2", "ElBahr ElAzam", "ElSoudan Street", "Etihad Club", "Faisal", "Fakous", "Flag Mall", "Gesr El Suez", "Gona", "Hadayek", "Haram", "Hassan El Maamon", "Helwan Outlet", "HQ Call Center", "Imbaba", "Ismailia", "Ismalia2 OUTLET", "Kafr El Zayat", "Kasr El Einy", "Luxor_2", "Maadi2", "Mahalla", "Makram Ebaid", "Mall Of Arabia", "Mall OF Egypt", "Mall Of October", "Mansoura", "Marassi-North-Coast", "Marina 2", "Marina Kaian", "Masara", "Mega Alex Sidi Gaber", "Mega Assuit Outlet", "Mega Aswan Outlet", "Mega Banha Outlet", "Mega El Dahar OUTLET", "MEGA ElDahar", "Mega Fisal", "Mega Fisal OUTLET", "Mega Helwan", "Mega Louran Outlet", "Mega Maadi Outlet", "Mega October Outlet", "Mega Shubra El Kheima", "Mega Tanta OUTLET", "Mega Zagazig Outlet", "Misr Al Gadida", "Nagaa Hamadi Mega Store", "Nagaa Hamadi OUTLET", "New Damanhour", "New Domyat", "New Imbaba OUTLET", "New Roxy", "New Sohag", "Oraby", "OUTLETSalah Salem Mega", "Port Said", "Qalyub", "Qena", "Ras Ghareb", "Roxy2", "Salah_Salim_Mega_Store", "Sharm_Mega_Mall", "Shebin El Koum", "BTECHX Sheraton", "Shobra", "Shubra El-Kheima Outlet", "Sky Mall El Sherouk", "Sohag", "Sohag OUTLET", "Suez Mega store", "Suez Mega Store OUTLET", "Suez_Branch", "Tagamoo Mega Store 2 Outlet", "Tanta", "Town Center El Salam", "Uni Mall El Obour", "Winget", "Zagazig_Mega_Store", "Zahra El Asher", "Zayton", "BTECH mini Gzirt El Ward stop", "شكاوى اون لاين", "شكاوى كول سنتر", "شكاوى ماركت بليس", "شكاوى استبدال", "شكاوى فواتير و مخالصات"];
+    const REASON_TEMPLATES = [
+      {
+        keywords: ["ماركت بليس", "الغاء"],
+        text: `العميل يريد الغاء منتج ماركت بليس
+رقم الطلب / 
+سبب الالغاء / 
+في حالة الدفع بالفيزا (اخر 5 ارقام من الفيزا) / `
+      },
+      {
+        keywords: ["ماركت بليس", "تاخير تسليم"],
+        text: `شكوي تاخير تسليم منتج ماركت بليس
+المنتج / 
+رقم الطلب / 
+تاريخ التسليم المتوقع علي oms / هل تخطي مده التسليم لطلبات الماركت بليس ام لا / `
+      },
+      {
+        keywords: ["ماركت بليس", "نقص مشتملات"],
+        text: `شكوي نقص مشتملات منتج ماركت بليس
+المنتج / 
+رقم الطلب / 
+القطعه الناقصه من المنتج / 
+تم ابلاغ العميل ارسال صور للكرتونه علي الواتس اب`
+      },
+      {
+        keywords: ["ماركت بليس", "استرجاع"],
+        text: `شكوي استرجاع منتج ماركت بليس
+المنتج / 
+رقم الطلب / 
+السبب / 
+عنوان السحب / 
+تم ابلاغ العميل ارسال صور المنتج علي الواتس اب`
+      },
+      {
+        keywords: ["ماركت بليس", "فاتوره"],
+        text: `العميل يريد استخراج فاتورة ماركت بليس
+المنتج / 
+رقم الطلب / 
+يتم ارسال صور البطاقه وش وضهر من خلال الواتساب ورقم الشات`
+      },
+      {
+        keywords: ["ماركت بليس", "رد قيمه"],
+        text: `شكوي رد قيمة منتج ماركت بليس
+المنتج / 
+رقم الطلب / 
+سبب رد القيمة / 
+في حالة الدفع بالفيزا (اخر 5 ارقام من الفيزا) / `
+      },
+      {
+        keywords: ["ماركت بليس", "اختلاف مواصفات"],
+        text: `شكوي اختلاف مواصفات منتج ماركت بليس
+المنتج / 
+رقم الطلب / 
+المواصفات المطلوبة / المواصفات المستلمة / 
+تم ابلاغ العميل ارسال صور المنتج علي الواتس اب`
+      },
+      {
+        keywords: ["ماركت بليس", "استبدال"],
+        text: `شكوي استبدال منتج ماركت بليس
+المنتج / 
+رقم الطلب / 
+سبب الاستبدال / 
+تم ابلاغ العميل ارسال صور المنتج والكرتونه علي الواتس اب`
+      },
+      {
+        keywords: ["تاخير تسليم منتج"],
+        text: `العميل يريد تسجيل شكوي لتاخير تسليم منتج
+تاريخ التسليم / 
+رقم الطلب / 
+المنتج / 
+جهة التسليم (اسم الفرع او المخزن) / `
+      },
+      {
+        keywords: ["نقص مشتملات"],
+        text: `العميل يوضح شراء منتج به نقص مشتملات
+المنتج / 
+رقم الطلب / 
+القطعه الناقصه / 
+وتم ابلاغه بارسال الصور المنتج علي الواتس اب`
+      },
+      {
+        keywords: ["سوء معامله"],
+        text: `العميل يريد تسجيل شكوي في موظف التحصيل لسوء المعامله
+رقم التليفون الموظف الذي تواصل مع العميل / 
+اسم الموظف / `
+      },
+      {
+        keywords: ["ازاله غرامه"],
+        text: `العميل يريد ازاله الغرامه
+السبب / (وفاه / اسباب مرضيه)
+تم ابلاغ العميل ارسال الاوراق التي تثبت الحالة علي الواتس اب`
+      },
+      {
+        keywords: ["تاخير تسجيل سداد قسط"],
+        text: `العميل يريد تسجيل شكوي لعدم تسميع القسط
+تاريخ الدفع / 
+قيمة القسط / 
+الرقم القومي / 
+كود الحافظة / 
+تم ابلاغ العميل ارسال سكرين شوت من تاكيد الدفع او ريسيت الدفع`
+      },
+      {
+        keywords: ["ضريبه", "موبايل"],
+        text: `شكوى العميل من ضريبة الموبيلات
+المنتج / 
+رقم الطلب / 
+تاريخ الشراء / 
+السريال الخاص بالمنتج IMEI 1 و IMEI 2 / `
+      },
+      {
+        keywords: ["مخالصه"],
+        text: `شكاوي المخالصات
+اسم العميل / 
+رقم التلفون / 
+اسم الفرع / 
+رقم الطلب او رقم الحافظه / `
+      },
+      {
+        keywords: ["الغاء طلب شراء"],
+        text: `العميل يريد الغاء الطلب بسبب / 
+رقم الطلب / 
+المنتج / 
+جهة التسليم (اسم الفرع او المخزن) / 
+ورد القيمة مره اخري`
+      },
+      {
+        keywords: ["استبدال"],
+        text: `العميل يريد الاستبدال او الاسترجاع بسبب / 
+المنتج / 
+رقم الطلب / 
+وتم ابلاغه بارسال الصور الكرتونه علي الواتس اب`
+      }
+    ];
+
+    const deptStrip = document.getElementById('deptStrip');
+    const deptSelect = document.getElementById('deptSelect');
+    const ccSearch = document.getElementById('ccSearch');
+    const ccSelect = document.getElementById('ccSelect');
+    const ccCount = document.getElementById('ccCount');
+    const complaintTypeEl = document.getElementById('complaintType');
+    const complaintCategoryEl = document.getElementById('complaintCategory');
+    const categoryLockTag = document.getElementById('categoryLockTag');
+    const categoryRuleHint = document.getElementById('categoryRuleHint');
+    const paymentMethodSelect = document.getElementById('paymentMethodSelect');
+    const paymentRuleHint = document.getElementById('paymentRuleHint');
+    const skuFieldWrap = document.getElementById('skuFieldWrap');
+    const skuInput = document.getElementById('skuInput');
+    const orderNumberEl = document.getElementById('orderNumber');
+    const resourceFieldEl = document.getElementById('resourceField');
+    const reasonFieldEl = document.getElementById('reasonField');
+    const reasonHintEl = document.getElementById('reasonHint');
+    const statusMsg = document.getElementById('statusMsg');
+    const crmUrlEl = document.getElementById('crmUrl');
+    const contactPhoneEl = document.getElementById('contactPhone');
+    const homePhoneEl = document.getElementById('homePhone');
+    const backofficeNote = document.getElementById('backofficeNote');
+    const backofficeModal = document.getElementById('backofficeModal');
+    let lastCc = null;
+    let generatedReason = '';
+
+    function getDeptName(cc) {
+      return cc.includes('/') ? cc.split('/')[0].trim() : 'حالات عامة وأخرى';
+    }
+
+    function getDeptStats() {
+      const counts = { 'الكل': CLOSURE_CODES.length };
+      CLOSURE_CODES.forEach(cc => {
+        const d = getDeptName(cc);
+        counts[d] = (counts[d] || 0) + 1;
+      });
+      return counts;
+    }
+
+    function renderDeptStrip() {
+      const counts = getDeptStats();
+      const topDepts = ['الكل', 'ماركت بليس', 'فروع', 'توزيع', 'مبيعات اونلاين', 'مبيعات كول سنتر'];
+      deptStrip.innerHTML = '';
+      topDepts.forEach(d => {
+        if (!counts[d]) return;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'dept-card' + (deptSelect.value === d ? ' active' : '');
+        const kicker = d === 'الكل' ? 'ALL CASES' : 'DEPARTMENT';
+        card.innerHTML = `
+          <div class="dept-card-kicker">${kicker}</div>
+          <div class="dept-card-title">${d}</div>
+          <div class="dept-card-meta">${counts[d]} Closure Code</div>
+        `;
+        card.addEventListener('click', () => {
+          deptSelect.value = d;
+          renderDeptStrip();
+          populateClosureCodes();
+        });
+        deptStrip.appendChild(card);
+      });
+    }
+
+    function populateDepartments() {
+      const counts = getDeptStats();
+      deptSelect.innerHTML = '';
+      Object.keys(counts).forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `${d} (${counts[d]})`;
+        deptSelect.appendChild(opt);
+      });
+      deptSelect.value = 'الكل';
+      renderDeptStrip();
+    }
+
+    const categorySearchEl = document.getElementById('categorySearch');
+
+    function populateCategories(query = '') {
+      const words = normalizeMapKey(query).split(' ').filter(Boolean);
+      const list = COMPLAINT_CATEGORIES.filter(cat => words.every(w => normalizeMapKey(cat).includes(w)));
+      const previous = complaintCategoryEl.value;
+      complaintCategoryEl.innerHTML = '';
+      const first = document.createElement('option');
+      first.value = '';
+      first.textContent = list.length ? `— اختر (${list.length}) —` : 'مفيش فرع بالاسم ده';
+      complaintCategoryEl.appendChild(first);
+      list.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        complaintCategoryEl.appendChild(opt);
+      });
+      if (query && list.length === 1) complaintCategoryEl.value = list[0];
+      else if (list.includes(previous)) complaintCategoryEl.value = previous;
+    }
+
+
+    function normalizeArabic(text) {
+      return (text || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '') // remove tashkeel
+        .replace(/[أإآٱ]/g, 'ا')                 // normalize alef variants
+        .replace(/ة/g, 'ه')                      // normalize ta marbuta
+        .replace(/ى/g, 'ي')                      // normalize alef maqsura
+        .replace(/ؤ/g, 'و')                      // normalize hamza on waw
+        .replace(/ئ/g, 'ي')                      // normalize hamza on ya
+        .replace(/\s+/g, ' ')                   // collapse whitespace
+        .trim();
+    }
+
+    function populateClosureCodes() {
+      const dept = deptSelect.value || 'الكل';
+      const rawQ = ccSearch.value.trim();
+      const normQ = normalizeArabic(rawQ);
+      const qWords = normQ ? normQ.split(' ') : [];
+      const filtered = CLOSURE_CODES.filter(cc => {
+        const matchDept = (dept === 'الكل' || getDeptName(cc) === dept);
+        const normCc = normalizeArabic(cc);
+        const matchText = (!normQ || qWords.every(w => normCc.includes(w)));
+        return matchDept && matchText;
+      });
+      ccCount.textContent = `(${filtered.length})`;
+      ccSelect.innerHTML = '';
+      filtered.forEach(cc => {
+        const opt = document.createElement('option');
+        opt.value = cc;
+        opt.textContent = cc;
+        ccSelect.appendChild(opt);
+      });
+      if (filtered.length > 0) {
+        applyRulesForClosureCode(ccSelect.value);
+      } else {
+        backofficeNote.classList.add('hidden');
+      }
+    }
+
+    function isCollectorOrInstallmentCase(normCc) {
+      return (
+        normCc.includes('مندوب التحصيل') ||
+        (normCc.includes('تحصيل') && (normCc.includes('سوء معامله') || normCc.includes('شكوي من موظف'))) ||
+        normCc.includes('تقسيط') ||
+        normCc.includes('قسط') ||
+        normCc.includes('غرامه') ||
+        normCc.includes('شهاده مديونيه') ||
+        normCc.includes('مديونيه') ||
+        normCc.includes('مخالصه')
+      );
+    }
+
+    function autoPaymentType(cc) {
+      const normCc = normalizeArabic(cc);
+      const providers = ['value', 'mylo', 'halaan', 'aman', 'souhoola', 'contact', 'شركة كليفر', 'شركه ترو'];
+      if (isCollectorOrInstallmentCase(normCc)) {
+        if (!providers.includes(paymentMethodSelect.value)) {
+          paymentMethodSelect.value = 'Installment';
+        }
+      } else if (normCc.includes('ماركت بليس')) {
+        paymentMethodSelect.value = 'Marketplace';
+      } else {
+        paymentMethodSelect.value = 'Sales';
+      }
+      updatePaymentHint(cc);
+    }
+
+    function updatePaymentHint(cc) {
+      const normCc = normalizeArabic(cc);
+      const val = paymentMethodSelect.value;
+      if (isCollectorOrInstallmentCase(normCc)) {
+        paymentRuleHint.textContent = 'افتراضي Installment (تحصيل / قسط / غرامة / شهادة مديونية / مخالصة) — متاح للتعديل.';
+      } else if (val === 'Sales') {
+        paymentRuleHint.textContent = 'افتراضي Sales — متاح للتعديل حسب الحالة.';
+      } else {
+        paymentRuleHint.textContent = 'تم التعديل يدوياً بواسطة الأيجنت.';
+      }
+    }
+
+    function isTestValue(val) {
+      const cleaned = (val || '').trim().toLowerCase();
+      if (!cleaned) return false;
+      if (cleaned === 'test' || cleaned === 'تست' || cleaned === 'تيست') return true;
+      return /\btest\b/i.test(cleaned);
+    }
+
+    function validateSkuField() {
+      const blocked = isTestValue(skuInput.value);
+      skuInput.classList.toggle('invalid', blocked);
+      return !blocked;
+    }
+
+    function needsBackoffice(cc) {
+      const n = normalizeArabic(cc);
+      return n.includes('ماركت بليس') || n.includes('رد قيمه');
+    }
+
+    // يقبل الأرقام العربية ويشيل أي حاجة غير الأرقام
+    function digitsOnly(value) {
+      return value
+        .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x0660)
+        .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x06F0)
+        .replace(/\D/g, '');
+    }
+
+    const MOBILE_RE = /^01\d{9}$/;
+    // القاهرة 02 + 8 أرقام، الإسكندرية 03 + 7، باقي المحافظات كود من 3 أرقام + 7
+    const LANDLINE_RE = /^(02\d{8}|03\d{7}|0(13|15|4\d|5\d|6\d|8\d|9\d)\d{7})$/;
+
+    function validateForm() {
+      const errors = [];
+      document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+      const fail = (el, msg) => { el.classList.add('invalid'); errors.push(msg); };
+      const required = [
+        [crmUrlEl, 'رابط الشكوى'],
+        [ccSelect, 'Closure Code'],
+        [complaintCategoryEl, 'Complaint Category'],
+        [paymentMethodSelect, 'Payment Type']
+      ];
+      if (!skuFieldWrap.classList.contains('hidden')) required.push([skuInput, 'SKU']);
+      required.push([reasonFieldEl, 'Reason']);
+      required.forEach(([el, label]) => { if (!el.value.trim()) fail(el, label + ' فاضي'); });
+
+      if (generatedReason && reasonFieldEl.value.trim() === generatedReason.trim()) {
+        fail(reasonFieldEl, 'Reason لسه القالب الفاضي، كمّل البيانات');
+      }
+
+      const mobile = contactPhoneEl.value;
+      const home = homePhoneEl.value;
+      if (!mobile && !home) {
+        fail(contactPhoneEl, 'لازم Contact Person Number أو Home Phone');
+        homePhoneEl.classList.add('invalid');
+      }
+      if (mobile && !MOBILE_RE.test(mobile)) fail(contactPhoneEl, 'Contact Person Number لازم 11 رقم ويبدأ بـ 01');
+      if (home && !LANDLINE_RE.test(home)) fail(homePhoneEl, 'Home Phone غير صحيح (02 = 10 أرقام، 03 = 9 أرقام، باقي المحافظات = 10 أرقام)');
+
+      if (!validateSkuField()) errors.push('ممنوع نهائياً كتابة Test');
+      return errors;
+    }
+
+    // لو الرقمين موجودين: الموبايل في خانته والأرضي بيتضاف على الـ Reason
+    function getReasonText() {
+      const base = reasonFieldEl.value;
+      return (!CRM_HOME_PHONE_FIELD && contactPhoneEl.value && homePhoneEl.value)
+        ? base + '\nالهوم فون / ' + homePhoneEl.value
+        : base;
+    }
+
+    function applyRulesForClosureCode(cc) {
+      const isMarketplace = normalizeArabic(cc).includes('ماركت بليس');
+      skuFieldWrap.classList.toggle('hidden', !isMarketplace);
+      if (!isMarketplace) skuInput.value = '';
+      backofficeNote.classList.toggle('hidden', !needsBackoffice(cc));
+      const ccChanged = cc !== lastCc;
+      lastCc = cc;
+
+      if (normalizeArabic(cc).includes('فوري')) {
+        complaintTypeEl.value = 'Fawry Service';
+      } else if ((normalizeArabic(cc).includes('شكوي من موظف') || normalizeArabic(cc).includes('سوء معامله'))) {
+        complaintTypeEl.value = 'Attitude';
+      } else {
+        complaintTypeEl.value = 'Product';
+      }
+
+      const normCcForCat = normalizeArabic(cc);
+      const isCollector = normCcForCat.includes('مندوب التحصيل') || (normCcForCat.includes('تحصيل') && (normCcForCat.includes('سوء معامله') || normCcForCat.includes('شكوي من موظف')));
+      const isBillingOrDebt = normCcForCat.includes('فاتوره') || normCcForCat.includes('مخالصه') || normCcForCat.includes('شهاده مديونيه') || normCcForCat.includes('مديونيه') || normCcForCat.includes('غرامه');
+      const isBranch = normCcForCat.startsWith('فروع') || normCcForCat.includes('/ فروع') || normCcForCat.includes('فرع');
+      const isOnline = normCcForCat.includes('مبيعات اونلاين') || normCcForCat.includes('اون لاين') || normCcForCat.includes('تجاره الكترونيه');
+      const isCallCenter = normCcForCat.includes('كول سنتر');
+      const isExchange = normCcForCat.includes('استبدال');
+
+      let lockCategory = true;
+      // نرجّع القائمة كاملة قبل تطبيق القواعد
+      if (ccChanged) {
+        categorySearchEl.value = '';
+        populateCategories();
+      }
+      if (isMarketplace) {
+        complaintCategoryEl.value = 'شكاوى ماركت بليس';
+        categoryRuleHint.textContent = 'مقفول: ماركت بليس دائماً شكاوى ماركت بليس.';
+      } else if (isCollector) {
+        complaintCategoryEl.value = 'شكاوى كول سنتر';
+        complaintTypeEl.value = 'Attitude';
+        categoryRuleHint.textContent = 'مقفول: شكوى مندوب التحصيل تُصنّف شكاوى كول سنتر.';
+      } else if (isCallCenter) {
+        complaintCategoryEl.value = 'شكاوى كول سنتر';
+        categoryRuleHint.textContent = 'مقفول: مرتبطة بكول سنتر.';
+      } else if (isBillingOrDebt) {
+        complaintCategoryEl.value = 'شكاوى فواتير و مخالصات';
+        categoryRuleHint.textContent = 'مقفول: فاتورة / مخالصة / شهادة مديونية / غرامة.';
+      } else if (isBranch) {
+        lockCategory = false;
+        categoryRuleHint.textContent = 'مفتوح: اختر (اسم الفرع) الخاص بالشكوى.';
+      } else if (isOnline) {
+        complaintCategoryEl.value = 'شكاوى اون لاين';
+        categoryRuleHint.textContent = 'مقفول: شكاوى أونلاين.';
+      } else if (isExchange) {
+        complaintCategoryEl.value = 'شكاوى استبدال';
+        categoryRuleHint.textContent = 'مقفول: شكاوى استبدال.';
+      } else {
+        lockCategory = false;
+        categoryRuleHint.textContent = 'مفتوح: الكيس غير محدد بقاعدة ثابتة — اختر الكاتيجوري يدوياً.';
+      }
+
+      if (!lockCategory && ccChanged) complaintCategoryEl.value = '';
+      categorySearchEl.classList.toggle('hidden', lockCategory);
+      complaintCategoryEl.disabled = lockCategory;
+      complaintCategoryEl.style.background = lockCategory ? '#F1F5F9' : '#FFFFFF';
+      categoryLockTag.textContent = lockCategory ? 'مقفول' : 'مفتوح';
+
+      autoPaymentType(cc);
+
+      const normCc = normalizeArabic(cc);
+      const matched = REASON_TEMPLATES.find(t => t.keywords.every(kw => normCc.includes(normalizeArabic(kw))));
+      const ordVal = orderNumberEl.value.trim();
+      if (matched) {
+        let filled = matched.text;
+        if (ordVal) filled = filled.replace('رقم الطلب / ', 'رقم الطلب / ' + ordVal);
+        reasonFieldEl.value = filled;
+        generatedReason = filled;
+        reasonHintEl.textContent = 'قالب موحد (يدعم الأخطاء الإملائية) — يمكنك استكمال البيانات';
+      } else {
+        reasonFieldEl.value = '';
+        generatedReason = '';
+        reasonFieldEl.placeholder = 'لا يوجد قالب موحد لهذا الكيس — اكتب تفاصيل الـ Reason هنا...';
+        reasonHintEl.textContent = 'بدون قالب موحد (تُترك فارغة للإدخال الحر)';
+      }
+    }
+
+    orderNumberEl.addEventListener('input', () => {
+      const val = orderNumberEl.value.trim();
+      resourceFieldEl.value = val ? val : '0';
+    });
+    skuInput.addEventListener('input', validateSkuField);
+    categorySearchEl.addEventListener('input', () => populateCategories(categorySearchEl.value));
+    [contactPhoneEl, homePhoneEl].forEach(el => {
+      el.removeAttribute('maxlength');
+      el.addEventListener('input', () => {
+        el.value = digitsOnly(el.value).slice(0, el === contactPhoneEl ? 11 : 10);
+      });
+    });
+    deptSelect.addEventListener('change', () => { renderDeptStrip(); populateClosureCodes(); });
+    ccSearch.addEventListener('input', populateClosureCodes);
+    ccSelect.addEventListener('change', () => applyRulesForClosureCode(ccSelect.value));
+    paymentMethodSelect.addEventListener('change', () => updatePaymentHint(ccSelect.value));
+
+
+    // Numeric Dynamics option-set values copied from the supplied working CRM tool.
+    const CRM_OPTION_MAPS = {"payment":{"Cash":1,"Visa":2,"Installment":3,"Marketplace":4,"Maintenance":5,"Sales":6,"value":7,"mylo":8,"halaan":9,"aman":10,"souhoola":11,"contact":12,"شركة كليفر":13,"شركه ترو":14},"complaintType":{"Service":1,"Product":2,"Attitude":3,"Installment":4,"Online":5,"Fawry Service":6,"Deelz":7,"Green app":8,"Negative Comments":9},"closureCode":{"استفسار":106,"Validation/ عدم تسجيل الطلب على البرنامج":434,"كول سنتر/ استفسار أرقام شركات أخرى":435,"كول سنتر/ استفسار تكرار تسجيل شكوى":390,"كول سنتر/ استفسار خدمة فورى":436,"كول سنتر/ الغاء خطأ تسجيل":437,"استعلام تليفونى/ عدم متابعة عميل نقص أوراق":438,"استعلام/ استفسار تعديل اى سكور":439,"استعلام/ استفسار رفض طلب تقسيط":214,"استعلام/ استفسار رفع الحد الائتمانى":391,"استعلام/ استفسار عن حالة طلب تقسيط":392,"استعلام/ تأخير استعلام":215,"استعلام/ تأخير تعديل اى سكور":440,"استعلام/ تأخير حد ائتمانى":216,"استعلام/ شكوى من موظف":217,"تحصيل/ استفسار إزالة غرامة":218,"تحصيل/ استفسار تأخير قسط":219,"تحصيل/ استفسار عن اصدار شهادة مديونية":441,"تحصيل/ تاخير اصدار شهادة مديونية":442,"تحصيل/ استفسار إرسال SMS خطأ":220,"تحصيل/ سوء معاملة مندوب التحصيل":221,"فروع/ استفسار استبدال خلال 30 يوم فرز أول":222,"فروع/ استفسار العميل ليس له حق":223,"فروع/ استفسار تأخير أوراق مالية مخالصات":224,"فروع/ استفسار خصم تعجيل سداد":225,"فروع/ استفسار عميل بالفرع":393,"فروع/ استفسار عن اصدار شهادة مديونية":443,"فروع/ استفسار عن اصدار مخالصة بنكية":444,"فروع/ استفسار عن تسليم فاتورة الكترونية":445,"فروع/ استفسار عن موعد استبدال":394,"فروع/ استفسار مواعيد وعناوين فروع":226,"فروع/ اختلاف مواصفات":227,"فروع/ استبدال خلال 30 يوم بسبب عطل فنى":395,"فروع/ بيع منتج غير متوفر":396,"فروع/ تاخير اصدار شهادة مديونية":446,"فروع/ تاخير مخالصة بنكية":447,"فروع/ تأخير تسجيل سداد قسط":228,"فروع/ تأخير تسليم ضمان":229,"فروع/ تأخير تسليم فاتورة":230,"فروع/ تأخير تسليم منتج":231,"فروع/ تأخير رد فاتورة (الطلب كان تحصيل)":232,"فروع/ تأخير رد قيمة منتج":233,"فروع/ خطأ تسليم منتج":234,"فروع/ شكوى من موظف":235,"فروع/ معلومات خاطئة":236,"فروع/ نقص مشتملات":237,"فروع/ استفسار موعد تسليم منتج":511,"فروع/ الغاء طلب شراء":512,"توزيع/ استفسار استبدال لوجود خبطة بالجهاز":238,"توزيع/ استفسار عن موعد استبدال":397,"توزيع/ استفسار موعد تسليم منتج":239,"توزيع/ تأخير تسليم ضمان":240,"توزيع/ تأخير تسليم فاتورة":241,"توزيع/ تأخير تسليم منتج":242,"توزيع/ تأخير تنفيذ استبدال":243,"توزيع/ تأخير رد فاتورة (الطلب كان تحصيل)":244,"توزيع/ تأخير رد قيمة منتج":245,"توزيع/ خطأ تسليم منتج":246,"توزيع/ شكوى من موظف":247,"توزيع/ نقص مشتملات":248,"شئون قانونية/ استفسار عن اصدار شهادة مديونية":448,"شئون قانونية/ تاخير اصدار شهادة مديونية":449,"علاقات موردين/ استفسار أرقام شركات أخرى":249,"علاقات موردين/ استفسار رفض استبدال":250,"علاقات موردين/ استفسار صيانة موردين":251,"علاقات موردين/ تأخير الموافقة على الاستبدال":252,"علاقات موردين/ نقص مشتملات":398,"تكنولوجيا المعلومات/ استفسار إرسال SMS خطأ":253,"تكنولوجيا المعلومات/ استفسار خدمة فورى":254,"تكنولوجيا المعلومات/ تأخير رسالة كود التحقق":255,"تكنولوجيا المعلومات/ تأخير إعادة فتح طلب مغلق":256,"تكنولوجيا المعلومات/ تأخير تسجيل سداد قسط":450,"تكنولوجيا المعلومات/ تأخير رسالة الغرامة":451,"قطاع الخدمة/ استفسار ارتفاع تكلفة إصلاح":257,"قطاع الخدمة/ استفسار استبدال خلال 30 يوم فرز أول":258,"قطاع الخدمة/ استفسار استبدال قديم بجديد":399,"قطاع الخدمة/ استفسار استبدال لوجود خبطة بالجهاز":259,"قطاع الخدمة/ استفسار الجهاز يعمل بحالة طبيعية (تقرير فنى)":260,"قطاع الخدمة/ استفسار العميل ليس له حق":452,"قطاع الخدمة/ استفسار إعادة شرح":261,"قطاع الخدمة/ استفسار إقناع العميل بالصيانة داخل الضمان":429,"قطاع الخدمة/ استفسار تاخير موعد فى نفس اليوم تركيب":400,"قطاع الخدمة/ استفسار تاخير موعد فى نفس اليوم صيانة":401,"قطاع الخدمة/ استفسار تعديل موعد تركيب":262,"قطاع الخدمة/ استفسار تعديل موعد صيانة":263,"قطاع الخدمة/ استفسار تقرير استبدال اوت لت (فرز ثانى)":402,"قطاع الخدمة/ استفسار رد قيمة منتج عطل فنى":403,"قطاع الخدمة/ استفسار رد مصاريف زيارة":453,"قطاع الخدمة/ استفسار رفض استبدال":264,"قطاع الخدمة/ استفسار سحب و تسليم ورشة":265,"قطاع الخدمة/ استفسار عميل لا يرد على التليفون":266,"قطاع الخدمة/ استفسار عميل يرفض دفع مصاريف الزيارة":404,"قطاع الخدمة/ استفسار عن سعر قطع غيار":267,"قطاع الخدمة/ استفسار عن عناوين مراكز خدمة":405,"قطاع الخدمة/ استفسار عن موعد استبدال":406,"قطاع الخدمة/ استفسار عن موعد قطع غيار":430,"قطاع الخدمة/ استفسار مشكلة استخدام عميل":269,"قطاع الخدمة/ استفسار منتج لا يمكن إصلاحه (خارج الضمان)":270,"قطاع الخدمة/ استفسار مؤجل تجهيزات":271,"قطاع الخدمة/ الغاء طلب تركيب":388,"قطاع الخدمة/ الغاء طلب صيانة":389,"قطاع الخدمة/ استبدال أثناء التركيب":272,"قطاع الخدمة/ استبدال خلال 30 يوم بسبب عطل فنى":273,"قطاع الخدمة/ استبدال خلال السنة الأولى":274,"قطاع الخدمة/ استبدال داخل الضمان لعدم توافر قطع الغيار":275,"قطاع الخدمة/ تاخير فك منتج استبدال":454,"قطاع الخدمة/ تأخير تركيب":276,"قطاع الخدمة/ تأخير سحب و تسليم ورشة":277,"قطاع الخدمة/ تأخير صيانة":278,"قطاع الخدمة/ تأخير قطع غيار":279,"قطاع الخدمة/ تأخير كتابة تقرير فنى":280,"قطاع الخدمة/ تكرار عطل":281,"قطاع الخدمة/ رد قيمة منتج خبطات":282,"قطاع الخدمة/ رد قيمة منتج عطل فنى":283,"قطاع الخدمة/ رد قيمة منتج فرز أول":284,"قطاع الخدمة/ شكوى من موظف":285,"قطاع الخدمة/ عطل بعد التركيب":286,"مالية/ استفسار إزالة غرامة":287,"مالية/ استفسار تأخير أوراق مالية مخالصات":288,"مالية/ استفسار تأخير كود الشرط":294,"مالية/ استفسار خصم تعجيل سداد":289,"مالية/ استفسار سداد قسط فورى بالخطأ لعميل آخر":290,"مالية/ استفسار عن اصدار مخالصة بنكية":455,"مالية/ استفسار عن تسليم فاتورة":456,"مالية/ تاخير مخالصة بنكية":457,"مالية/ تأخير أوراق مالية مخالصات":291,"مالية/ تأخير تسجيل سداد قسط":292,"مالية/ تأخير تسليم فاتورة":293,"مالية/ تأخير رد قيمة منتج":407,"مالية/ سداد غرامة خطأ":295,"اونلاين ميرج/ استفسار إرسال SMS خطأ":296,"اونلاين ميرج/ اختلاف مواصفات":297,"اونلاين ميرج/ تأخير فتح سعر":298,"اونلاين ميرج/ تأخير كود الشرط":299,"ادارة المحتوى/ اختلاف أسعار":300,"ادارة المحتوى/ اختلاف مواصفات":301,"ادارة المحتوى/ بيع منتج غير متوفر":302,"برنامج الولاء/ استفسار تغيير رقم تليفون . برنامج الولاء":303,"برنامج الولاء/ استفسار عن النقاط":304,"برنامج الولاء/ تأخير رسالة كود التحقق":305,"برنامج الولاء/ تأخير إضافة النقاط":306,"برنامج الولاء/ تأخير رد النقاط":307,"برنامج الولاء/ خطأ فى تسجيل طلب الشراء":308,"تجارة الكترونية/ استفسار مشكلة استخدام عميل":309,"تجارة الكترونية/ تأخير تسجيل سداد قسط":310,"تجارة الكترونية/ عدم إمكانية الدفع من خلال الموقع أو الأبليكيشن":311,"تجارة الكترونية/ عدم ظهور قيمة المنتج فى حساب العميل":312,"تك كلوب/ استفسار استبدال خلال 30 يوم فرز أول":313,"تك كلوب/ استفسار استبدال لوجود خبطة بالجهاز":314,"تك كلوب/ استفسار رد قيمة منتج فرز أول":315,"تك كلوب/ استفسار عن عروض بى تك":316,"تك كلوب/ استفسار عن موعد استبدال":317,"تك كلوب/ استفسار موعد تسليم منتج":318,"تك كلوب/ استفسار موعد رد قيمة":319,"تك كلوب/ استبدال خلال 30 يوم بسبب عطل فنى":320,"تك كلوب/ بيع منتج غير متوفر":321,"تك كلوب/ تأخير تسليم فاتورة":408,"تك كلوب/ تأخير رد فاتورة (الطلب كان تحصيل)":322,"تك كلوب/ خطأ فى تسجيل طلب الشراء":323,"تك كلوب/ رد قيمة منتج خبطات":324,"تك كلوب/ رد قيمة منتج عطل فنى":325,"تك كلوب/ عدم متابعة عميل إمضاء عقود":326,"تك كلوب/ عدم متابعة عميل نقص أوراق":327,"ماركت بليس/ استبدال خلال 30 يوم بسبب عطل فنى":328,"ماركت بليس/ إعادة جدولة البيك اب من التاجر":458,"ماركت بليس/ إعادة جدولة البيك اب من العميل":459,"ماركت بليس/ استفسار استبدال خلال 30 يوم فرز أول":329,"ماركت بليس/ استفسار استبدال لوجود خبطة بالجهاز":330,"ماركت بليس/ استفسار رد قيمة منتج فرز أول":331,"ماركت بليس/ استفسار عن عروض بى تك":332,"ماركت بليس/ استفسار عن موعد استبدال":333,"ماركت بليس/ استفسار موعد تسليم منتج":334,"ماركت بليس/ استفسار موعد رد قيمة":335,"ماركت بليس/ اختلاف مواصفات":336,"ماركت بليس/ بيع منتج غير متوفر":337,"ماركت بليس/ تأخير تسليم فاتورة":409,"ماركت بليس/ تأخير تسليم منتج":338,"ماركت بليس/ تأخير رد فاتورة (الطلب كان تحصيل)":339,"ماركت بليس/ خطأ تسليم منتج":340,"ماركت بليس/ خطأ فى تسجيل طلب الشراء":341,"ماركت بليس/ رد قيمة منتج خبطات":342,"ماركت بليس/ رد قيمة منتج عطل فنى":343,"ماركت بليس/ عدم متابعة عميل إمضاء عقود":344,"ماركت بليس/ عدم متابعة عميل نقص أوراق":345,"ماركت بليس/ نقص مشتملات":346,"ماركت بليس/ الغاء طلب شراء":494,"ماركت بليس/ تأخير تسليم ضمان":495,"ماركت بليس/ دفع ضرائب موبايلات":500,"ماركت بليس/ رد قيمة ( اختلاف مواصفات )":501,"ماركت بليس/ رد قيمة ( خطأ تسليم منتج )":502,"ماركت بليس / رد قيمة ( استرجاع خلال 30 يوم ( فرز اول )":503,"ماركت بليس / رد قيمة ( استرجاع خلال 30 يوم ( عطل فني )":504,"ماركت بليس / رد قيمة ( استرجاع منتج خلال 30 يوم ( خبطات / كسر )":505,"ماركت بليس/ رد قيمة ( الغاء طلب شراء )":506,"ماركت بليس/ رد قيمة ( تأخير تسليم منتج )":507,"ماركت بليس / دفع ضريبة":508,"مبيعات اونلاين/ استفسار استبدال خلال 30 يوم فرز أول":347,"مبيعات اونلاين/ استفسار استبدال لوجود خبطة بالجهاز":348,"مبيعات اونلاين/ استفسار تعديل بيانات":410,"مبيعات اونلاين/ استفسار رد قيمة منتج فرز أول":349,"مبيعات اونلاين/ استفسار عن عروض بى تك":350,"مبيعات اونلاين/ استفسار عن موعد استبدال":351,"مبيعات اونلاين/ استفسار مشكلة استخدام عميل":352,"مبيعات اونلاين/ استفسار موعد تسليم منتج":353,"مبيعات اونلاين/ استفسار موعد رد قيمة":354,"مبيعات اونلاين/ الغاء طلب شراء":355,"مبيعات اونلاين/ اختلاف مواصفات":356,"مبيعات اونلاين/ استبدال خلال 30 يوم بسبب عطل فنى":357,"مبيعات اونلاين/ بيع منتج غير متوفر":358,"مبيعات اونلاين/ تأخير رد فاتورة (الطلب كان تحصيل)":359,"مبيعات اونلاين/ تأخير رفع المرفقات":360,"مبيعات اونلاين/ خطأ فى تسجيل طلب الشراء":361,"مبيعات اونلاين/ رد قيمة منتج خبطات":362,"مبيعات اونلاين/ رد قيمة منتج عطل فنى":363,"مبيعات اونلاين/ ضمان أفضل سعر (بى إم جى)":364,"مبيعات اونلاين/ عدم تسجيل الطلب على البرنامج":411,"مبيعات اونلاين/ عدم متابعة عميل إمضاء عقود":365,"مبيعات اونلاين/ عدم متابعة عميل نقص أوراق":366,"مبيعات اونلاين/ نقص مشتملات":412,"مبيعات كول سنتر/ استفسار استبدال خلال 30 يوم فرز أول":368,"مبيعات كول سنتر/ استفسار استبدال لوجود خبطة بالجهاز":369,"مبيعات كول سنتر/ استفسار تعديل بيانات":413,"مبيعات كول سنتر/ استفسار رد قيمة منتج فرز أول":370,"مبيعات كول سنتر/ استفسار عن عروض بى تك":371,"مبيعات كول سنتر/ استفسار عن موعد استبدال":372,"مبيعات كول سنتر/ استفسار مشكلة استخدام عميل":414,"مبيعات كول سنتر/ استفسار موعد تسليم منتج":373,"مبيعات كول سنتر/ استفسار موعد رد قيمة":374,"مبيعات كول سنتر/ الغاء خطأ تسجيل":415,"مبيعات كول سنتر/ الغاء طلب شراء":416,"مبيعات كول سنتر/ اختلاف مواصفات":375,"مبيعات كول سنتر/ استبدال خلال 30 يوم بسبب عطل فنى":367,"مبيعات كول سنتر/ بيع منتج غير متوفر":376,"مبيعات كول سنتر/ تأخير رد فاتورة (الطلب كان تحصيل)":377,"مبيعات كول سنتر/ تأخير رفع المرفقات":378,"مبيعات كول سنتر/ خطأ فى تسجيل طلب الشراء":379,"مبيعات كول سنتر/ رد قيمة منتج خبطات":380,"مبيعات كول سنتر/ رد قيمة منتج عطل فنى":381,"مبيعات كول سنتر/ شكوى من موظف":382,"مبيعات كول سنتر/ ضمان أفضل سعر (بى إم جى)":383,"مبيعات كول سنتر/ عدم تسجيل الطلب على البرنامج":417,"مبيعات كول سنتر/ عدم تسجيل طلب الشراء":418,"مبيعات كول سنتر/ عدم متابعة عميل إمضاء عقود":384,"مبيعات كول سنتر/ عدم متابعة عميل نقص أوراق":385,"مبيعات كول سنتر/ معلومات خاطئة":386,"مبيعات كول سنتر/ نقص مشتملات":419,"تك كير / استفسار عن تفعيل ضمان":472,"تك كير / استفسار استبدال منتج قديم بجديد":473,"تك كير / استفسار موعد تركيب وتجهيزات منتج":474,"تك كير / استفسار عميل عن الخدمات المقدمه":475,"تك كير / استفسار مدّ فترة ضمان منتج":476,"تك كير / استفسار عن موعد ذهاب الفنى":477,"تك كير / شكوى من موظف":478,"تك كير / تاخير ذهاب فنى":479,"تك كير / تاخير تفعيل الخدمة فرع":480,"تيك كير / قطاع خدمه":498,"تيك كير/ مبيعات":499,"بلاننج Planing/ تأخير تسليم منتج":387,"موافقات/ عدم متابعة عميل إمضاء عقود":460,"خدمة فوري":160,"ارتفاع تكلفة اصلاح":101,"استبدال منتج داخل الضمان - تجزئة":102,"استبدال منتج داخل الضمان - خدمة":103,"استبدال منتج داخل الضمان لعدم توافر قطع الغيار":104,"استبدال منتج داخل الضمان لوجود خبطة بالجهاز":105,"الغاء - خطأ تسجيل":107,"الغاء طلب تركيب":108,"الغاء طلب شراء":109,"الغاء طلب شراء منتج غير متوفر":110,"الغاء طلب شراء بناء على رغبة العميل":162,"الغاء طلب صيانة":111,"تم استلام المنتج":161,"طلب شراء مرفوض":163,"الغاء طلب شراء - من البرنامج":164,"الغاء طلب معاينة":112,"بيع منتج غير متوفر":113,"تاخير - اوراق استعلام":114,"تاخير -اوراق مالية":115,"تاخير استعلام تقسيط":116,"تاخير استعلام مينى كاش":152,"تاخير مورد مينى كاش":153,"تاخير اتصالات بيعية مينى كاش":154,"تاخير استلام ضمان - فرع":117,"تاخير استلام ضمان - مخازن":118,"تاخير استلام فاتورة":119,"تاخير تركيب":120,"تاخير تسليم منتج- فرع":121,"تاخير تسليم منتج- موزع":122,"تاخير تسليم منتج-مخزن":123,"تاخير صيانة":124,"تاخير قطع غيار":125,"تكرار اصلاح":126,"خصم تعجيل دفع":127,"خطأ فى تسليم منتج - فرع":128,"خطأ فى تسليم منتج - مخزن":129,"رد قيمة منتج تجزئة":130,"رد قيمة منتج خدمة":131,"رد قيمة منتج مخازن":132,"رفض طلب تقسيط":133,"سوء معاملة - مندوب التحصيل":134,"شكوى ارتفاع اسعار منتج":135,"صيانة موردين - شكوى":136,"عروض بى تك":137,"عطل بعد التركيب":138,"معلومات خاطئة":139,"منتج لا يمكن اصلاحه ( خارج الضمان )":140,"موظف تجزئة":141,"اعادة شرح":149,"موظف خدمة":142,"موظف مخازن":143,"face book":148,"عدم تسجيل الطلب على البرنامج":150,"عدم متابعة العميل - مبيعات":151,"منتجات أوشن / Ocean":145,"ق":146,"ع":147,"Online":155,"مسابقة":156,"استبدال اثناء التركيب – علاقات موردين":157,"طلب شراء":158,"تسجيل خطا":159,"معاينة تكييف":165,"اختلاف مواصفات":167,"استبدال منتج خارج الضمان بنسبة خصم":168,"استبدال منتج لوجود خبطات - علاقات موردين":169,"نقص مشتملات":170,"معلومات خاطئه بالموقع":171,"رد قيمة منتج فيزا":172,"تاخير تسليم فيزا":173,"تاخير تأكيد توقيع عميل تقسيط":174,"عدم متابعة عميل - نقص اوراق":175,"عدم متابعة عميل - امضاء عقود":176,"تاخير توقيع منزلى":177,"تاخير اوارق مالية - مخالصات":178,"تاخير اوارق مالية - الغاء الطلب":179,"ارسال SMS خطأ":180,"تاخير تعديل بيانات":181,"تاخير تسجيل سداد قسط":182,"سداد غرامة - خطأ":183,"تاخير كتابة تقرير":184,"تاخير قرار الحد الائتمانى":185,"تاخير اعادة الاستعلام":186,"استبدال منتج خلال 14 يوم بدون إبداء اسباب":187,"استبدال منتج خلال 30 يوم بسبب عطل فنى":188,"مرتجعات تسليم في المنزل":189,"استفسار - استثناء ميعاد الدفع":190,"استفسار - تاخير قسط":191,"استفسار - تعديل بيانات":192,"استفسار - تعديل موعد تسليم منتج":193,"استفسار - دفع قسط خطأ (فورى)":194,"استفسار - عميل بالفرع":195,"استفسار استبدال - رفض":196,"استفسار استبدال - قيمة":197,"استفسار استبدال - موعد":198,"استفسار الجهاز يعمل بحالة جيدة":199,"استفسار العميل يرفض دفع مصاريف الزيارة":200,"استفسار تاخير موعد فى نفس اليوم - تركيب":201,"استفسار تاخير موعد فى نفس اليوم - صيانة":202,"استفسار سحب وتسليم ورشة - تنفيذ فى الموعد":203,"استفسار عميل لا يرد على التليفون":204,"استفسار عن عناوين مراكز خدمة":205,"استفسار قطع غيار - سعر":206,"استفسار قطع غيار - موعد":207,"استفسار مشكلة استخدام عميل":208,"استفسار - تغيير رقم تليفون - برنامج الولاء":209,"استفسار - عن النقاط":210,"استفسار - ارقام شركات اخرى":211,"تاخير اضافة النقاط":212,"استفسار - مؤجل تجهيزات":213,"تجار ماركت بليس/ تأخير المستحقات المالية للتجار":420,"تجار ماركت بليس/ تأخير دمج (Integration) بين أنظمة شركات الشحن مع الماجينتو":421,"تجار ماركت بليس/ تأخير شركة الشحن ارامكس على التجار":422,"تجار ماركت بليس/ تأخير شركة الشحن سبرينت على التجار":423,"تجار ماركت بليس/ خطأ عند استرجاع منتجات للتجار":424,"تجار ماركت بليس/ سوء معاملة مندوبي الشحن مع التجار":425,"تجار ماركت بليس/ مشكلة فى تحويل الطلب لريدى تو شيب":426,"تجار ماركت بليس/ مشكلة فى سعر المنتج على الماجينتو":427,"تجار ماركت بليس/ مشكلة مواد التغليف":428,"مدرسة بي تك":433,"شكوى تأخير تسليم Deelz":461,"شكوي سلوك مندوب Deelz":462,"شكوي استبدال أو استرجاع Deelz":463,"شكوى الغاء اوردر بسبب السيستم Deelz":464,"شكوي تسليم منتج Deelz":465,"شكوي رد قيمه منتج فرز اول Deelz":466,"شكوي بيع منتج غير متوفر Deelz":467,"شكوي تاخير تسليم فاتوره Deelz":468,"شكوي خطأ في تسجيل طلب الشراء Deelz":469,"شكوي رد قيمه منتج به خبطات Deelz":470,"شكوي رد قيمه منتج به عطل فني Deelz":471,"شكاوي نصب و احتيال":493,"شكوى عميل صيانه بى موبايل":496,"مبيعات خارجيه":497,"تيك كير / مصر للتكافل":509,"تيك كير / بوكسي":510,"مبيعات خارجيه/ استفسار تكويد شركه":513,"مبيعات خارجيه/ استفسار عن قسيمة شراء":514,"مبيعات خارجيه/ استفسار اصدار فاتورة اليكترونية":515,"كول سنتر/ شكوى من موظف":516,"علاقات موردين/ شكاوى ضريبة المحمول":517},"complaintCategory":{"B-TECHX CFC":106,"BTECHX Open Air Mall":139,"BTECHX GardeniaTagamo":107,"BTECHX Gehan2 Dewaka":108,"BTECHX Gihan3 Abasia":109,"B-TECHX Mataria":110,"BTECHX Moharam Bek":111,"BTECHX Obour2":112,"BTECHX Saad El Din El Shazly":113,"BTECHX Safwa Zaid":114,"BTECHX St_Stephano Mall":115,"B-TECHX Suez Rd":116,"BTECHX Triumph Tagamo":117,"ElBahr ElAzam":118,"El Zaher":119,"B2B GOV":120,"El Mataria":121,"Port Said":122,"2Ain Shams":123,"CFC Mall":124,"Masara":125,"Mega Faisal":126,"BTECH mini Al Ittihad Club":127,"New Damanhour":128,"New Roxy":129,"New Sohag":130,"إدارة الاستعلام":68,"إدارة الأستفسار":69,"Aswan Mega store":51,"closed_Asyut":48,"Ismailia":65,"closed_Luxor":52,"Luxor_2":53,"El Amiria":103,"El Betash":95,"Gona":54,"closed_Rehab":32,"Zagazig_Mega_Store":66,"Zayton":31,"El Sadat":88,"ElSoudan Street":28,"Suez_Branch":57,"closed_Suez Mega store":81,"El Sayeda Zainab":33,"El Souf":97,"Sky Mall El Sherouk":94,"Agami":39,"AsafraAlex_2011":38,"MEGA ElDahar":43,"El Faiyum":50,"closed_Kasr El Einy":10,"El kanater":80,"المبيعات الخارجية":75,"Mahalla":61,"BTECHX Maadi Grand Mall":8,"El Mokattam":18,"Mansoura":64,"El Menia Mega Store":55,"ElNozha":17,"Haram":23,"colsed_Imbaba":29,"NEW IMBABA":132,"AMWAJ19":101,"Delta_Berket_ElSabaa":59,"closed_بركه السبع":77,"برنامج الولاء":104,"Banha_Mega_Store":56,"Beni Suef":49,"closed BElectronics Hegaz":22,"تحصيل فيزا":105,"Gesr El Suez":93,"Hadayek":14,"Hassan El Maamon":102,"closed_Helwan":13,"Mega Helwan":133,"Miele Arkan Mall":134,"GateWay Mall El Rehab":135,"خدمة فوري":73,"Dar El Salam":87,"Desouk":78,"Delta_Dakernis":62,"Damanhur":63,"New Domyat":92,"Domyat":91,"Ras Ghareb":89,"Roxy2":19,"Zahra El Asher":85,"Alex_Smouha":40,"Sohag":45,"closed_Sidy Gaber":34,"Shobra":11,"Mega Shubra El Kheima":98,"Shebin El Koum":67,"closed_Sharm ElSheikh":44,"شكاوى اون لاين":2,"شكاوى تحصيل":5,"شكاوى خدمة":4,"شكاوى فواتير و مخالصات":7,"شكاوى فيس بوك":1,"شكاوى كول سنتر":3,"شكاوى مينى كاش":6,"Salah_Salim_Mega_Store":35,"طلب شراء":72,"Tanta":60,"3Tanta Mall":96,"AKKAD":15,"Oraby":25,"Ain Shams":16,"Fakous":71,"Ismalia Branch-City Council Square":79,"Flag Mall":76,"Faisal":24,"Qena":46,"Delta_Quesna":58,"Alex_Loran_Mega_Store":37,"Marina_Kaian":42,"Marassi-North-Coast":41,"Misr Al Gadida":20,"معاينة تكييف":74,"Makram Ebaid":21,"Malawi":90,"Mall Of Arabia":27,"Almaza":99,"Mall OF Egypt":86,"Assuit_Mega_Store":47,"1El Tagamo Mega Store":30,"Mall Of October":26,"El Tagamo Mega Store 2":70,"Maadi2":9,"Nagaa Hamadi Mega Store":84,"Winget":36,"26th July":12,"Uni Mall El Obour":100,"closed_Maadi":131,"El Helmya":136,"Town Center El Salam":137,"El Tahrir":138,"BTECH Mini MPC":140,"BTECH Mini Air Force House":141,"BTECHX Sheraton":142,"BTECH mini Al Zohour Club":143,"BTECH mini Egyptian Shooting":144,"Qalyub":145,"BTECH mini Dandy Mall":146,"B.TECH Truck 1":147,"BTECH mini Teachers Club":148,"District5":149,"BTECH mini Arab Contractors Club":150,"BTECH Badr":151,"BTECHX Airport":152,"BTECHX Roxcy":153,"BTECHX El Sherouk":154,"BTECHX CityCenterMaadi":155,"BTECHX Dokki":156,"BTECHX Midor":157,"BTECHX Ramses Station":158,"BTECHX Hegaz":159,"BTECHX ElRehab Mall1":160,"BTECHX Kasr El Einy":161,"BTECHX AUC":162,"BTECHX ASU":163,"BTECHX El Mosher Axis":164,"BTECHX ElRehab North":165,"BTECHX Manial":166,"BTECHX Shinzo Abe":167,"BTECHX City Stars Mall":168,"BTECHX Kafr ElSheikh":169,"BTECHX The Yard Mall":170,"BTECHX Ismailia Square":171,"BTECH mini ElShams Club":172,"BTECHX Hadayek El Ahram":173,"BTECHX Al Zamalek":174,"BTECHX The Gate Zayed":175,"Marina 2 TS":176,"Alamein Masa Mall":177,"Etihad Club":178,"Elagamy2":179,"El Galaa":180,"Mega Alex Sidi Gaber":181,"Alex_ Tusun":182,"Kafr El Zayat":183,"BTECH mini Green Plaza Mall":184,"BTECHX Sidi Bishr":185,"BTECHX Marina2":186,"BTECH mini Sporting Club":187,"BTECHX CityCenter Alex":188,"BTECHX El Mandara":189,"BTECHX Truck Alex":190,"BTECHX 45":191,"BTECHX Kafr El Dawar":192,"BTECHX Abu Al Matamir":193,"Delta Tanta Mega Store":194,"BTECHX Mansoura":195,"BTECHX Shebin El koum":196,"BTECHX 2Mansoura":197,"BTECHX Mahala":198,"BTECHX Zagazig":199,"BTECHX Bani Suef":200,"Mega Fisal":201,"Miela Arkan Mall":202,"BTECH mini Smouha Club":203,"BTECHX San_Stefano Mall":204,"BTECH mini CC Banha":205,"Assuit 2":206,"Faiyoum 2":207,"BTECHX Assuit":208,"BTECHX El Menia":209,"BTECHX Sohag":210,"BTECHX Fayoum":211,"Makadi Bay":212,"Ain Shams2 Outlet":213,"B.tech Mohandesin Outlet":214,"Tagamoo Mega Store 2 Outlet":215,"Mega October Outlet":216,"Shubra El-Kheima Outlet":217,"Mega Maadi Outlet":218,"Helwan Outlet":219,"New Imbaba OUTLET":220,"Mega Fisal OUTLET":221,"Mega Louran Outlet":222,"OUTLETSalah Salem Mega":223,"El Betash OUTLET":224,"Ismalia2 OUTLET":225,"Berket ElSabaa OUTLET":226,"Suez Mega Store OUTLET":227,"Mega Tanta OUTLET":228,"Mega Aswan Outlet":229,"Mega Assuit Outlet":230,"Mega El Dahar OUTLET":231,"Sohag OUTLET":232,"Nagaa Hamadi OUTLET":233,"Mega Zagazig Outlet":234,"Mega Banha Outlet":235,"Luxor 2 Outlet":236,"ElMenia outlet":237,"El Faiyum Outlet":238,"Desouk Outlet":239,"Marina Kian Outlet":240,"Mega Alex Sidi Gaber OUTLET":241,"Mansoura Outlet":242,"26th JulyOUTLET":243,"OUTLET Zahra El Asher":244,"OUTLET Helmya":245,"OUTLET Faisal":246,"OUTLET Ain Shams":247,"Saad El Din El Shazly outlet":248,"B2B New Capital":249,"B2B2C":250,"BTECH mini El Jazeera Youth Center":251,"BTECH mini Maadi Club":252,"BTECH mini Vodafone":253,"Rannen WH":254,"BTECH mini staff":255,"BTECH mini B2B Gov":256,"BTECH mini Vodafone 2":257,"BTECH MAX Taj City":258,"Amazon Seller Store":259,"BtechMini Portable Store 1":260,"BtechMini Portable Store 2":261,"Masara outlet":262,"Ismaila Branch-Railway station":263,"MAX DC":264,"BTECH mini Gzirt El Ward":265,"MAX Arabia Mall":266,"BtechMini Portable Store":267,"Misr El Gadida OUTLET":268,"Hassan El Maamon OUTLET":269,"El Mataria OUTLET":270,"ElBahr ElAzam OUTLET":271,"El Alamein North Square Mall":272,"شكاوى استبدال":273,"شكاوى ماركت بليس":274}};
+    // ضع الأرقام الفعلية من CRM بعد فحص الحقول بـ F12 (DevTools)
+    // حتى لا يتم تسجيل بيانات خاطئة بأرقام تخمينية.
+    // الأسماء البرمجية لحقلين في CRM. لازم تتاخد من الفورم نفسه: أي اسم غلط ممكن يمنع الفورم إنه يفتح
+    const CRM_HOME_PHONE_FIELD = 'ldv_homephonenumber';      // حقل Home Phone Number
+    const CRM_USER_DEFINED_1_FIELD = 'ldv_userdefined1';  // حقل User Defined 1
+    const CRM_CASE_SOURCE_FIELD = 'ldv_casesource';              // الاسم البرمجي لحقل Case Source
+    const CRM_CASE_SOURCE_ICALL_TEAM_VALUE = 22; // مثال: رقم Icall team في ldv_casesource
+    const CRM_MEDIA_ANALYSIS_FIELD = 'new_mediaanalysis';           // مثال: ldv_mediaanalysis أو new_mediaanalysis
+    const CRM_MEDIA_ANALYSIS_VALUE = 21;           // 21 = بي تك
+
+    function normalizeForCrm(value) {
+      return String(value ?? '')
+        .replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
+        .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF\u061C]/g, '')
+        .replace(/\(/g, '（').replace(/\)/g, '）');
+    }
+
+    // تنظيف الـ Reason داخل الرابط فقط: الرموز وأسطر الإدخال ممكن تخلي جدار الحماية يرفض الطلب
+    function safeReasonForUrl(text) {
+      return String(text ?? '')
+        .split(/[\r\n]+/).map(l => l.trim()).filter(Boolean).join(' - ')
+        .replace(/\//g, ':')
+        .replace(/[()（）<>\[\]{}'"`;|&=#%*$!\\+^~]/g, ' ')
+        .replace(/-{2,}/g, '-')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function crmEncode(value) {
+      return encodeURIComponent(String(value)).replace(/[!'()*]/g, c =>
+        '%' + c.charCodeAt(0).toString(16).toUpperCase()
+      );
+    }
+
+    function normalizeMapKey(str) {
+      return normalizeArabic(str)
+        .replace(/[_-]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function lookupOptionValue(mapObj, label) {
+      if (!mapObj || !label) return null;
+      if (Object.prototype.hasOwnProperty.call(mapObj, label)) {
+        return mapObj[label];
+      }
+      const target = normalizeMapKey(label);
+      for (const [k, v] of Object.entries(mapObj)) {
+        if (normalizeMapKey(k) === target) return v;
+      }
+      return null;
+    }
+
+    function buildCrmLink() {
+      const rawUrl = crmUrlEl.value.trim();
+      const errors = validateForm();
+      if (errors.length) {
+        alert('مينفعش تفتح الفورم قبل ما تكمّل:\n- ' + errors.join('\n- '));
+        showStatus('راجع الخانات المتعلّمة بالأحمر.');
+        return null;
+      }
+
+      const mainMatch = rawUrl.match(/^(.*?main\.aspx)/i);
+      const guidMatch = rawUrl.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+      if (!mainMatch || !guidMatch) {
+        alert('الرابط غير مفهوم. استخدم رابط بروفايل العميل الذي يحتوي على main.aspx و GUID.');
+        return null;
+      }
+
+      const selectedClosure = ccSelect.value.trim();
+      const selectedCategory = complaintCategoryEl.value.trim();
+      const selectedType = complaintTypeEl.value.trim();
+      const selectedPayment = paymentMethodSelect.value.trim();
+
+      const closureCode = lookupOptionValue(CRM_OPTION_MAPS.closureCode, selectedClosure);
+      const complaintCategory = lookupOptionValue(CRM_OPTION_MAPS.complaintCategory, selectedCategory);
+      const complaintType = lookupOptionValue(CRM_OPTION_MAPS.complaintType, selectedType);
+      const paymentType = lookupOptionValue(CRM_OPTION_MAPS.payment, selectedPayment);
+
+      const criticalMissing = [];
+      if (closureCode == null) criticalMissing.push('Closure Code (' + selectedClosure + ')');
+      if (complaintType == null) criticalMissing.push('Complaint Type (' + selectedType + ')');
+      if (paymentType == null) criticalMissing.push('Payment Type (' + selectedPayment + ')');
+
+      if (criticalMissing.length) {
+        alert(
+          'تعذر فتح CRM لأن هذه الحقول الأساسية غير موجودة في CRM_OPTION_MAPS:\n- ' +
+          criticalMissing.join('\n- ')
+        );
+        return null;
+      }
+
+      const params = [
+        ['_CreateFromId', '{' + guidMatch[0] + '}'],
+        ['_CreateFromType', /etn=account/i.test(rawUrl) ? 1 : 2],
+        ['etc', '112'],
+        ['prioritycode', 2],
+        ['ldv_complainttype', complaintType],
+        ['ldv_closurecode', closureCode],
+        ['ldv_paymenttype', paymentType],
+        ['ldv_resource', resourceFieldEl.value.trim() || '0'],
+        ['ldv_contactpersonnumber', contactPhoneEl.value || (CRM_HOME_PHONE_FIELD ? '' : homePhoneEl.value)],
+        ['ldv_reason', safeReasonForUrl(getReasonText())]
+      ];
+
+      const isMarketplace = normalizeArabic(selectedClosure).includes('ماركت بليس');
+      let categoryWarning = '';
+      if (complaintCategory != null) {
+        params.splice(5, 0, ['new_complaintinquirycategory', complaintCategory]);
+      } else if (isMarketplace && CRM_OPTION_MAPS.complaintCategory['شكاوى ماركت بليس'] != null) {
+        params.splice(5, 0, ['new_complaintinquirycategory', CRM_OPTION_MAPS.complaintCategory['شكاوى ماركت بليس']]);
+        categoryWarning = ' (تم استخدام شكاوى ماركت بليس كبديل تلقائي).';
+      } else {
+        categoryWarning = ' (تنبيه: Complaint Category "' + selectedCategory + '" غير موجود في الخريطة — اختره يدوياً في CRM).';
+      }
+
+      const skuVal = skuInput.value.trim();
+
+      if (CRM_HOME_PHONE_FIELD && homePhoneEl.value) {
+        params.push([CRM_HOME_PHONE_FIELD, homePhoneEl.value]);
+      }
+      // رقم الطلب يتكرر في User Defined 1، أما الصفر فيروح Resource بس
+      const orderVal = orderNumberEl.value.trim();
+      if (CRM_USER_DEFINED_1_FIELD && orderVal && !/^[0٠]+$/.test(orderVal)) {
+        params.push([CRM_USER_DEFINED_1_FIELD, orderVal]);
+      }
+
+      if (skuVal) {
+        params.push(['new_sku', normalizeForCrm(skuVal)]);
+      }
+
+      if (CRM_CASE_SOURCE_FIELD && CRM_CASE_SOURCE_ICALL_TEAM_VALUE != null) {
+        params.push([CRM_CASE_SOURCE_FIELD, CRM_CASE_SOURCE_ICALL_TEAM_VALUE]);
+      }
+
+      if (CRM_MEDIA_ANALYSIS_FIELD && CRM_MEDIA_ANALYSIS_VALUE != null) {
+        params.push([CRM_MEDIA_ANALYSIS_FIELD, CRM_MEDIA_ANALYSIS_VALUE]);
+      }
+
+      const makeQuery = list => '?' + list
+        .filter(([, v]) => v !== '' && v != null)
+        .map(([k, v]) => k + '=' + (k === 'ldv_reason'
+          // الـ Reason متنضف من & = % فبيتشفّر مرة واحدة بس (مع extraqs) عشان الرابط يقصر
+          ? normalizeForCrm(v)
+          : crmEncode(normalizeForCrm(v))))
+        .join('&');
+
+      const histKey = (rawUrl.match(/histKey=(\d+)/i) || [])[1] ||
+        String(Math.floor(Math.random() * 900000000) + 100000000);
+      const formId = (rawUrl.match(/#(\d+)\s*$/) || [])[1] ||
+        String(Math.floor(Math.random() * 900000000) + 100000000);
+
+      const makeUrl = list => mainMatch[1] + '?etc=112&extraqs=' + crmEncode(makeQuery(list)) +
+        '&histKey=' + histKey + '&newWindow=true&pagetype=entityrecord#' + formId;
+
+      // الرابط الطويل قد يُرفض من السيرفر (Request Rejected): نفتحه بدون Reason وننسخه للصق
+      let fullUrl = makeUrl(params);
+      buildCrmLink._reasonOmitted = !!buildCrmLink._forceNoReason;
+      if (buildCrmLink._reasonOmitted) {
+        fullUrl = makeUrl(params.filter(([k]) => k !== 'ldv_reason'));
+      }
+      const lengthWarning = '';
+      buildCrmLink._lastWarning = categoryWarning + lengthWarning;
+      return fullUrl;
+    }
+
+    function showStatus(msg) {
+      statusMsg.textContent = msg;
+      setTimeout(() => { statusMsg.textContent = ''; }, 3500);
+    }
+
+    let pendingOpen = null;
+
+    function openCrm(link, reasonOmitted, warning) {
+      // نسخة احتياطية من الـ Reason دايماً
+      navigator.clipboard.writeText(getReasonText());
+      const note = reasonOmitted
+        ? ' الـ Reason تم نسخه: الصقه يدوياً في CRM.'
+        : ' ونسخة من الـ Reason في الحافظة.';
+      window.open(link, '_blank');
+      showStatus('تم فتح نموذج CRM.' + note + (warning || ''));
+    }
+
+    document.getElementById('openFormBtn').addEventListener('click', () => {
+      const link = buildCrmLink();
+      if (!link) return;
+      const args = [link, buildCrmLink._reasonOmitted, buildCrmLink._lastWarning];
+      if (needsBackoffice(ccSelect.value)) {
+        pendingOpen = args;
+        backofficeModal.classList.remove('hidden');
+        document.getElementById('modalOkBtn').focus();
+      } else {
+        openCrm(...args);
+      }
+    });
+
+    function closeModal() {
+      backofficeModal.classList.add('hidden');
+      pendingOpen = null;
+    }
+    document.getElementById('modalOkBtn').addEventListener('click', () => {
+      if (pendingOpen) openCrm(...pendingOpen);
+      closeModal();
+    });
+    document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+
+    document.getElementById('openNoReasonBtn').addEventListener('click', () => {
+      buildCrmLink._forceNoReason = true;
+      document.getElementById('openFormBtn').click();
+      buildCrmLink._forceNoReason = false;
+    });
+
+    document.getElementById('copyReasonBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(getReasonText());
+      showStatus('تم نسخ الـ Reason.');
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      const link = buildCrmLink();
+      if (link) { navigator.clipboard.writeText(link); showStatus('تم نسخ الرابط.'); }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('crmUrl').value = '';
+      deptSelect.value = 'الكل';
+      ccSearch.value = '';
+      orderNumberEl.value = '';
+      resourceFieldEl.value = '0';
+      contactPhoneEl.value = '';
+      homePhoneEl.value = '';
+      lastCc = null;
+      document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+      skuInput.value = '';
+      paymentMethodSelect.value = 'Sales';
+      renderDeptStrip();
+      populateClosureCodes();
+      showStatus('تم إعادة تعيين الحقول.');
+    });
+
+    populateDepartments();
+    populateCategories();
+    populateClosureCodes();
+  </script>
+</body>
+</html>
