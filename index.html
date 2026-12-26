@@ -110,7 +110,7 @@ const VAR={inquiry:'INQUIRY_CASES',complaint:'CLOSURE_CODES'};
 const re=k=>new RegExp('^(\\s*const '+VAR[k]+' = )(\\[.*\\]);\\s*$','m');
 const data=k=>ov[k]?.list||ov[k]||JSON.parse(dec(SRC[k]).match(re(k))[2]);
 function load(k){if(frames[k])return frames[k];let h=dec(SRC[k]);if(ov[k])h=h.replace(re(k),(m,a)=>a+JSON.stringify(data(k)).replace(/</g,'\\u003c')+';');
-const f=document.createElement('iframe');f.allow='clipboard-write';f.onload=()=>{noSuggest(f.contentDocument);const w=f.contentWindow,open=w.open.bind(w);if(k==='complaint'&&ov[k]?.fields)applyExtra(w,ov[k].fields);
+const f=document.createElement('iframe');f.allow='clipboard-write';f.onload=()=>{noSuggest(f.contentDocument);const w=f.contentWindow,open=w.open.bind(w);if(k==='complaint')applyExtra(w,ov[k]?.fields||{});else applyLocks(w);
 w.open=(...a)=>{let d='';try{d=w.eval(k==='inquiry'?'currentCase&&currentCase.case':'ccSelect.value')||''}catch(e){}api('log',{tool:k,detail:d});return open(...a)}};
 f.srcdoc=h.replace('</head>',()=>$('#glass').outerHTML+'</head>');f.className='hide';$('#tools').append(f);return frames[k]=f}
 function tool(k){$('#top').classList.add('hide');app.replaceChildren();$('#tools').classList.remove('hide');load(k);for(const n in frames)frames[n].classList.toggle('hide',n!==k)}
@@ -137,33 +137,36 @@ const sel=(id,t,opts,first)=>lab(t,'<select id="'+id+'">'+(first?'<option value=
 const area=(id,t)=>lab(t,'<textarea id="'+id+'" rows="4" dir="auto"></textarea>');
 const fixed=(t,v)=>lab(t+' (ثابت)','<input value="'+v+'" disabled>');
 const all=f=>list.map(c=>c[f]);
+const lk=f=>'<select id="lk_'+f+'"><option value="">للإيجنت: تلقائي</option><option value="مقفول">للإيجنت: مقفولة 🔒</option><option value="مفتوح">للإيجنت: مفتوحة ✏️</option></select>';
+const LOCKS=inq?['mediaAnalysis','inquiryType','ccCategory','ccAnalysis','paymentType','reason']:['complaintType','complaintCategory','paymentType','reason'];
 const form=inq
 ?text('e_sheet','تصنيف الاستفسار',all('sheet'))+text('e_case','اسم الحالة')+fixed('Case Source','Icall Team')
- +sel('e_priority','Priority',['Medium','High','Low'])+sel('e_mediaAnalysis','Media Analysis',uniq(['بي تك','SMS',...all('mediaAnalysis')]))
- +text('e_inquiryType','Inquiry Type',all('inquiryType'))+text('e_ccCategory','Call center Category',all('ccCategory'))+text('e_ccAnalysis','Call center analysis',all('ccAnalysis'))
+ +sel('e_priority','Priority',['Medium','High','Low'])+sel('e_mediaAnalysis','Media Analysis',uniq(['بي تك','SMS',...all('mediaAnalysis')]))+lk('mediaAnalysis')
+ +text('e_inquiryType','Inquiry Type',all('inquiryType'))+lk('inquiryType')+text('e_ccCategory','Call center Category',all('ccCategory'))+lk('ccCategory')+text('e_ccAnalysis','Call center analysis',all('ccAnalysis'))+lk('ccAnalysis')
  +text('e_closureCode','Closure Code',all('closureCode'))+text('e_inquiryCategory','Inquiry Category',all('inquiryCategory'))
- +sel('e_paymentType','Payment Type',PAY)+'<label style="display:block"><input type="checkbox" id="e_free" style="width:auto"> الإيجنت يقدر يغير طريقة الدفع</label>'
- +text('e_productRule','تعليمات خانة المنتج')+area('e_reason','Reason')+area('e_note','ملاحظة للإيجنت')
+ +sel('e_paymentType','Payment Type',PAY)+lk('paymentType')
+ +text('e_productRule','تعليمات خانة المنتج')+area('e_reason','Reason')+lk('reason')+area('e_note','ملاحظة للإيجنت')
 :text('e_dept','القسم',list.filter(c=>c.includes('/')).map(c=>c.split('/')[0].trim()))+text('e_name','اسم الحالة')+text('e_code','رقم Closure Code في CRM')
  +fixed('Case Source','Icall team')+fixed('Priority','Medium')+fixed('Media Analysis','بي تك')
- +sel('e_complaintType','Complaint Type',Object.keys(maps.complaintType),'تلقائي (حسب الاسم)')
- +sel('e_complaintCategory','Complaint Category',constant('complaint','COMPLAINT_CATEGORIES'),'تلقائي (حسب الاسم)')
- +sel('e_paymentType','Payment Type',PAY,'تلقائي (حسب الاسم)')+area('e_reason','Reason (سيبه فاضي للقالب التلقائي)');
+ +sel('e_complaintType','Complaint Type',Object.keys(maps.complaintType),'تلقائي (حسب الاسم)')+lk('complaintType')
+ +sel('e_complaintCategory','Complaint Category',constant('complaint','COMPLAINT_CATEGORIES'),'تلقائي (حسب الاسم)')+lk('complaintCategory')
+ +sel('e_paymentType','Payment Type',PAY,'تلقائي (حسب الاسم)')+lk('paymentType')+area('e_reason','Reason (سيبه فاضي للقالب التلقائي)')+lk('reason');
 box('<h2>تعديل الحالات</h2><div class="row" id="t"></div><div class="row" id="n"></div><select id="s"></select><div id="fm">'+form+'</div><div class="row" id="r"></div>');
 const s=$('#s'),val=f=>$('#e_'+f).value.trim();
 const put=(f,v)=>{const e=$('#e_'+f);v=String(v??'');if(e.tagName==='SELECT'&&v&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));e.value=v};
 const KEYS=['sheet','case','priority','mediaAnalysis','inquiryType','ccCategory','ccAnalysis','closureCode','inquiryCategory','paymentType','productRule','reason','note'];
 const show=()=>{const i=s.value===''?-1:+s.value,c=list[i];
-if(inq){const d=c||{priority:'Medium',mediaAnalysis:'بي تك',inquiryType:'product',closureCode:'استفسار',inquiryCategory:'ادارة استفسار',paymentType:'Sales'};KEYS.forEach(f=>put(f,d[f]));$('#e_free').checked=!!d.paymentNote}
-else{const n=c||'',at=n.indexOf('/'),x=extra[n]||{};put('dept',at<0?'':n.slice(0,at).trim());put('name',n.slice(at+1).trim());put('code',x.code??maps.closureCode[n]);['complaintType','complaintCategory','paymentType','reason'].forEach(f=>put(f,x[f]))}};
+if(inq){const d=c||{priority:'Medium',mediaAnalysis:'بي تك',inquiryType:'product',closureCode:'استفسار',inquiryCategory:'ادارة استفسار',paymentType:'Sales'};KEYS.forEach(f=>put(f,d[f]));LOCKS.forEach(f=>$('#lk_'+f).value=d.locks?.[f]||'')}
+else{const n=c||'',at=n.indexOf('/'),x=extra[n]||{};put('dept',at<0?'':n.slice(0,at).trim());put('name',n.slice(at+1).trim());put('code',x.code??maps.closureCode[n]);['complaintType','complaintCategory','paymentType','reason'].forEach(f=>put(f,x[f]));LOCKS.forEach(f=>$('#lk_'+f).value=x.locks?.[f]||(f==='paymentType'&&x.payLock)||'')}};
 const fill=i=>{s.innerHTML=list.map((c,n)=>'<option value="'+n+'">'+esc(inq?c.sheet+' | '+c.case:c)+'</option>').join('')+'<option value="">— حالة جديدة —</option>';s.value=i;show()};
 const commit=async()=>{const value=inq?list:{list,fields:extra};await api('saveOverride',{tool:k,data:value});ov[k]=value;frames[k]?.remove();delete frames[k]};
+const locks=()=>Object.fromEntries(LOCKS.map(f=>[f,$('#lk_'+f).value]).filter(([,v])=>v));
 const save=async()=>{let i=s.value===''?list.length:+s.value;
-if(inq){if(!val('sheet')||!val('case'))return alert('اكتب التصنيف واسم الحالة');const c={...list[i],caseSource:'Icall Team'};KEYS.forEach(f=>c[f]=val(f));c.paymentNote=$('#e_free').checked?(c.paymentNote||'حسب الطلب'):'';list[i]=c}
+if(inq){if(!val('sheet')||!val('case'))return alert('اكتب التصنيف واسم الحالة');const c={...list[i],caseSource:'Icall Team'};KEYS.forEach(f=>c[f]=val(f));c.locks=locks();list[i]=c}
 else{if(!val('name'))return alert('اكتب اسم الحالة');const n=val('dept')?val('dept')+'/ '+val('name'):val('name'),old=list[i];
 if(list.some((c,j)=>c===n&&j!==i))return alert('الحالة دي موجودة قبل كده');
 if(!/^\d+$/.test(val('code')))return alert('اكتب رقم Closure Code من CRM (أرقام إنجليزي)، من غيره الفورم مش هيفتح');
-delete extra[old];extra[n]={code:+val('code')};['complaintType','complaintCategory','paymentType','reason'].forEach(f=>{if(val(f))extra[n][f]=val(f)});list[i]=n}
+delete extra[old];extra[n]={code:+val('code')};['complaintType','complaintCategory','paymentType','reason'].forEach(f=>{if(val(f))extra[n][f]=val(f)});extra[n].locks=locks();list[i]=n}
 await commit();alert('تم الحفظ');fill(i)};
 s.onchange=show;
 $('#t').append(btn('حالات الاستفسار',()=>edit('inquiry'),inq?'btn-primary':'btn-secondary'),btn('حالات الشكاوى',()=>edit('complaint'),inq?'btn-secondary':'btn-primary'));
@@ -172,13 +175,37 @@ const del=btn('حذف',()=>{if(s.value===''||list.length<2)return;twice(del,asyn
 s.addEventListener('change',()=>{delete del.dataset.ok;del.textContent='حذف'});
 $('#r').append(btn('حفظ',save,'btn-primary'),del);fill(pick)}
 // values the admin set for a complaint case override the automatic rules
+function suggestList(e,opts){const d=e.ownerDocument,id=e.id+'_list';d.getElementById(id)?.remove();e.removeAttribute('list');if(!opts)return;
+const l=d.createElement('datalist');l.id=id;uniq(opts).forEach(o=>l.appendChild(d.createElement('option')).value=o);d.body.append(l);e.setAttribute('list',id)}
+function applyLocks(w){w.eval(`(()=>{const base=applyCase;
+applyCase=c=>{base(c);const l=c.locks||{};
+for(const [f,e] of [['mediaAnalysis',mediaAnalysisEl],['inquiryType',inquiryTypeEl],['ccCategory',ccCategoryEl],['ccAnalysis',ccAnalysisEl]]){
+e.readOnly=l[f]!=='مفتوح';e.style.background=e.readOnly?'':'#FFFFFF';window.parent.suggestList(e,e.readOnly?null:INQUIRY_CASES.map(x=>x[f]))}
+const p=paymentMethodSelect;if(l.paymentType){p.disabled=l.paymentType==='مقفول';paymentRuleHint.textContent=p.value+(p.disabled?' — مقفول حسب الحالة':' — متاح للتعديل')}
+p.style.background=p.disabled?'#F1F5F9':'#FFFFFF';
+reasonFieldEl.readOnly=l.reason==='مقفول';reasonFieldEl.style.background=reasonFieldEl.readOnly?'#F1F5F9':''};
+if(currentCase)applyCase(currentCase)})()`)}
 function applyExtra(w,fields){w.__fields=fields;w.eval(`(()=>{const base=applyRulesForClosureCode;
-applyRulesForClosureCode=cc=>{base(cc);const x=window.__fields[cc];if(!x)return;
+applyRulesForClosureCode=cc=>{base(cc);const x=window.__fields[cc]||{};
 if(x.complaintType)complaintTypeEl.value=x.complaintType;
 if(x.complaintCategory){populateCategories();complaintCategoryEl.value=x.complaintCategory}
 if(x.paymentType){paymentMethodSelect.value=x.paymentType;updatePaymentHint(cc)}
-if(x.reason){reasonFieldEl.value=x.reason;generatedReason=''}};
-for(const n in window.__fields)CRM_OPTION_MAPS.closureCode[n]=window.__fields[n].code;
+if(x.reason){reasonFieldEl.value=x.reason;generatedReason=''}
+lockPay(cc,x);lockFields(x)};
+let payCase=null;const INST=['Installment','value','mylo','halaan','aman','souhoola','contact','شركة كليفر','شركه ترو'];
+function lockPay(cc,x){const n=normalizeArabic(cc),sel=paymentMethodSelect,market=n.includes('ماركت بليس'),inst=isCollectorOrInstallmentCase(n),changed=cc!==payCase;payCase=cc;
+const set=x.locks?.paymentType||x.payLock,mode=set==='مفتوح'?'open':set==='مقفول'||x.paymentType||market?'locked':inst?'inst':'open';
+if(!x.paymentType){if(market)sel.value='Marketplace';else if(inst&&(changed||!INST.includes(sel.value)))sel.value='Installment'}
+[...sel.options].forEach(o=>{o.disabled=o.hidden=mode==='inst'&&!INST.includes(o.value)});
+sel.disabled=mode==='locked';sel.style.background=sel.disabled?'#F1F5F9':'#FFFFFF';
+sel.closest('.field').querySelector('.lock-tag').textContent=sel.disabled?'مقفول':'مفتوح';
+paymentRuleHint.textContent=mode==='locked'?sel.value+' — مقفول حسب الحالة':mode==='inst'?'اختار طريقة التقسيط اللي العميل دافع بيها':'اختار حسب طريقة دفع العميل'}
+function lockFields(x){const l=x.locks||{},paint=(e,off)=>e.style.background=off?'#F1F5F9':'#FFFFFF';
+const t=complaintTypeEl;t.readOnly=l.complaintType!=='مفتوح';paint(t,t.readOnly);window.parent.suggestList(t,t.readOnly?null:Object.keys(CRM_OPTION_MAPS.complaintType));
+if(l.complaintCategory){const off=l.complaintCategory==='مقفول'&&!!complaintCategoryEl.value;complaintCategoryEl.disabled=off;paint(complaintCategoryEl,off);categorySearchEl.classList.toggle('hidden',off);categoryLockTag.textContent=off?'مقفول':'مفتوح'}
+reasonFieldEl.readOnly=l.reason==='مقفول';paint(reasonFieldEl,reasonFieldEl.readOnly)}
+paymentMethodSelect.addEventListener('change',()=>lockPay(ccSelect.value,window.__fields[ccSelect.value]||{}));
+for(const n in window.__fields)if(window.__fields[n].code!=null)CRM_OPTION_MAPS.closureCode[n]=window.__fields[n].code;
 if(ccSelect.value){lastCc=null;applyRulesForClosureCode(ccSelect.value)}})()`)}
 (async()=>{try{for(const k in SRC){const r=await fetch(k+'.html');if(!r.ok)throw 0;SRC[k]=await r.text()}
 document.head.insertAdjacentHTML('afterbegin',SRC.complaint.match(/<style[\s\S]*?<\/style>/g).join(''));home()}
