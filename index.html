@@ -29,9 +29,12 @@ button,input,select,textarea,.dept-card,.pill,.chip,.btech-badge,.icall-badge{tr
 .btn-primary,.go{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.14),0 6px 16px rgba(29,78,216,.28)}
 
 *,*::before,*::after{animation:none!important;transition:none!important}
+.dept-card{transition:all .16s ease!important}
+@keyframes swap{from{opacity:.6}to{opacity:1}}
+#tools iframe{animation:swap .16s ease!important;display:block}
 </style></head><body>
 <div id="top"><header class="hero"><div class="hero-inner"><div class="brand-row"><span class="icall-tagline">MANAGING HUMAN INTERACTIONS</span></div><h1 class="hero-title">B.TECH CRM Tools</h1></div></header></div>
-<div id="bar" class="row hide"></div><main id="app"></main>
+<div id="bar" class="row hide"></div><main id="app"></main><div id="tools" class="hide"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbzYmsHSiWNzryLtMG_CAllOSD5YCvoLL2t8He0oIGgq7gVH2FQ4cWRctt6k0hVsfzGM/exec';
 const SRC={complaint:'',inquiry:''},NAME={complaint:'شكوى',inquiry:'استفسار'};
@@ -90,7 +93,8 @@ const mem=(k,d)=>JSON.parse(localStorage.getItem('crm_'+k))??d;
 const keep=(k,v)=>localStorage.setItem('crm_'+k,JSON.stringify(v));
 const LOCAL={get:n=>mem(n,n==='users'?[['admin','','','admin',1]]:[]),set:keep,hash:(p,s)=>btoa(unescape(encodeURIComponent(s+p))),id:()=>Math.random().toString(36).slice(2)+Date.now(),read:k=>mem(k,null),put:keep};
 async function api(action,d={}){let r;try{r=DEMO?handle({action,token,...d},LOCAL):await(await fetch(API,{method:'POST',body:JSON.stringify({action,token,...d})})).json()}catch(e){r={error:'تعذر الاتصال بقاعدة البيانات'}}if(r.error){alert(AR[r.error]||r.error);throw r.error}return r}
-function box(h){$('#top').classList.remove('hide');app.innerHTML='<div class="box">'+h+'</div>'}
+const frames={};
+function box(h){$('#tools').classList.add('hide');$('#top').classList.remove('hide');app.innerHTML='<div class="box">'+h+'</div>'}
 function btn(t,f,c='btn-secondary'){const b=document.createElement('button');b.className=c;b.textContent=t;b.onclick=f;return b}
 function card(body){$('#top').classList.add('hide');bar.classList.add('hide');app.innerHTML='<div class="lg"><div class="card2"><div class="head"><div class="chips"><span class="chip">Ops Hub</span><span class="brands"><span class="chip bt">B.TECH</span>×<span class="chip"><img src="data:image/png;base64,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" alt="iCall"></span></span></div><h1>B.TECH CRM Tools</h1><p>سجل الدخول باليوزر الخاص بك لاستخدام الأدوات.</p></div><form id="f">'+body+'</form></div></div>'}
 const field=(id,label,type)=>'<label for="'+id+'">'+label+' *</label><input id="'+id+'" type="'+type+'" required>';
@@ -101,14 +105,15 @@ function create(user){card(field('a','كلمة مرور جديدة (8 حروف �
 $('#f').onsubmit=async e=>{e.preventDefault();const a=$('#a').value;if(a!==$('#z').value)return alert('كلمتا المرور غير متطابقتين.');enter(await api('create',{user,pass:'welcome',newPass:a}))}}
 function menu(){bar.innerHTML='<img src="data:image/png;base64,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" alt="iCall" style="height:38px">';bar.classList.remove('hide');for(const k in NAME)bar.append(btn(NAME[k],()=>tool(k)));
 if(role==='admin')bar.append(btn('التحليلات',stats),btn('المستخدمين',users),btn('تعديل الحالات',()=>edit('inquiry')));
-bar.append(btn('خروج',()=>location.reload(),'btn-reset'));tool('complaint')}
+bar.append(btn('خروج',()=>location.reload(),'btn-reset'));tool('complaint');load('inquiry')}
 const VAR={inquiry:'INQUIRY_CASES',complaint:'CLOSURE_CODES'};
 const re=k=>new RegExp('^(\\s*const '+VAR[k]+' = )(\\[.*\\]);\\s*$','m');
-const data=k=>ov[k]||JSON.parse(dec(SRC[k]).match(re(k))[2]);
-function tool(k){$('#top').classList.add('hide');let h=dec(SRC[k]);if(ov[k])h=h.replace(re(k),(m,a)=>a+JSON.stringify(ov[k]).replace(/</g,'\\u003c')+';');
-const f=document.createElement('iframe');f.allow='clipboard-write';f.onload=()=>{noSuggest(f.contentDocument);const w=f.contentWindow,open=w.open.bind(w);
+const data=k=>ov[k]?.list||ov[k]||JSON.parse(dec(SRC[k]).match(re(k))[2]);
+function load(k){if(frames[k])return frames[k];let h=dec(SRC[k]);if(ov[k])h=h.replace(re(k),(m,a)=>a+JSON.stringify(data(k)).replace(/</g,'\\u003c')+';');
+const f=document.createElement('iframe');f.allow='clipboard-write';f.onload=()=>{noSuggest(f.contentDocument);const w=f.contentWindow,open=w.open.bind(w);if(k==='complaint'&&ov[k]?.fields)applyExtra(w,ov[k].fields);
 w.open=(...a)=>{let d='';try{d=w.eval(k==='inquiry'?'currentCase&&currentCase.case':'ccSelect.value')||''}catch(e){}api('log',{tool:k,detail:d});return open(...a)}};
-f.srcdoc=h.replace('</head>',()=>$('#glass').outerHTML+'</head>');app.replaceChildren(f)}
+f.srcdoc=h.replace('</head>',()=>$('#glass').outerHTML+'</head>');f.className='hide';$('#tools').append(f);return frames[k]=f}
+function tool(k){$('#top').classList.add('hide');app.replaceChildren();$('#tools').classList.remove('hide');load(k);for(const n in frames)frames[n].classList.toggle('hide',n!==k)}
 function twice(b,f){if(b.dataset.ok)return f();b.dataset.ok=1;b.textContent='اضغط مرة أخرى للتأكيد'}
 async function stats(){box('<h2>التحليلات</h2><div class="row" id="q"></div><div class="row">من <input type="date" id="a"> إلى <input type="date" id="z"></div><div id="o"></div><div class="row" id="d"></div>');
 const {rows}=await api('logs'),day=v=>new Date(v).toLocaleDateString('en-CA');
@@ -121,18 +126,60 @@ const del=btn('مسح سجل الفترة المحددة',()=>twice(del,async()=
 $('#d').append(del);$('#a').onchange=$('#z').onchange=draw;draw()}
 async function users(){const {users:l}=await api('users');box('<h2>المستخدمين</h2><input id="u" placeholder="اسم المستخدم"><select id="ro"><option value="agent">إيجنت</option><option value="admin">أدمن</option></select><select id="ac"><option value="1">مفعل</option><option value="0">موقوف</option></select><label><input type="checkbox" id="rs" style="width:auto"> إرجاع كلمة المرور إلى welcome</label><div class="row" id="r"></div><table>'+l.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]}</td><td>${x[2]?'مفعل':'موقوف'}</td><td>${x[3]?'عمل الباسورد':'لم يدخل بعد'}</td><td><button type="button" class="btn-reset del" data-u="${esc(x[0])}">مسح</button></td></tr>`).join('')+'</table>');
 $('#r').append(btn('إضافة أو تعديل',async()=>{await api('saveUser',{user:$('#u').value.trim().toLowerCase(),r:$('#ro').value,active:+$('#ac').value,reset:$('#rs').checked});users()},'btn-primary'));app.querySelectorAll('.del').forEach(b=>b.onclick=()=>twice(b,async()=>{await api('deleteUser',{user:b.dataset.u});users()}))}
-function edit(k){const list=structuredClone(data(k)),inq=k==='inquiry';
-box('<h2>تعديل الحالات</h2><div class="row" id="t"></div><select id="s"></select><textarea id="v" rows="16" dir="auto"></textarea><div class="row" id="r"></div>');
-$('#t').append(btn('حالات الاستفسار',()=>edit('inquiry')),btn('أكواد الComplaints',()=>edit('complaint')));
-const s=$('#s'),v=$('#v'),F=['case','sheet','reason','priority','paymentType','closureCode','note'];
-const show=()=>{const c=list[s.value];v.value=c===undefined?'':inq?F.map(f=>f+': '+String(c[f]??'').replace(/\n/g,'\\n')).join('\n'):c};
-const fill=i=>{s.innerHTML=list.map((c,n)=>`<option value="${n}">${esc(inq?c.sheet+' | '+c.case:c)}</option>`).join('');s.value=i;show()};
-const read=()=>{if(!inq)return v.value.trim();const c={...list[s.value]};v.value.split('\n').forEach(line=>{const m=line.match(/^(\w+): ?(.*)$/);if(m&&F.includes(m[1]))c[m[1]]=m[2].replace(/\\n/g,'\n')});return c};
-const save=async()=>{await api('saveOverride',{tool:k,data:list});ov[k]=list;alert('تم الحفظ')};
-s.onchange=show;fill(0);
-$('#r').append(btn('حفظ التعديل',async()=>{const i=+s.value;list[i]=read();await save();fill(i)},'btn-primary'),
-btn('إضافة كجديد',async()=>{list.push(read());await save();fill(list.length-1)}),
-btn('حذف',async()=>{const b=event.target;if(b.textContent==='حذف'){b.textContent='اضغط مرة أخرى للتأكيد';return}list.splice(+s.value,1);await save();edit(k)},'btn-reset'))}
+const PAY=['Sales','Installment','Cash','Visa','Marketplace','value','mylo','halaan','aman','souhoola','contact','شركة كليفر','شركه ترو'];
+const constant=(k,n)=>JSON.parse(SRC[k].match(new RegExp('^\\s*const '+n+' = (.*);\\s*$','m'))[1]);
+const uniq=l=>[...new Set(l.filter(Boolean))];
+function edit(k,pick=0){const inq=k==='inquiry',list=structuredClone(data(k)),extra=structuredClone((!inq&&ov[k]?.fields)||{});
+const maps=inq?null:constant('complaint','CRM_OPTION_MAPS');
+const lab=(t,h)=>'<label style="display:block;margin-top:10px"><b>'+t+'</b>'+h+'</label>';
+const text=(id,t,opts)=>lab(t,'<input id="'+id+'"'+(opts?' list="'+id+'_l"':'')+'>'+(opts?'<datalist id="'+id+'_l">'+uniq(opts).map(o=>'<option value="'+esc(o)+'"></option>').join('')+'</datalist>':''));
+const sel=(id,t,opts,first)=>lab(t,'<select id="'+id+'">'+(first?'<option value="">'+first+'</option>':'')+opts.map(o=>'<option>'+esc(o)+'</option>').join('')+'</select>');
+const area=(id,t)=>lab(t,'<textarea id="'+id+'" rows="4" dir="auto"></textarea>');
+const fixed=(t,v)=>lab(t+' (ثابت)','<input value="'+v+'" disabled>');
+const all=f=>list.map(c=>c[f]);
+const form=inq
+?text('e_sheet','تصنيف الاستفسار',all('sheet'))+text('e_case','اسم الحالة')+fixed('Case Source','Icall Team')
+ +sel('e_priority','Priority',['Medium','High','Low'])+sel('e_mediaAnalysis','Media Analysis',uniq(['بي تك','SMS',...all('mediaAnalysis')]))
+ +text('e_inquiryType','Inquiry Type',all('inquiryType'))+text('e_ccCategory','Call center Category',all('ccCategory'))+text('e_ccAnalysis','Call center analysis',all('ccAnalysis'))
+ +text('e_closureCode','Closure Code',all('closureCode'))+text('e_inquiryCategory','Inquiry Category',all('inquiryCategory'))
+ +sel('e_paymentType','Payment Type',PAY)+'<label style="display:block"><input type="checkbox" id="e_free" style="width:auto"> الإيجنت يقدر يغير طريقة الدفع</label>'
+ +text('e_productRule','تعليمات خانة المنتج')+area('e_reason','Reason')+area('e_note','ملاحظة للإيجنت')
+:text('e_dept','القسم',list.filter(c=>c.includes('/')).map(c=>c.split('/')[0].trim()))+text('e_name','اسم الحالة')+text('e_code','رقم Closure Code في CRM')
+ +fixed('Case Source','Icall team')+fixed('Priority','Medium')+fixed('Media Analysis','بي تك')
+ +sel('e_complaintType','Complaint Type',Object.keys(maps.complaintType),'تلقائي (حسب الاسم)')
+ +sel('e_complaintCategory','Complaint Category',constant('complaint','COMPLAINT_CATEGORIES'),'تلقائي (حسب الاسم)')
+ +sel('e_paymentType','Payment Type',PAY,'تلقائي (حسب الاسم)')+area('e_reason','Reason (سيبه فاضي للقالب التلقائي)');
+box('<h2>تعديل الحالات</h2><div class="row" id="t"></div><div class="row" id="n"></div><select id="s"></select><div id="fm">'+form+'</div><div class="row" id="r"></div>');
+const s=$('#s'),val=f=>$('#e_'+f).value.trim();
+const put=(f,v)=>{const e=$('#e_'+f);v=String(v??'');if(e.tagName==='SELECT'&&v&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));e.value=v};
+const KEYS=['sheet','case','priority','mediaAnalysis','inquiryType','ccCategory','ccAnalysis','closureCode','inquiryCategory','paymentType','productRule','reason','note'];
+const show=()=>{const i=s.value===''?-1:+s.value,c=list[i];
+if(inq){const d=c||{priority:'Medium',mediaAnalysis:'بي تك',inquiryType:'product',closureCode:'استفسار',inquiryCategory:'ادارة استفسار',paymentType:'Sales'};KEYS.forEach(f=>put(f,d[f]));$('#e_free').checked=!!d.paymentNote}
+else{const n=c||'',at=n.indexOf('/'),x=extra[n]||{};put('dept',at<0?'':n.slice(0,at).trim());put('name',n.slice(at+1).trim());put('code',x.code??maps.closureCode[n]);['complaintType','complaintCategory','paymentType','reason'].forEach(f=>put(f,x[f]))}};
+const fill=i=>{s.innerHTML=list.map((c,n)=>'<option value="'+n+'">'+esc(inq?c.sheet+' | '+c.case:c)+'</option>').join('')+'<option value="">— حالة جديدة —</option>';s.value=i;show()};
+const commit=async()=>{const value=inq?list:{list,fields:extra};await api('saveOverride',{tool:k,data:value});ov[k]=value;frames[k]?.remove();delete frames[k]};
+const save=async()=>{let i=s.value===''?list.length:+s.value;
+if(inq){if(!val('sheet')||!val('case'))return alert('اكتب التصنيف واسم الحالة');const c={...list[i],caseSource:'Icall Team'};KEYS.forEach(f=>c[f]=val(f));c.paymentNote=$('#e_free').checked?(c.paymentNote||'حسب الطلب'):'';list[i]=c}
+else{if(!val('name'))return alert('اكتب اسم الحالة');const n=val('dept')?val('dept')+'/ '+val('name'):val('name'),old=list[i];
+if(list.some((c,j)=>c===n&&j!==i))return alert('الحالة دي موجودة قبل كده');
+if(!/^\d+$/.test(val('code')))return alert('اكتب رقم Closure Code من CRM (أرقام إنجليزي)، من غيره الفورم مش هيفتح');
+delete extra[old];extra[n]={code:+val('code')};['complaintType','complaintCategory','paymentType','reason'].forEach(f=>{if(val(f))extra[n][f]=val(f)});list[i]=n}
+await commit();alert('تم الحفظ');fill(i)};
+s.onchange=show;
+$('#t').append(btn('حالات الاستفسار',()=>edit('inquiry'),inq?'btn-primary':'btn-secondary'),btn('حالات الشكاوى',()=>edit('complaint'),inq?'btn-secondary':'btn-primary'));
+$('#n').append(btn('➕ إضافة حالة جديدة',()=>{s.value='';show();$(inq?'#e_case':'#e_name').focus()}));
+const del=btn('حذف',()=>{if(s.value===''||list.length<2)return;twice(del,async()=>{const [gone]=list.splice(+s.value,1);if(!inq)delete extra[gone];await commit();edit(k)})},'btn-reset');
+s.addEventListener('change',()=>{delete del.dataset.ok;del.textContent='حذف'});
+$('#r').append(btn('حفظ',save,'btn-primary'),del);fill(pick)}
+// values the admin set for a complaint case override the automatic rules
+function applyExtra(w,fields){w.__fields=fields;w.eval(`(()=>{const base=applyRulesForClosureCode;
+applyRulesForClosureCode=cc=>{base(cc);const x=window.__fields[cc];if(!x)return;
+if(x.complaintType)complaintTypeEl.value=x.complaintType;
+if(x.complaintCategory){populateCategories();complaintCategoryEl.value=x.complaintCategory}
+if(x.paymentType){paymentMethodSelect.value=x.paymentType;updatePaymentHint(cc)}
+if(x.reason){reasonFieldEl.value=x.reason;generatedReason=''}};
+for(const n in window.__fields)CRM_OPTION_MAPS.closureCode[n]=window.__fields[n].code;
+if(ccSelect.value){lastCc=null;applyRulesForClosureCode(ccSelect.value)}})()`)}
 (async()=>{try{for(const k in SRC){const r=await fetch(k+'.html');if(!r.ok)throw 0;SRC[k]=await r.text()}
 document.head.insertAdjacentHTML('afterbegin',SRC.complaint.match(/<style[\s\S]*?<\/style>/g).join(''));home()}
 catch(e){app.textContent='ملفات ناقصة: complaint.html و inquiry.html'}})();
