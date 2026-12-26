@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="logo.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B.TECH CRM Tools</title>
-<style>.box{max-width:900px;margin:-28px auto 0;position:relative;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:24px}.box input,.box select,.box textarea{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border:1px solid var(--border-strong);border-radius:8px;font:inherit}.row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.box table{width:100%;border-collapse:collapse}.box td,.box th{border-bottom:1px solid var(--border);padding:6px;text-align:left}.hide{display:none!important}.lg{min-height:100vh;box-sizing:border-box;background:#161b2c;display:flex;align-items:center;justify-content:center;padding:24px;direction:ltr}.card2{width:100%;max-width:560px;background:#fff;border-radius:28px;overflow:hidden;color:#0f172a}.head{background:linear-gradient(110deg,#111a2e,#202b3e,#111a2e);color:#fff;padding:26px 32px}.head h1{margin:18px 0 4px;font-size:26px}.head p{margin:0;color:#cbd5e1}.chips,.brands{display:flex;align-items:center;justify-content:space-between;gap:12px}.chip{background:#2c3649;border-radius:12px;padding:6px 14px;font-weight:700;color:#fff}.chip img{height:24px;display:block}.bt{background:#ff6a00}#f{padding:28px 32px;display:flex;flex-direction:column;gap:8px}#f label{font-weight:700}#f input{padding:14px 18px;border:1px solid #cbd5e1;border-radius:16px;font:inherit;margin-bottom:12px}.go{background:#111a2e;color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:700;cursor:pointer}#f small{text-align:center;color:#64748b}#top .hero,.box{direction:ltr;text-align:left}iframe{width:100%;height:calc(100vh - 70px);border:0}#bar{background:var(--navy);padding:10px;margin:0}body{padding-bottom:0}</style></head><body>
-<div id="top"><header class="hero"><div class="hero-inner"><div class="brand-row"><span class="icall-tagline">MANAGING HUMAN INTERACTIONS</span></div><h1 class="hero-title">B.Tech CRM Tools</h1></div></header></div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="icon" href="logo.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أدوات B.TECH CRM</title>
+<style>.box{max-width:900px;margin:-28px auto 0;position:relative;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:24px}.box input,.box select,.box textarea{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border:1px solid var(--border-strong);border-radius:8px;font:inherit}.row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.box table{width:100%;border-collapse:collapse}.box td,.box th{border-bottom:1px solid var(--border);padding:6px;text-align:right}.hide{display:none!important}.lg{min-height:100vh;box-sizing:border-box;background:#F3F6FA;display:flex;align-items:center;justify-content:center;padding:24px;direction:rtl}.card2{width:100%;max-width:560px;background:#fff;border-radius:28px;overflow:hidden;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 10px 28px rgba(11,37,89,.08)}.head{background:linear-gradient(135deg,#07193D 0%,#0B2559 65%,#0F3473 100%);color:#fff;padding:26px 32px}.head h1{margin:18px 0 4px;font-size:26px}.head p{margin:0;color:#cbd5e1}.chips,.brands{display:flex;align-items:center;justify-content:space-between;gap:12px}.chip{background:rgba(255,255,255,.14);border-radius:12px;padding:6px 14px;font-weight:700;color:#fff}.chip img{height:24px;display:block}.bt{background:#1D4ED8}#f{padding:28px 32px;display:flex;flex-direction:column;gap:8px}#f label{font-weight:700}#f input{padding:14px 18px;border:1px solid #cbd5e1;border-radius:16px;font:inherit;margin-bottom:12px}.go{background:#1D4ED8;color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:700;cursor:pointer}#f small{text-align:center;color:#64748b}#top .hero,.box{direction:rtl;text-align:right}iframe{width:100%;height:calc(100vh - 70px);border:0}#bar{background:var(--navy);padding:10px;margin:0}body{padding-bottom:0}</style></head><body>
+<div id="top"><header class="hero"><div class="hero-inner"><div class="brand-row"><span class="icall-tagline">MANAGING HUMAN INTERACTIONS</span></div><h1 class="hero-title">أدوات B.TECH CRM</h1></div></header></div>
 <div id="bar" class="row hide"></div><main id="app"></main>
 <script>
 const API='https://script.google.com/macros/s/AKfycbzYmsHSiWNzryLtMG_CAllOSD5YCvoLL2t8He0oIGgq7gVH2FQ4cWRctt6k0hVsfzGM/exec';
-const SRC={complaint:'',inquiry:''},NAME={complaint:'Complaint',inquiry:'Inquiry'};
+const SRC={complaint:'',inquiry:''},NAME={complaint:'شكوى',inquiry:'استفسار'};
 const dec=s=>s;
 let token='',role='',ov={};
 const $=s=>document.querySelector(s),app=$('#app'),bar=$('#bar');
@@ -48,23 +48,24 @@ function handle(q, S) {
   return { error: 'Unknown request.' };
 }
 
+const AR={'Too many attempts. Wait 10 minutes.':'محاولات كثيرة، انتظر 10 دقائق','Wrong username or password.':'اسم المستخدم أو كلمة المرور غير صحيحة','This username is not registered. Ask your admin to add you.':'اليوزر غير مسجل، اطلب من الأدمن إضافتك','Password must be at least 8 characters.':'كلمة المرور 8 حروف على الأقل','Session expired. Please sign in again.':'انتهت الجلسة، سجل الدخول مرة أخرى','Admins only.':'للأدمن فقط','Username must be English letters or numbers, starting with a letter.':'اليوزر بالإنجليزي ويبدأ بحرف'};
 const DEMO=!API.startsWith('https://');
 const mem=(k,d)=>JSON.parse(localStorage.getItem('crm_'+k))??d;
 const keep=(k,v)=>localStorage.setItem('crm_'+k,JSON.stringify(v));
 const LOCAL={get:n=>mem(n,n==='users'?[['admin','','','admin',1]]:[]),set:keep,hash:(p,s)=>btoa(unescape(encodeURIComponent(s+p))),id:()=>Math.random().toString(36).slice(2)+Date.now(),read:k=>mem(k,null),put:keep};
-async function api(action,d={}){let r;try{r=DEMO?handle({action,token,...d},LOCAL):await(await fetch(API,{method:'POST',body:JSON.stringify({action,token,...d})})).json()}catch(e){r={error:'Cannot reach the database. Check the Apps Script link.'}}if(r.error){alert(r.error);throw r.error}return r}
+async function api(action,d={}){let r;try{r=DEMO?handle({action,token,...d},LOCAL):await(await fetch(API,{method:'POST',body:JSON.stringify({action,token,...d})})).json()}catch(e){r={error:'تعذر الاتصال بقاعدة البيانات'}}if(r.error){alert(AR[r.error]||r.error);throw r.error}return r}
 function box(h){$('#top').classList.remove('hide');app.innerHTML='<div class="box">'+h+'</div>'}
 function btn(t,f,c='btn-secondary'){const b=document.createElement('button');b.className=c;b.textContent=t;b.onclick=f;return b}
-function card(body){$('#top').classList.add('hide');bar.classList.add('hide');app.innerHTML='<div class="lg"><div class="card2"><div class="head"><div class="chips"><span class="chip">Ops Hub</span><span class="brands"><span class="chip bt">B.TECH</span>×<span class="chip"><img src="logo.png" alt="iCall"></span></span></div><h1>B.TECH CRM Tools</h1><p>Sign in with your username to use the CRM tools.</p></div><form id="f">'+body+'</form></div></div>'}
+function card(body){$('#top').classList.add('hide');bar.classList.add('hide');app.innerHTML='<div class="lg"><div class="card2"><div class="head"><div class="chips"><span class="chip">Ops Hub</span><span class="brands"><span class="chip bt">B.TECH</span>×<span class="chip"><img src="logo.png" alt="iCall"></span></span></div><h1>أدوات B.TECH CRM</h1><p>سجل الدخول باليوزر الخاص بك لاستخدام الأدوات.</p></div><form id="f">'+body+'</form></div></div>'}
 const field=(id,label,type)=>'<label for="'+id+'">'+label+' *</label><input id="'+id+'" type="'+type+'" required>';
 function enter(r){token=r.token;role=r.role;ov=r.overrides;menu()}
-function home(){card(field('u','Username','text')+field('p','Password','password')+'<button class="go">Sign in</button><small>First time? Use the password welcome.'+(DEMO?'<br>Demo mode: data is saved in this browser only.':'')+'</small>');
+function home(){card(field('u','اسم المستخدم','text')+field('p','كلمة المرور','password')+'<button class="go">تسجيل الدخول</button><small>أول مرة؟ استخدم كلمة المرور welcome'+(DEMO?'<br>وضع التجربة: البيانات على هذا المتصفح فقط.':'')+'</small>');
 $('#f').onsubmit=async e=>{e.preventDefault();const user=$('#u').value.trim().toLowerCase(),pass=$('#p').value,r=await api('login',{user,pass});r.mustCreate?create(user):enter(r)}}
-function create(user){card(field('a','New password (8+ characters)','password')+field('z','Repeat new password','password')+'<button class="go">Save password</button>');
-$('#f').onsubmit=async e=>{e.preventDefault();const a=$('#a').value;if(a!==$('#z').value)return alert('Passwords do not match.');enter(await api('create',{user,pass:'welcome',newPass:a}))}}
+function create(user){card(field('a','كلمة مرور جديدة (8 حروف على الأقل)','password')+field('z','تأكيد كلمة المرور','password')+'<button class="go">حفظ كلمة المرور</button>');
+$('#f').onsubmit=async e=>{e.preventDefault();const a=$('#a').value;if(a!==$('#z').value)return alert('كلمتا المرور غير متطابقتين.');enter(await api('create',{user,pass:'welcome',newPass:a}))}}
 function menu(){bar.innerHTML='<img src="logo.png" alt="iCall" style="height:38px">';bar.classList.remove('hide');for(const k in NAME)bar.append(btn(NAME[k],()=>tool(k)));
-if(role==='admin')bar.append(btn('Analytics',stats),btn('Users',users),btn('Edit cases',()=>edit('inquiry')));
-bar.append(btn('Sign out',()=>location.reload(),'btn-reset'));tool('complaint')}
+if(role==='admin')bar.append(btn('التحليلات',stats),btn('المستخدمين',users),btn('تعديل الكيسات',()=>edit('inquiry')));
+bar.append(btn('خروج',()=>location.reload(),'btn-reset'));tool('complaint')}
 const VAR={inquiry:'INQUIRY_CASES',complaint:'CLOSURE_CODES'};
 const re=k=>new RegExp('^(\\s*const '+VAR[k]+' = )(\\[.*\\]);\\s*$','m');
 const data=k=>ov[k]||JSON.parse(dec(SRC[k]).match(re(k))[2]);
@@ -72,25 +73,25 @@ function tool(k){$('#top').classList.add('hide');let h=dec(SRC[k]);if(ov[k])h=h.
 const f=document.createElement('iframe');f.allow='clipboard-write';f.onload=()=>{const w=f.contentWindow,open=w.open.bind(w);
 w.open=(...a)=>{let d='';try{d=w.eval(k==='inquiry'?'currentCase&&currentCase.case':'ccSelect.value')||''}catch(e){}api('log',{tool:k,detail:d});return open(...a)}};
 f.srcdoc=h;app.replaceChildren(f)}
-async function stats(){box('<h2>Analytics</h2><div class="row">From <input type="date" id="a"> To <input type="date" id="z"></div><div id="o"></div>');
+async function stats(){box('<h2>التحليلات</h2><div class="row">من <input type="date" id="a"> إلى <input type="date" id="z"></div><div id="o"></div>');
 const {rows}=await api('logs');const draw=()=>{const l=rows.filter(r=>(!$('#a').value||r[0]>=$('#a').value)&&(!$('#z').value||r[0].slice(0,10)<=$('#z').value));
-const g=(t,key)=>{const m={};l.forEach(r=>{const x=key(r);m[x]??=[0,0];m[x][r[2]==='complaint'?0:1]++});return '<h3>'+t+'</h3><table><tr><th></th><th>Complaints</th><th>Inquiries</th><th>Total</th></tr>'+Object.entries(m).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]).map(([n,[c,i]])=>`<tr><td>${esc(n)}</td><td>${c}</td><td>${i}</td><td>${c+i}</td></tr>`).join('')+'</table>'};
-$('#o').innerHTML='<p>Total uses: '+l.length+'</p>'+g('By agent',r=>r[1])+g('By case',r=>r[3]||'Not set')};$('#a').onchange=$('#z').onchange=draw;draw()}
-async function users(){const {users:l}=await api('users');box('<h2>Users</h2><input id="u" placeholder="Username"><select id="ro"><option value="agent">Agent</option><option value="admin">Admin</option></select><select id="ac"><option value="1">Active</option><option value="0">Disabled</option></select><label><input type="checkbox" id="rs" style="width:auto"> Reset password to welcome</label><div class="row" id="r"></div><table>'+l.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]}</td><td>${x[2]?'Active':'Disabled'}</td><td>${x[3]?'Password set':'Waiting first sign in'}</td></tr>`).join('')+'</table>');
-$('#r').append(btn('Add or update user',async()=>{await api('saveUser',{user:$('#u').value.trim().toLowerCase(),r:$('#ro').value,active:+$('#ac').value,reset:$('#rs').checked});users()},'btn-primary'))}
+const g=(t,key)=>{const m={};l.forEach(r=>{const x=key(r);m[x]??=[0,0];m[x][r[2]==='complaint'?0:1]++});return '<h3>'+t+'</h3><table><tr><th></th><th>شكاوى</th><th>استفسارات</th><th>الإجمالي</th></tr>'+Object.entries(m).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]).map(([n,[c,i]])=>`<tr><td>${esc(n)}</td><td>${c}</td><td>${i}</td><td>${c+i}</td></tr>`).join('')+'</table>'};
+$('#o').innerHTML='<p>إجمالي الاستخدام: '+l.length+'</p>'+g('حسب الإيجنت',r=>r[1])+g('حسب الكيس',r=>r[3]||'غير محدد')};$('#a').onchange=$('#z').onchange=draw;draw()}
+async function users(){const {users:l}=await api('users');box('<h2>المستخدمين</h2><input id="u" placeholder="اسم المستخدم"><select id="ro"><option value="agent">إيجنت</option><option value="admin">أدمن</option></select><select id="ac"><option value="1">مفعل</option><option value="0">موقوف</option></select><label><input type="checkbox" id="rs" style="width:auto"> إرجاع كلمة المرور إلى welcome</label><div class="row" id="r"></div><table>'+l.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]}</td><td>${x[2]?'مفعل':'موقوف'}</td><td>${x[3]?'عمل الباسورد':'لم يدخل بعد'}</td></tr>`).join('')+'</table>');
+$('#r').append(btn('إضافة أو تعديل',async()=>{await api('saveUser',{user:$('#u').value.trim().toLowerCase(),r:$('#ro').value,active:+$('#ac').value,reset:$('#rs').checked});users()},'btn-primary'))}
 function edit(k){const list=structuredClone(data(k)),inq=k==='inquiry';
-box('<h2>Edit cases</h2><div class="row" id="t"></div><select id="s"></select><textarea id="v" rows="16" dir="auto"></textarea><div class="row" id="r"></div>');
-$('#t').append(btn('Inquiry cases',()=>edit('inquiry')),btn('أكواد الComplaints',()=>edit('complaint')));
+box('<h2>تعديل الكيسات</h2><div class="row" id="t"></div><select id="s"></select><textarea id="v" rows="16" dir="auto"></textarea><div class="row" id="r"></div>');
+$('#t').append(btn('كيسات الاستفسار',()=>edit('inquiry')),btn('أكواد الComplaints',()=>edit('complaint')));
 const s=$('#s'),v=$('#v'),F=['case','sheet','reason','priority','paymentType','closureCode','note'];
 const show=()=>{const c=list[s.value];v.value=c===undefined?'':inq?F.map(f=>f+': '+String(c[f]??'').replace(/\n/g,'\\n')).join('\n'):c};
 const fill=i=>{s.innerHTML=list.map((c,n)=>`<option value="${n}">${esc(inq?c.sheet+' | '+c.case:c)}</option>`).join('');s.value=i;show()};
 const read=()=>{if(!inq)return v.value.trim();const c={...list[s.value]};v.value.split('\n').forEach(line=>{const m=line.match(/^(\w+): ?(.*)$/);if(m&&F.includes(m[1]))c[m[1]]=m[2].replace(/\\n/g,'\n')});return c};
-const save=async()=>{await api('saveOverride',{tool:k,data:list});ov[k]=list;alert('Saved')};
+const save=async()=>{await api('saveOverride',{tool:k,data:list});ov[k]=list;alert('تم الحفظ')};
 s.onchange=show;fill(0);
-$('#r').append(btn('Save changes',async()=>{const i=+s.value;list[i]=read();await save();fill(i)},'btn-primary'),
-btn('Add as new',async()=>{list.push(read());await save();fill(list.length-1)}),
-btn('Delete',async()=>{const b=event.target;if(b.textContent==='Delete'){b.textContent='Click again to confirm';return}list.splice(+s.value,1);await save();edit(k)},'btn-reset'))}
+$('#r').append(btn('حفظ التعديل',async()=>{const i=+s.value;list[i]=read();await save();fill(i)},'btn-primary'),
+btn('إضافة كجديد',async()=>{list.push(read());await save();fill(list.length-1)}),
+btn('حذف',async()=>{const b=event.target;if(b.textContent==='حذف'){b.textContent='اضغط مرة أخرى للتأكيد';return}list.splice(+s.value,1);await save();edit(k)},'btn-reset'))}
 (async()=>{try{for(const k in SRC){const r=await fetch(k+'.html');if(!r.ok)throw 0;SRC[k]=await r.text()}
 document.head.insertAdjacentHTML('afterbegin',SRC.complaint.match(/<style[\s\S]*?<\/style>/g).join(''));home()}
-catch(e){app.textContent='Missing file: upload complaint.html and inquiry.html next to index.html'}})();
+catch(e){app.textContent='ملفات ناقصة: complaint.html و inquiry.html'}})();
 </script></body></html>
