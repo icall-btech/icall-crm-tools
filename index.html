@@ -4,9 +4,9 @@ body,#app{background:#F3F6FA}
 </style>
 <style id="glass">
 /* ظهور ناعم */
-@keyframes softIn{from{opacity:.75}to{opacity:1}}
-#app>*,#bar,.main-wrap{animation:softIn .25s ease-out}
-button,input,select,textarea,.dept-card,.pill,.chip,.btech-badge,.icall-badge{transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,filter .25s ease}
+@keyframes softIn{from{opacity:0}to{opacity:1}}
+body,#app>*:not(iframe),#bar{animation:softIn .8s ease}
+button,input,select,textarea,.dept-card,.pill,.chip,.btech-badge,.icall-badge{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease,filter .4s ease}
 .dept-card:hover{transform:none!important}
 
 /* Liquid Glass على الخلفيات الغامقة */
