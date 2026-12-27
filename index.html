@@ -109,7 +109,9 @@ bar.append(btn('خروج',()=>location.reload(),'btn-reset'));tool('complaint');
 const VAR={inquiry:'INQUIRY_CASES',complaint:'CLOSURE_CODES'};
 const re=k=>new RegExp('^(\\s*const '+VAR[k]+' = )(\\[.*\\]);\\s*$','m');
 const data=k=>ov[k]?.list||ov[k]||JSON.parse(dec(SRC[k]).match(re(k))[2]);
-function load(k){if(frames[k])return frames[k];let h=dec(SRC[k]);if(ov[k])h=h.replace(re(k),(m,a)=>a+JSON.stringify(data(k)).replace(/</g,'\\u003c')+';');
+function load(k){if(frames[k])return frames[k];let h=dec(SRC[k]);
+h=h.replace(/Created by Training Team/g,'Created by Tr : Yassin Tarek');
+if(ov[k])h=h.replace(re(k),(m,a)=>a+JSON.stringify(data(k)).replace(/</g,'\\u003c')+';');
 const f=document.createElement('iframe');f.allow='clipboard-write';f.onload=()=>{noSuggest(f.contentDocument);const w=f.contentWindow,open=w.open.bind(w);if(k==='complaint')applyExtra(w,ov[k]?.fields||{});else applyLocks(w);
 w.open=(...a)=>{let d='';try{d=w.eval(k==='inquiry'?'currentCase&&currentCase.case':'ccSelect.value')||''}catch(e){}api('log',{tool:k,detail:d});return open(...a)}};
 f.srcdoc=h.replace('</head>',()=>$('#glass').outerHTML+'</head>');f.className='hide';$('#tools').append(f);return frames[k]=f}
@@ -189,6 +191,7 @@ function applyExtra(w,fields){w.__fields=fields;w.eval(`(()=>{const base=applyRu
 applyRulesForClosureCode=cc=>{base(cc);const x=window.__fields[cc]||{};
 if(x.complaintType)complaintTypeEl.value=x.complaintType;
 if(x.complaintCategory){populateCategories();complaintCategoryEl.value=x.complaintCategory}
+else if(normalizeArabic(cc).includes(normalizeArabic('نقص مشتملات'))){populateCategories();complaintCategoryEl.value='شكاوى استبدال';complaintCategoryEl.disabled=true;complaintCategoryEl.style.background='#F1F5F9';categorySearchEl.classList.add('hidden');categoryLockTag.textContent='مقفول';categoryRuleHint.textContent='مقفول: نقص مشتملات ← شكاوى استبدال.'}
 if(x.paymentType){paymentMethodSelect.value=x.paymentType;updatePaymentHint(cc)}
 if(x.reason){reasonFieldEl.value=x.reason;generatedReason=''}
 lockPay(cc,x);lockFields(x)};
