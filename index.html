@@ -191,7 +191,7 @@ function applyExtra(w,fields){w.__fields=fields;w.eval(`(()=>{const base=applyRu
 applyRulesForClosureCode=cc=>{base(cc);const x=window.__fields[cc]||{};
 if(x.complaintType)complaintTypeEl.value=x.complaintType;
 if(x.complaintCategory){populateCategories();complaintCategoryEl.value=x.complaintCategory}
-else if(normalizeArabic(cc).includes(normalizeArabic('نقص مشتملات'))){populateCategories();complaintCategoryEl.value='شكاوى استبدال';complaintCategoryEl.disabled=true;complaintCategoryEl.style.background='#F1F5F9';categorySearchEl.classList.add('hidden');categoryLockTag.textContent='مقفول';categoryRuleHint.textContent='مقفول: نقص مشتملات ← شكاوى استبدال.'}
+else if(normalizeArabic(cc).includes(normalizeArabic('نقص مشتملات'))){populateCategories();const mp=normalizeArabic(cc).includes(normalizeArabic('ماركت بليس'));complaintCategoryEl.value=mp?'شكاوى ماركت بليس':'شكاوى استبدال';complaintCategoryEl.disabled=true;complaintCategoryEl.style.background='#F1F5F9';categorySearchEl.classList.add('hidden');categoryLockTag.textContent='مقفول';categoryRuleHint.textContent='مقفول: '+complaintCategoryEl.value+'.'}
 if(x.paymentType){paymentMethodSelect.value=x.paymentType;updatePaymentHint(cc)}
 if(x.reason){reasonFieldEl.value=x.reason;generatedReason=''}
 lockPay(cc,x);lockFields(x)};
