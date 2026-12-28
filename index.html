@@ -193,20 +193,23 @@ const form=inq
  +text('e_inquiryType','Inquiry Type',all('inquiryType'))+lk('inquiryType')+text('e_ccCategory','Call center Category',all('ccCategory'))+lk('ccCategory')+text('e_ccAnalysis','Call center analysis',all('ccAnalysis'))+lk('ccAnalysis')
  +text('e_closureCode','Closure Code',all('closureCode'))+text('e_inquiryCategory','Inquiry Category',all('inquiryCategory'))
  +sel('e_paymentType','Payment Type',PAY)+lk('paymentType')
- +text('e_productRule','تعليمات خانة المنتج')+area('e_reason','Reason')+lk('reason')+area('e_note','ملاحظة للإيجنت')
+ +text('e_productRule','تعليمات خانة المنتج')+lab('شكل صندوق قواعد المنتج','<select id="e_ruleOnly"><option value="">تلقائي</option><option value="only">التعليمات اللي فوق بس</option><option value="all">القواعد العامة + التعليمات</option></select>')+area('e_reason','Reason')+lk('reason')+area('e_note','ملاحظة للإيجنت')
 :text('e_dept','القسم',list.filter(c=>c.includes('/')).map(c=>c.split('/')[0].trim()))+text('e_name','اسم الحالة')+text('e_code','رقم Closure Code في CRM')
  +fixed('Case Source','Icall team')+fixed('Priority','Medium')+fixed('Media Analysis','بي تك')
  +sel('e_complaintType','Complaint Type',Object.keys(maps.complaintType),'تلقائي (حسب الاسم)')+lk('complaintType')
  +sel('e_complaintCategory','Complaint Category',constant('complaint','COMPLAINT_CATEGORIES'),'تلقائي (حسب الاسم)')+lk('complaintCategory')
  +sel('e_paymentType','Payment Type',PAY,'تلقائي (حسب الاسم)')+lk('paymentType')+area('e_reason','Reason (سيبه فاضي للقالب التلقائي)')+lk('reason');
-box('<h2>تعديل الحالات</h2><div class="row" id="t"></div><div class="row" id="n"></div><select id="s"></select><div id="fm">'+form+'</div><div class="row" id="r"></div>');
+box('<h2>تعديل الحالات</h2><div class="row" id="t"></div><div class="row" id="n"></div><input id="sq" type="search" placeholder="🔍 ابحث عن حالة..."><select id="s" size="10" dir="rtl" style="height:auto;text-align:right"></select><div id="fm">'+form+'</div><div class="row" id="r"></div>');
 const s=$('#s'),val=f=>$('#e_'+f).value.trim();
 const put=(f,v)=>{const e=$('#e_'+f);v=String(v??'');if(e.tagName==='SELECT'&&v&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));e.value=v};
-const KEYS=['sheet','case','priority','mediaAnalysis','inquiryType','ccCategory','ccAnalysis','closureCode','inquiryCategory','paymentType','productRule','reason','note'];
+const KEYS=['sheet','case','priority','mediaAnalysis','inquiryType','ccCategory','ccAnalysis','closureCode','inquiryCategory','paymentType','productRule','ruleOnly','reason','note'];
 const show=()=>{const i=s.value===''?-1:+s.value,c=list[i];
 if(inq){const d=c||{priority:'Medium',mediaAnalysis:'بي تك',inquiryType:'product',closureCode:'استفسار',inquiryCategory:'ادارة استفسار',paymentType:'Sales'};KEYS.forEach(f=>put(f,d[f]));LOCKS.forEach(f=>$('#lk_'+f).value=d.locks?.[f]||'')}
 else{const n=c||'',at=n.indexOf('/'),x=extra[n]||{};put('dept',at<0?'':n.slice(0,at).trim());put('name',n.slice(at+1).trim());put('code',x.code??maps.closureCode[n]);['complaintType','complaintCategory','paymentType','reason'].forEach(f=>put(f,x[f]));LOCKS.forEach(f=>$('#lk_'+f).value=x.locks?.[f]||(f==='paymentType'&&x.payLock)||'')}};
-const fill=i=>{s.innerHTML=list.map((c,n)=>'<option value="'+n+'">'+esc(inq?c.sheet+' | '+c.case:c)+'</option>').join('')+'<option value="">— حالة جديدة —</option>';s.value=i;show()};
+const fill=i=>{s.innerHTML=list.map((c,n)=>'<option value="'+n+'">'+esc(inq?c.sheet+' | '+c.case:c)+'</option>').join('')+'<option value="">— حالة جديدة —</option>';s.value=i;show();find()};
+const plain=t=>t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const find=()=>{const words=plain($('#sq').value).split(/\s+/);[...s.options].forEach(o=>o.hidden=!!o.value&&!words.every(w=>plain(o.text).includes(w)))};
+$('#sq').oninput=find;
 const commit=async()=>{const value=inq?list:{list,fields:extra};await api('saveOverride',{tool:k,data:value});ov[k]=value;frames[k]?.remove();delete frames[k]};
 const locks=()=>Object.fromEntries(LOCKS.map(f=>[f,$('#lk_'+f).value]).filter(([,v])=>v));
 const save=async()=>{let i=s.value===''?list.length:+s.value;
@@ -227,6 +230,10 @@ function suggestList(e,opts){const d=e.ownerDocument,id=e.id+'_list';d.getElemen
 const l=d.createElement('datalist');l.id=id;uniq(opts).forEach(o=>l.appendChild(d.createElement('option')).value=o);d.body.append(l);e.setAttribute('list',id)}
 function applyLocks(w){w.eval(`(()=>{const base=applyCase;
 applyCase=c=>{base(c);const l=c.locks||{};
+const rb=document.querySelector('.rules-box');let mt=rb.querySelector('.maint');
+if(!mt){mt=document.createElement('strong');mt.className='maint';rb.append(mt)}
+const def=!c.ruleOnly&&c.ccAnalysis==='تحويل الي قسم الصيانه';const isMt=c.ruleOnly==='only'||def;
+mt.textContent=def?'يتم تسجيل Test':c.productRule||'';for(const e of rb.children)e.style.display=(e===mt)===isMt?'':'none';
 for(const [f,e] of [['mediaAnalysis',mediaAnalysisEl],['inquiryType',inquiryTypeEl],['ccCategory',ccCategoryEl],['ccAnalysis',ccAnalysisEl]]){
 e.readOnly=l[f]!=='مفتوح';e.style.background=e.readOnly?'':'#FFFFFF';window.parent.suggestList(e,e.readOnly?null:INQUIRY_CASES.map(x=>x[f]))}
 const p=paymentMethodSelect;if(l.paymentType){p.disabled=l.paymentType==='مقفول';paymentRuleHint.textContent=p.value+(p.disabled?' — مقفول حسب الحالة':' — متاح للتعديل')}
