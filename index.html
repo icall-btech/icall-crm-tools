@@ -243,12 +243,12 @@ if(x.reason){reasonFieldEl.value=x.reason;generatedReason=''}
 lockPay(cc,x);lockFields(x)};
 let payCase=null;const INST=['Installment','value','mylo','halaan','aman','souhoola','contact','شركة كليفر','شركه ترو'];
 function lockPay(cc,x){const n=normalizeArabic(cc),sel=paymentMethodSelect,market=n.includes('ماركت بليس'),inst=isCollectorOrInstallmentCase(n),changed=cc!==payCase;payCase=cc;
-const set=x.locks?.paymentType||x.payLock,mode=set==='مفتوح'?'open':set==='مقفول'||x.paymentType||market?'locked':inst?'inst':'open';
-if(!x.paymentType){if(market)sel.value='Marketplace';else if(inst&&(changed||!INST.includes(sel.value)))sel.value='Installment'}
+const set=x.locks?.paymentType||x.payLock,mode=set==='مفتوح'?'open':set==='مقفول'||x.paymentType?'locked':market?'open':inst?'inst':'open';
+if(!x.paymentType){if(market){if(changed)sel.value='Marketplace'}else if(inst&&(changed||!INST.includes(sel.value)))sel.value='Installment'}
 [...sel.options].forEach(o=>{o.disabled=o.hidden=mode==='inst'&&!INST.includes(o.value)});
 sel.disabled=mode==='locked';sel.style.background=sel.disabled?'#F1F5F9':'#FFFFFF';
 sel.closest('.field').querySelector('.lock-tag').textContent=sel.disabled?'مقفول':'مفتوح';
-paymentRuleHint.textContent=mode==='locked'?sel.value+' — مقفول حسب الحالة':mode==='inst'?'اختار طريقة التقسيط اللي العميل دافع بيها':'اختار حسب طريقة دفع العميل'}
+paymentRuleHint.textContent=mode==='locked'?sel.value+' — مقفول حسب الحالة':mode==='inst'?'اختار طريقة التقسيط اللي العميل دافع بيها':market?'ماركت بليس لو الدفع عند الاستلام، غير كده اختار طريقة الدفع':'اختار حسب طريقة دفع العميل'}
 function lockFields(x){const l=x.locks||{},paint=(e,off)=>e.style.background=off?'#F1F5F9':'#FFFFFF';
 const t=complaintTypeEl;t.readOnly=l.complaintType!=='مفتوح';paint(t,t.readOnly);window.parent.suggestList(t,t.readOnly?null:Object.keys(CRM_OPTION_MAPS.complaintType));
 if(l.complaintCategory){const off=l.complaintCategory==='مقفول'&&!!complaintCategoryEl.value;complaintCategoryEl.disabled=off;paint(complaintCategoryEl,off);categorySearchEl.classList.toggle('hidden',off);categoryLockTag.textContent=off?'مقفول':'مفتوح'}
