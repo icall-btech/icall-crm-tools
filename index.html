@@ -142,6 +142,7 @@ const re=k=>new RegExp('^(\\s*const '+VAR[k]+' = )(\\[.*\\]);\\s*$','m');
 const data=k=>ov[k]?.list||ov[k]||JSON.parse(dec(SRC[k]).match(re(k))[2]);
 function load(k){if(frames[k])return frames[k];let h=dec(SRC[k]);
 h=h.replace(/Created by Training Team/g,'Created by Tr : Yassin Tarek');
+if(k==='inquiry'&&!h.includes('Inquiries_crm_cases'))h=h.replace(/<div class="hero-kicker"[^>]*>[^<]*<\/div>/,m=>m+'<h1 class="hero-title" dir="ltr" style="text-align:right;">Inquiries_crm_cases</h1>');
 if(ov[k])h=h.replace(re(k),(m,a)=>a+JSON.stringify(data(k)).replace(/</g,'\\u003c')+';');
 const f=document.createElement('iframe');f.allow='clipboard-write';f.onload=()=>{noSuggest(f.contentDocument);const w=f.contentWindow,open=w.open.bind(w);if(k==='complaint')applyExtra(w,ov[k]?.fields||{});else applyLocks(w);
 w.open=(...a)=>{let d='';try{d=w.eval(k==='inquiry'?'currentCase&&currentCase.case':'ccSelect.value')||''}catch(e){}api('log',{tool:k,detail:d});return open(...a)}};
