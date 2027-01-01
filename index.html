@@ -266,7 +266,8 @@ const def=!c.ruleOnly&&c.ccAnalysis==='تحويل الي قسم الصيانه';
 mt.textContent=def?'يتم تسجيل Test':c.productRule||'';for(const e of rb.children)e.style.display=(e===mt)===isMt?'':'none';
 for(const [f,e] of [['mediaAnalysis',mediaAnalysisEl],['inquiryType',inquiryTypeEl],['ccCategory',ccCategoryEl],['ccAnalysis',ccAnalysisEl]]){
 e.readOnly=l[f]!=='مفتوح';e.style.background=e.readOnly?'':'#FFFFFF';window.parent.suggestList(e,e.readOnly?null:INQUIRY_CASES.map(x=>x[f]))}
-const p=paymentMethodSelect;if(l.paymentType){p.disabled=l.paymentType==='مقفول';paymentRuleHint.textContent=p.value+(p.disabled?' — مقفول حسب الحالة':' — متاح للتعديل')}
+const p=paymentMethodSelect;if(c.locks&&c.paymentType&&(l.paymentType||c.paymentType!=='Sales')){p.value=c.paymentType;paymentRuleHint.textContent=p.value+(p.disabled?' — مقفول حسب الحالة':' — متاح للتعديل')}
+if(l.paymentType){p.disabled=l.paymentType==='مقفول';paymentRuleHint.textContent=p.value+(p.disabled?' — مقفول حسب الحالة':' — متاح للتعديل')}
 p.style.background=p.disabled?'#F1F5F9':'#FFFFFF';
 reasonFieldEl.readOnly=l.reason==='مقفول';reasonFieldEl.style.background=reasonFieldEl.readOnly?'#F1F5F9':''};
 if(currentCase)applyCase(currentCase)})()`)}
